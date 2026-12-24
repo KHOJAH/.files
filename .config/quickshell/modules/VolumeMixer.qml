@@ -31,6 +31,13 @@ PanelWindow {
         function toggle(): void { root.open = !root.open }
     }
 
+    // Persistent zero-CPU pactl subscribe watcher: auto-applies preset volumes when idle apps start playing
+    Process {
+        id: enforcerProc
+        running: true
+        command: ["python3", root.scriptPath, "watch"]
+    }
+
     onOpenChanged: {
         if (open) {
             userDragging = false
@@ -156,7 +163,7 @@ PanelWindow {
                 }
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: root.apps.length + (root.apps.length === 1 ? " stream" : " streams")
+                    text: root.apps.length + (root.apps.length === 1 ? " app" : " apps")
                     color: colors.alpha(colors.foreground, 0.6)
                     font.family: colors.fontSans
                     font.pixelSize: 12
@@ -355,9 +362,25 @@ PanelWindow {
                                         font.weight: Font.Bold
                                     }
                                     Rectangle {
-                                        visible: modelData.playing && !appCard.localMuted
+                                        visible: modelData.live && modelData.playing && !appCard.localMuted
                                         width: 7; height: 7; radius: 4
                                         color: colors.primary
+                                    }
+                                    Rectangle {
+                                        visible: !modelData.live
+                                        implicitWidth: idleBadge.implicitWidth + 10
+                                        implicitHeight: 18
+                                        radius: 6
+                                        color: colors.alpha(colors.outline, 0.22)
+                                        Text {
+                                            id: idleBadge
+                                            anchors.centerIn: parent
+                                            text: "IDLE · PRESET"
+                                            color: colors.alpha(colors.foreground, 0.65)
+                                            font.family: colors.fontSans
+                                            font.pixelSize: 9
+                                            font.weight: Font.Bold
+                                        }
                                     }
                                     Item { Layout.fillWidth: true }
                                 }
@@ -395,7 +418,7 @@ PanelWindow {
                                     cursorShape: Qt.PointingHandCursor
                                     onClicked: {
                                         appCard.localMuted = !appCard.localMuted
-                                        Quickshell.execDetached(["python3", root.scriptPath, "toggle-app-mute", String(modelData.id)])
+                                        Quickshell.execDetached(["python3", root.scriptPath, "toggle-app-mute", String(modelData.id), String(modelData.key)])
                                         refreshSoon.restart()
                                     }
                                 }
@@ -410,13 +433,13 @@ PanelWindow {
                             onPressedChanged: {
                                 root.userDragging = pressed
                                 if (!pressed) {
-                                    Quickshell.execDetached(["python3", root.scriptPath, "set-app", String(modelData.id), String(Math.round(value))])
+                                    Quickshell.execDetached(["python3", root.scriptPath, "set-app", String(modelData.id), String(modelData.key), String(Math.round(value))])
                                     refreshSoon.restart()
                                 }
                             }
                             onMoved: {
                                 appCard.localVol = Math.round(value)
-                                Quickshell.execDetached(["python3", root.scriptPath, "set-app", String(modelData.id), String(appCard.localVol)])
+                                Quickshell.execDetached(["python3", root.scriptPath, "set-app", String(modelData.id), String(modelData.key), String(appCard.localVol)])
                             }
                         }
                     }

@@ -26,13 +26,14 @@ Item {
         }
     }
 
-    // Persistent event stream via Hyprland socket2 — zero polling, instant updates on Alt+Shift
+    // Persistent event stream via Hyprland socket2 — direct socat (no shell/grep wrapper), 0% idle CPU
     Process {
         id: eventProc
         running: true
-        command: ["sh", "-c", "socat -U - UNIX-CONNECT:\"$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock\" | grep --line-buffered '^activelayout>>'"]
+        command: ["socat", "-U", "-", "UNIX-CONNECT:" + Quickshell.env("XDG_RUNTIME_DIR") + "/hypr/" + Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") + "/.socket2.sock"]
         stdout: SplitParser {
             onRead: function(line) {
+                if (line.indexOf("activelayout>>") !== 0) return
                 var low = line.toLowerCase()
                 if (low.indexOf("arab") !== -1) root.lang = "AR"
                 else if (low.indexOf("english") !== -1 || low.indexOf(",us") !== -1) root.lang = "EN"

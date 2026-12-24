@@ -758,7 +758,7 @@ PanelWindow {
                                 }
                             }
                             SleekSlider {
-                                from: 0.65; to: 1.0; stepSize: 0.05
+                                from: 0.35; to: 1.0; stepSize: 0.05
                                 value: root.ghosttyOpacity
                                 onMoved: root.ghosttyOpacity = Math.round(value * 100) / 100
                                 onPressedChanged: if (!pressed) root.runAction(["set-opacity", root.ghosttyOpacity.toFixed(2)])

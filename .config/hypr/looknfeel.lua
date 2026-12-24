@@ -20,9 +20,9 @@ local inactive_border = colors.outline or "rgba(595959aa)"
 
 hl.config({
   general = {
-    gaps_in = 6,
+    gaps_in = 4,
     gaps_out = 10,
-    border_size = 2,
+    border_size = 1,
     col = {
       active_border = active_border,
       inactive_border = inactive_border,
@@ -35,33 +35,32 @@ hl.config({
     rounding = 12,
     rounding_power = 2.4,
 
-    -- Performance-tuned frosted glass (~40% lower GPU shader cost at 144Hz, crisper blur)
+    -- Original deep frosted glass blur for full Matugen wallpaper glow
     blur = {
       enabled = true,
-      size = 6,
-      passes = 2,
+      size = 7,
+      passes = 3,
       new_optimizations = true,
-      vibrancy = 0.18,
       xray = false,
       ignore_opacity = true,
-      popups = false,
+      popups = true,
     },
 
     shadow = {
       enabled = true,
-      range = 16,
+      range = 20,
       render_power = 3,
-      color = "rgba(00000044)",
-      color_inactive = "rgba(00000018)",
+      color = "rgba(00000055)",
+      color_inactive = "rgba(00000025)",
     },
 
-    -- Crisp readable active windows; subtle softening on inactive windows
-    active_opacity = 1.0,
-    inactive_opacity = 0.95,
+    -- Original translucent glass opacity so Matugen & wallpaper colors bleed through
+    active_opacity = 0.95,
+    inactive_opacity = 0.86,
     fullscreen_opacity = 1.0,
 
     dim_inactive = true,
-    dim_strength = 0.05,
+    dim_strength = 0.08,
   },
 
   animations = {
@@ -105,12 +104,8 @@ if hl.plugin and hl.plugin.hyprbars then
   hl.window_rule({ match = { class = ".*" }, ["hyprbars:no_bar"] = true })
 end
 
--- Ghostty keeps razor-sharp 1.0 text opacity while using its own 0.85 frosted glass background
+-- Ghostty keeps razor-sharp 1.0 text opacity while using its own 0.40 frosted glass background
 o.window("com.mitchellh.ghostty", { tag = "-default-opacity", opacity = "1.0 1.0" })
-
--- Keep browsers & video crisp and 100% opaque for comfortable reading and watching
-o.window({ tag = "chromium-based-browser" }, { opacity = "1.0 1.0" })
-o.window("^(brave-browser|chromium|firefox|mpv|vlc)$", { opacity = "1.0 1.0" })
 
 -- Frosted glass layer rules for Quickshell surfaces
 hl.layer_rule({ match = { namespace = "qs-bar" }, blur = true, ignore_alpha = 0.15 })

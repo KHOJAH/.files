@@ -382,7 +382,7 @@ def main():
     elif cmd == "set-nightlight" and len(args) > 1:
         set_nightlight(args[1])
     elif cmd == "set-opacity" and len(args) > 1:
-        op = round(max(0.60, min(1.00, float(args[1]))), 2)
+        op = round(max(0.35, min(1.00, float(args[1]))), 2)
         set_ghostty_key("background-opacity", f"{op:.2f}")
         print(f"Terminal opacity: {int(op * 100)}%")
     elif cmd == "set-text-preset" and len(args) > 1:

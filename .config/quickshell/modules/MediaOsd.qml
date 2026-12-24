@@ -123,7 +123,7 @@ PanelWindow {
                         : "BRIGHTNESS"
                     color: root.off ? colors.error : colors.foreground
                     font.family: colors.fontSans
-                    font.pixelSize: 10
+                    font.pixelSize: 12
                     font.weight: Font.Bold
                     font.letterSpacing: 1.5
                 }

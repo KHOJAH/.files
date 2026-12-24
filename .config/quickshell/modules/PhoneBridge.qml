@@ -720,7 +720,7 @@ FloatingWindow {
             text: parent.glyph
             color: chipHover.containsMouse ? colors.primary : parent.accent
             font.family: colors.fontSans
-            font.pixelSize: 12
+            font.pixelSize: 14
         }
         MouseArea { id: chipHover; anchors.fill: parent; hoverEnabled: true; onClicked: parent.tapped() }
     }
@@ -751,7 +751,7 @@ FloatingWindow {
                     text: root.connected ? root.deviceName : "No phone paired"
                     color: root.connected ? colors.foreground : colors.alpha(colors.outline, 0.8)
                     font.family: colors.fontSans
-                    font.pixelSize: 10
+                    font.pixelSize: 12
                     font.weight: Font.Bold
                     elide: Text.ElideRight
                     Layout.fillWidth: true
@@ -761,7 +761,7 @@ FloatingWindow {
                     text: root.battery >= 0 ? (root.battery + "%") : "…"
                     color: root.battery < 15 ? colors.error : colors.tertiary
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                     font.weight: Font.ExtraBold
                 }
                 Text {
@@ -769,7 +769,7 @@ FloatingWindow {
                     text: "adb tcpip 5555 once"
                     color: colors.alpha(colors.outline, 0.45)
                     font.family: colors.fontSans
-                    font.pixelSize: 8
+                    font.pixelSize: 11
                 }
                 GlyphChip { visible: root.connected; glyph: "󰂚"; px: 20; accent: colors.tertiary; Layout.alignment: Qt.AlignVCenter; tapped: () => root.ringPhone() }
             }
@@ -777,7 +777,7 @@ FloatingWindow {
             // ---- SEND: drop zone tile ----
             RowLayout {
                 Layout.fillWidth: true
-                Text { text: "SEND TO PHONE"; color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter }
+                Text { text: "SEND TO PHONE"; color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter }
             }
 
             Rectangle {
@@ -820,7 +820,7 @@ FloatingWindow {
                             text: "Drop files here"
                             color: dropArea.containsMouse ? colors.primary : colors.foreground
                             font.family: colors.fontSans
-                            font.pixelSize: 12
+                            font.pixelSize: 14
                             font.weight: Font.ExtraBold
                             Layout.alignment: Qt.AlignHCenter
                         }
@@ -828,7 +828,7 @@ FloatingWindow {
                             text: root.connected ? "lands in Download" : "no phone connected"
                             color: colors.alpha(colors.outline, 0.6)
                             font.family: colors.fontSans
-                            font.pixelSize: 8
+                            font.pixelSize: 11
                             Layout.alignment: Qt.AlignHCenter
                         }
                     }
@@ -852,12 +852,12 @@ FloatingWindow {
                 spacing: 4
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { text: "QUEUE (" + root.queue.length + ")"; color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter }
+                    Text { text: "QUEUE (" + root.queue.length + ")"; color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter }
                     Text {
                         text: "clear done"
                         color: clearMa.containsMouse ? colors.primary : colors.alpha(colors.outline, 0.6)
                         font.family: colors.fontSans
-                        font.pixelSize: 8
+                        font.pixelSize: 11
                         font.weight: Font.Bold
                         MouseArea { id: clearMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.clearFinished() }
                     }
@@ -884,13 +884,13 @@ FloatingWindow {
                                 text: modelData.error !== "" ? "󰅖" : modelData.done ? "" : "󰇚"
                                 color: modelData.error !== "" ? colors.error : modelData.done ? colors.secondary : colors.primary
                                 font.family: colors.fontSans
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                             }
                             Text {
                                 text: modelData.error !== "" ? modelData.error : modelData.name
                                 color: modelData.error !== "" ? colors.error : colors.foreground
                                 font.family: colors.fontSans
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -899,7 +899,7 @@ FloatingWindow {
                                 text: Math.round(100 * modelData.sent / Math.max(1, modelData.total)) + "%"
                                 color: colors.primary
                                 font.family: colors.fontSans
-                                font.pixelSize: 9
+                                font.pixelSize: 12
                                 font.weight: Font.Bold
                             }
                             Text {
@@ -907,7 +907,7 @@ FloatingWindow {
                                 text: "retry"
                                 color: retryMa.containsMouse ? colors.primary : colors.alpha(colors.primary, 0.75)
                                 font.family: colors.fontSans
-                                font.pixelSize: 9
+                                font.pixelSize: 12
                                 font.weight: Font.Bold
                                 MouseArea { id: retryMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.retryRow(index) }
                             }
@@ -916,7 +916,7 @@ FloatingWindow {
                                 text: "×"
                                 color: xMa.containsMouse ? colors.error : colors.alpha(colors.outline, 0.55)
                                 font.family: colors.fontSans
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                                 font.weight: Font.Bold
                                 MouseArea { id: xMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.removeRow(index) }
                             }
@@ -942,12 +942,12 @@ FloatingWindow {
             // ---- PULL: phone browser ----
             RowLayout {
                 Layout.fillWidth: true
-                Text { text: "ON THE PHONE (" + root.remoteRows.length + ")"; color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter }
+                Text { text: "ON THE PHONE (" + root.remoteRows.length + ")"; color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter }
                 Text {
                     text: root.remoteDir.replace("/sdcard", "phone")
                     color: colors.alpha(colors.outline, 0.55)
                     font.family: colors.fontSans
-                    font.pixelSize: 8
+                    font.pixelSize: 11
                     elide: Text.ElideLeft
                     Layout.maximumWidth: 120
                 }
@@ -956,7 +956,7 @@ FloatingWindow {
                     text: "find: " + root.searchBuf + "▍"
                     color: colors.primary
                     font.family: colors.fontSans
-                    font.pixelSize: 8
+                    font.pixelSize: 11
                     font.weight: Font.Bold
                 }
                 Text {
@@ -964,7 +964,7 @@ FloatingWindow {
                     text: root.selected.length + " sel"
                     color: selMa.containsMouse ? colors.primary : colors.tertiary
                     font.family: colors.fontSans
-                    font.pixelSize: 8
+                    font.pixelSize: 11
                     font.weight: Font.Bold
                     MouseArea { id: selMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.pullSelection() }
                 }
@@ -985,7 +985,7 @@ FloatingWindow {
                     text: "connect a phone to browse it"
                     color: colors.alpha(colors.outline, 0.45)
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                 }
                 ListView {
                     id: remoteList
@@ -1018,13 +1018,13 @@ FloatingWindow {
                                 text: modelData.isDir ? "󰉋" : ""
                                 color: modelData.isDir ? colors.primary : colors.alpha(colors.foreground, 0.7)
                                 font.family: colors.fontSans
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                             }
                             Text {
                                 text: modelData.name
                                 color: root.selected.indexOf(modelData.name) >= 0 ? colors.primary : colors.foreground
                                 font.family: colors.fontSans
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -1072,7 +1072,7 @@ FloatingWindow {
                             text: "‹ up"
                             color: colors.primary
                             font.family: colors.fontSans
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                             font.weight: Font.Bold
                         }
                         MouseArea { id: upMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.enterRemote("..") }
@@ -1087,7 +1087,7 @@ FloatingWindow {
                     text: "j/k move · l open · p pull · s sel · y yank · c clip · g/G ends · h up · / find · esc close"
                     color: colors.alpha(colors.outline, 0.4)
                     font.family: colors.fontSans
-                    font.pixelSize: 7
+                    font.pixelSize: 10
                     horizontalAlignment: Text.AlignHCenter
                     elide: Text.ElideRight
                     Layout.fillWidth: true
@@ -1108,7 +1108,7 @@ FloatingWindow {
                     text: root.statusMsg
                     color: colors.secondary
                     font.family: colors.fontSans
-                    font.pixelSize: 8
+                    font.pixelSize: 11
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter

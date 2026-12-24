@@ -193,7 +193,7 @@ PanelWindow {
                     text: "󰤡  Wi-Fi"
                     color: colors.primary
                     font.family: colors.fontSans
-                    font.pixelSize: 14
+                    font.pixelSize: 15
                     font.weight: Font.ExtraBold
                     Layout.fillWidth: true
                 }
@@ -209,7 +209,7 @@ PanelWindow {
                         text: root.wifiDev && root.wifiDev.wifiEnabled ? "󰤯" : "󰖪"
                         color: root.wifiDev && root.wifiDev.wifiEnabled ? colors.primary : colors.alpha(colors.outline, 0.7)
                         font.family: colors.fontSans
-                        font.pixelSize: 13
+                        font.pixelSize: 14
                     }
                     MouseArea {
                         id: wfMouse
@@ -225,7 +225,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: ""
                         font.family: colors.fontSans
-                        font.pixelSize: 13
+                        font.pixelSize: 14
                         color: scanMouse.containsMouse || scanAnim.running ? colors.primary : colors.alpha(colors.outline, 0.9)
 
                         RotationAnimation on rotation {
@@ -257,7 +257,7 @@ PanelWindow {
                         text: "󰅖"
                         color: closeBtn.containsMouse ? colors.foreground : colors.alpha(colors.outline, 0.9)
                         font.family: colors.fontSans
-                        font.pixelSize: 12
+                        font.pixelSize: 14
                     }
                     MouseArea {
                         id: closeBtn
@@ -300,7 +300,7 @@ PanelWindow {
                             text: ((root.connectedNet || {}).name ?? "").trim()
                             color: colors.foreground
                             font.family: colors.fontSans
-                            font.pixelSize: 12
+                            font.pixelSize: 14
                             font.weight: Font.DemiBold
                             Layout.fillWidth: true
                             elide: Text.ElideRight
@@ -310,7 +310,7 @@ PanelWindow {
                             text: "signal " + ((root.connectedNet || {}).signalStrength ?? 0) + "%"
                             color: colors.alpha(colors.outline, 0.7)
                             font.family: colors.fontSans
-                            font.pixelSize: 9
+                            font.pixelSize: 12
                         }
                     }
 
@@ -337,14 +337,14 @@ PanelWindow {
                                     text: "󰰡"
                                     color: dcMouse.containsMouse ? colors.error : colors.alpha(colors.foreground, 0.75)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 10
+                                    font.pixelSize: 12
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
                                 Text {
                                     text: "Disconnect"
                                     color: dcMouse.containsMouse ? colors.error : colors.alpha(colors.foreground, 0.75)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 9
+                                    font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
@@ -365,7 +365,7 @@ PanelWindow {
                         text: root.wifiDev && root.wifiDev.address !== "" ? root.wifiDev.address : "no address"
                         color: colors.alpha(colors.outline, 0.7)
                         font.family: colors.fontSans
-                        font.pixelSize: 9
+                        font.pixelSize: 12
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -461,13 +461,13 @@ PanelWindow {
                                     width: 22; height: 22; radius: 11
                                     color: colors.alpha(colors.primary, 0.15)
                                     border.width: 1; border.color: colors.alpha(colors.primary, 0.3)
-                                    Text { anchors.centerIn: parent; text: "󰇚"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 10 }
+                                    Text { anchors.centerIn: parent; text: "󰇚"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 12 }
                                 }
                                 Text {
                                     text: rate.fmt(rate.rxKbs)
                                     color: colors.foreground
                                     font.family: colors.fontSans
-                                    font.pixelSize: 14
+                                    font.pixelSize: 15
                                     font.weight: Font.ExtraBold
                                 }
                             }
@@ -476,7 +476,7 @@ PanelWindow {
                                 text: "DOWNLOAD"
                                 color: colors.alpha(colors.outline, 0.55)
                                 font.family: colors.fontSans
-                                font.pixelSize: 7
+                                font.pixelSize: 10
                                 font.weight: Font.Bold
                                 font.letterSpacing: 1.3
                                 Layout.alignment: Qt.AlignHCenter
@@ -503,13 +503,13 @@ PanelWindow {
                                     width: 22; height: 22; radius: 11
                                     color: colors.alpha(colors.secondary, 0.15)
                                     border.width: 1; border.color: colors.alpha(colors.secondary, 0.3)
-                                    Text { anchors.centerIn: parent; text: "󰕒"; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 10 }
+                                    Text { anchors.centerIn: parent; text: "󰕒"; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 12 }
                                 }
                                 Text {
                                     text: rate.fmt(rate.txKbs)
                                     color: colors.foreground
                                     font.family: colors.fontSans
-                                    font.pixelSize: 14
+                                    font.pixelSize: 15
                                     font.weight: Font.ExtraBold
                                 }
                             }
@@ -518,7 +518,7 @@ PanelWindow {
                                 text: "UPLOAD"
                                 color: colors.alpha(colors.outline, 0.55)
                                 font.family: colors.fontSans
-                                font.pixelSize: 7
+                                font.pixelSize: 10
                                 font.weight: Font.Bold
                                 font.letterSpacing: 1.3
                                 Layout.alignment: Qt.AlignHCenter
@@ -535,7 +535,7 @@ PanelWindow {
                 text: "󰇚 " + rate.fmtTotal(rate.totalRxMb) + "   \u00B7   󰕒 " + rate.fmtTotal(rate.totalTxMb)
                 color: colors.alpha(colors.outline, 0.6)
                 font.family: colors.fontSans
-                font.pixelSize: 9
+                font.pixelSize: 12
                 font.letterSpacing: 0.5
             }
 
@@ -556,7 +556,7 @@ PanelWindow {
                     text: root.errorText
                     color: colors.error
                     font.family: colors.fontSans
-                    font.pixelSize: 10
+                    font.pixelSize: 12
                     wrapMode: Text.WrapAnywhere
                 }
             }
@@ -572,7 +572,7 @@ PanelWindow {
                 placeholderTextColor: colors.alpha(colors.outline,0.5)
                 color: colors.foreground
                 font.family: colors.fontSans
-                font.pixelSize: 11
+                font.pixelSize: 13
                 background: Rectangle {
                     radius: 10
                     color: colors.alpha(colors.surface,0.7)
@@ -587,7 +587,7 @@ PanelWindow {
                 text: "NETWORKS (" + root.filteredNets.length + "/" + root.nets.length + ")"
                 color: colors.alpha(colors.outline, 0.6)
                 font.family: colors.fontSans
-                font.pixelSize: 7
+                font.pixelSize: 10
                 font.letterSpacing: 1.3
                 font.weight: Font.Bold
                 Layout.alignment: Qt.AlignVCenter
@@ -656,14 +656,14 @@ PanelWindow {
                                      : hovered ? colors.foreground
                                      : colors.alpha(colors.foreground, 0.75)
                                 font.family: colors.fontSans
-                                font.pixelSize: 14
+                                font.pixelSize: 15
                             }
 
                             Text {
                                 text: modelData.name.trim() === "" ? "(hidden network)" : modelData.name.trim()
                                 color: modelData.connected ? colors.primary : colors.foreground
                                 font.family: colors.fontSans
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                                 font.weight: modelData.connected ? Font.DemiBold : Font.Medium
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
@@ -682,7 +682,7 @@ PanelWindow {
                                     text: "saved"
                                     color: colors.alpha(colors.outline, 0.7)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                 }
                             }
 
@@ -696,7 +696,7 @@ PanelWindow {
                                     text: "󰆴"
                                     color: fgMouse.containsMouse ? colors.error : colors.alpha(colors.outline, 0.65)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 11
+                                    font.pixelSize: 13
                                 }
                                 MouseArea {
                                     id: fgMouse
@@ -711,7 +711,7 @@ PanelWindow {
                                 text: ""
                                 color: colors.alpha(colors.outline, 0.65)
                                 font.family: colors.fontSans
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                             }
 
                             Text {
@@ -719,7 +719,7 @@ PanelWindow {
                                 text: ""
                                 color: colors.primary
                                 font.family: colors.fontSans
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                             }
                         }
 
@@ -739,7 +739,7 @@ PanelWindow {
                                 bottomPadding: 8
                                 echoMode: TextInput.Password
                                 font.family: colors.fontSans
-                                font.pixelSize: 12
+                                font.pixelSize: 14
                                 color: colors.foreground
                                 placeholderText: "Enter WiFi password…"
                                 placeholderTextColor: colors.alpha(colors.outline,0.6)
@@ -763,7 +763,7 @@ PanelWindow {
                                     text: "Join"
                                     color: pwField.text.length >= 8 ? colors.background : colors.alpha(colors.outline,0.6)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 11
+                                    font.pixelSize: 13
                                     font.weight: Font.Bold
                                 }
 
@@ -785,7 +785,7 @@ PanelWindow {
                             text: "connecting…"
                             color: colors.alpha(colors.primary, 0.9)
                             font.family: colors.fontSans
-                            font.pixelSize: 9
+                            font.pixelSize: 12
                             SequentialAnimation on opacity {
                                 running: isConnecting
                                 loops: Animation.Infinite
@@ -827,7 +827,7 @@ PanelWindow {
                 text: "↑↓ select · C connect · D disconnect · S scan · F forget"
                 color: colors.alpha(colors.outline, 0.5)
                 font.family: colors.fontSans
-                font.pixelSize: 8
+                font.pixelSize: 11
                 font.letterSpacing: 0.3
             }
 
@@ -873,7 +873,7 @@ PanelWindow {
                                 text: ""
                                 color: colors.primary
                                 font.family: colors.fontSans
-                                font.pixelSize: 12
+                                font.pixelSize: 14
                                 RotationAnimation on rotation {
                                     running: root.speedTesting
                                     loops: Animation.Infinite
@@ -886,7 +886,7 @@ PanelWindow {
                                 text: root.speedTesting ? "testing" : "󰓄  Speed test"
                                 color: colors.primary
                                 font.family: colors.fontSans
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                                 font.weight: Font.DemiBold
                             }
                         }
@@ -915,7 +915,7 @@ PanelWindow {
                         text: "Mbps"
                         color: colors.primary
                         font.family: colors.fontSans
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                         font.weight: Font.Bold
                         Layout.alignment: Qt.AlignBottom
                     }
@@ -988,7 +988,7 @@ PanelWindow {
                         text: "throughput trace appears while testing"
                         color: colors.alpha(colors.outline, 0.5)
                         font.family: colors.fontSans
-                        font.pixelSize: 8
+                        font.pixelSize: 11
                     }
                 }
 
@@ -1021,7 +1021,7 @@ PanelWindow {
                           : "ready — press speed test"
                     color: root.stPhase === 3 ? colors.secondary : colors.alpha(colors.outline, 0.6)
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                     font.weight: Font.Bold
                 }
             }

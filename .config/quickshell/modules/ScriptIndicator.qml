@@ -73,7 +73,7 @@ Item {
             text: root.text
             color: root.activeColor
             font.family: colors.fontSans
-            font.pixelSize: 13
+            font.pixelSize: 14
         }
 
         MouseArea {

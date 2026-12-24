@@ -16,7 +16,7 @@ Item {
     readonly property bool critical: cls === "critical"
 
     implicitWidth: visible ? label.implicitWidth + 32 : 0
-    implicitHeight: 30
+    implicitHeight: 34
     visible: text !== ""
 
     Process {
@@ -75,7 +75,7 @@ Item {
                  : root.hovered ? colors.foreground
                  : colors.foreground
             font.family: colors.fontSans
-            font.pixelSize: 11
+            font.pixelSize: 13
             font.weight: Font.DemiBold
             font.letterSpacing: 0.3
             Behavior on color { ColorAnimation { duration: 300 } }

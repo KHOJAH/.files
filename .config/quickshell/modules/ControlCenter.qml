@@ -403,7 +403,7 @@ FloatingWindow {
                     text: qToggle.iconGlyph
                     color: qToggle.iconColor
                     font.family: colors.fontSans
-                    font.pixelSize: 13
+                    font.pixelSize: 14
                     Behavior on color { ColorAnimation { duration: 180 } }
                 }
             }
@@ -419,7 +419,7 @@ FloatingWindow {
                         ? colors.alpha(colors.foreground, 0.88)
                         : (qToggle.active ? colors.foreground : colors.alpha(colors.outline, 0.70))
                     font.family: colors.fontSans
-                    font.pixelSize: 8
+                    font.pixelSize: 11
                     font.weight: Font.Bold
                     font.letterSpacing: 0.8
                     elide: Text.ElideRight
@@ -431,7 +431,7 @@ FloatingWindow {
                     text: qToggle.statusText
                     color: qToggle.statusColor
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight
                     Layout.fillWidth: true
@@ -595,14 +595,14 @@ FloatingWindow {
                                 text: ""
                                 color: colors.primary
                                 font.family: colors.fontSans
-                                font.pixelSize: 9
+                                font.pixelSize: 12
                                 Layout.alignment: Qt.AlignVCenter
                             }
                             Text {
                                 text: "NOW PLAYING"
                                 color: colors.alpha(colors.foreground, 0.90)
                                 font.family: colors.fontSans
-                                font.pixelSize: 7
+                                font.pixelSize: 10
                                 font.weight: Font.Bold
                                 font.letterSpacing: 1.3
                                 Layout.alignment: Qt.AlignVCenter
@@ -782,7 +782,7 @@ FloatingWindow {
                                                 anchors.fill: parent
                                                 visible: !root.hasPlayer || root.player.trackArtUrl === ""
                                                 color: colors.alpha(colors.primary, 0.35)
-                                                Text { anchors.centerIn: parent; text: ""; color: colors.primary; font.pixelSize: 14 }
+                                                Text { anchors.centerIn: parent; text: ""; color: colors.primary; font.pixelSize: 15 }
                                             }
                                         }
 
@@ -996,7 +996,7 @@ FloatingWindow {
                                         text: root.hasPlayer ? (root.player.identity || "MUSIC").toUpperCase() : "MUSIC"
                                         color: colors.alpha(colors.outline, 0.75)
                                         font.family: colors.fontSans
-                                        font.pixelSize: 8
+                                        font.pixelSize: 11
                                         font.weight: Font.Bold
                                         font.letterSpacing: 1.2
                                         Layout.alignment: Qt.AlignVCenter
@@ -1073,7 +1073,7 @@ FloatingWindow {
                                             text: root.isPlaying ? "PLAYING" : "PAUSED"
                                             color: root.isPlaying ? colors.primary : colors.alpha(colors.foreground, 0.6)
                                             font.family: colors.fontSans
-                                            font.pixelSize: 8
+                                            font.pixelSize: 11
                                             font.weight: Font.Bold
                                             font.letterSpacing: 0.8
                                         }
@@ -1090,7 +1090,7 @@ FloatingWindow {
                                     text: root.npTitle
                                     color: root.hasPlayer ? colors.foreground : colors.alpha(colors.foreground, 0.5)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 14
+                                    font.pixelSize: 15
                                     font.weight: Font.ExtraBold
                                     elide: Text.ElideRight
                                     maximumLineCount: 1
@@ -1100,7 +1100,7 @@ FloatingWindow {
                                     text: root.hasPlayer ? root.npArtist : "No player active"
                                     color: colors.alpha(colors.foreground, 0.72)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 10
+                                    font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                     elide: Text.ElideRight
                                     maximumLineCount: 1
@@ -1183,7 +1183,7 @@ FloatingWindow {
                                     text: root.npCur
                                     color: colors.alpha(colors.foreground, 0.65)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 9
+                                    font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                 }
                                 Item { Layout.fillWidth: true }
@@ -1191,7 +1191,7 @@ FloatingWindow {
                                     text: root.npTot
                                     color: colors.alpha(colors.foreground, 0.65)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 9
+                                    font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -1214,7 +1214,7 @@ FloatingWindow {
                                         border.color: (shufBtn.supported && root.player.shuffle) ? colors.alpha(colors.tertiary, 0.50) : colors.alpha(colors.outline, 0.15)
                                         scale: shufMa.pressed ? 0.92 : shufMa.containsMouse ? 1.08 : 1
                                         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                                        Text { anchors.centerIn: parent; text: "󰒝"; color: (shufBtn.supported && root.player.shuffle) ? colors.tertiary : shufMa.containsMouse ? colors.foreground : colors.alpha(colors.foreground, 0.85); font.family: colors.fontSans; font.pixelSize: 12 }
+                                        Text { anchors.centerIn: parent; text: "󰒝"; color: (shufBtn.supported && root.player.shuffle) ? colors.tertiary : shufMa.containsMouse ? colors.foreground : colors.alpha(colors.foreground, 0.85); font.family: colors.fontSans; font.pixelSize: 14 }
                                         MouseArea { id: shufMa; anchors.fill: parent; hoverEnabled: true; onClicked: if (root.hasPlayer) root.player.shuffle = !root.player.shuffle }
                                     }
                                     // Previous
@@ -1225,7 +1225,7 @@ FloatingWindow {
                                         border.color: prevMa.containsMouse ? colors.alpha(colors.primary, 0.45) : colors.alpha(colors.outline, 0.15)
                                         scale: prevMa.pressed ? 0.92 : prevMa.containsMouse ? 1.08 : 1
                                         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                                        Text { anchors.centerIn: parent; text: "󰒮"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 13 }
+                                        Text { anchors.centerIn: parent; text: "󰒮"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14 }
                                         MouseArea { id: prevMa; anchors.fill: parent; hoverEnabled: true; onClicked: if (root.hasPlayer && root.player.canGoPrevious) root.player.previous() }
                                     }
                                     // Play / Pause Hero Button
@@ -1247,7 +1247,7 @@ FloatingWindow {
                                         border.color: nextMa.containsMouse ? colors.alpha(colors.primary, 0.45) : colors.alpha(colors.outline, 0.15)
                                         scale: nextMa.pressed ? 0.92 : nextMa.containsMouse ? 1.08 : 1
                                         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                                        Text { anchors.centerIn: parent; text: "󰒭"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 13 }
+                                        Text { anchors.centerIn: parent; text: "󰒭"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14 }
                                         MouseArea { id: nextMa; anchors.fill: parent; hoverEnabled: true; onClicked: if (root.hasPlayer && root.player.canGoNext) root.player.next() }
                                     }
                                     // Loop
@@ -1260,7 +1260,7 @@ FloatingWindow {
                                         border.color: loopBtn.isLoopActive ? colors.alpha(colors.tertiary, 0.50) : colors.alpha(colors.outline, 0.15)
                                         scale: loopMa.pressed ? 0.92 : loopMa.containsMouse ? 1.08 : 1
                                         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                                        Text { anchors.centerIn: parent; text: (root.hasPlayer && root.player.loopState === 1) ? "󰑘" : "󰑖"; color: loopBtn.isLoopActive ? colors.tertiary : loopMa.containsMouse ? colors.foreground : colors.alpha(colors.foreground, 0.85); font.family: colors.fontSans; font.pixelSize: 12 }
+                                        Text { anchors.centerIn: parent; text: (root.hasPlayer && root.player.loopState === 1) ? "󰑘" : "󰑖"; color: loopBtn.isLoopActive ? colors.tertiary : loopMa.containsMouse ? colors.foreground : colors.alpha(colors.foreground, 0.85); font.family: colors.fontSans; font.pixelSize: 14 }
                                         MouseArea { id: loopMa; anchors.fill: parent; hoverEnabled: true; onClicked: if (root.hasPlayer) { var s = root.player.loopState || 0; root.player.loopState = s === 0 ? 2 : (s === 2 ? 1 : 0) } }
                                     }
                                 }
@@ -1295,7 +1295,7 @@ FloatingWindow {
                     ColumnLayout {
                         anchors.fill: parent; anchors.margins: 11; spacing: 2
                         RowLayout { spacing: 6; Layout.fillWidth: true
-                            Text { text: "WEATHER"; color: colors.alpha(colors.foreground,0.62); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.4; Layout.alignment: Qt.AlignVCenter }
+                            Text { text: "WEATHER"; color: colors.alpha(colors.foreground,0.62); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.4; Layout.alignment: Qt.AlignVCenter }
                             Item { Layout.fillWidth: true }
                             Rectangle {
                                 radius: 9
@@ -1304,7 +1304,7 @@ FloatingWindow {
                                 width: Math.min(locText.implicitWidth + 20, 140); height: 20
                                 color: colors.alpha(colors.tertiary, 0.18)
                                 border.width: 1; border.color: colors.alpha(colors.tertiary, 0.42)
-                                Text { id: locText; anchors.centerIn: parent; width: parent.width - 12; elide: Text.ElideRight; horizontalAlignment: Text.AlignHCenter; text: "󰍎 " + root.weatherLoc; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold }
+                                Text { id: locText; anchors.centerIn: parent; width: parent.width - 12; elide: Text.ElideRight; horizontalAlignment: Text.AlignHCenter; text: "󰍎 " + root.weatherLoc; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold }
                             }
                         }
                         RowLayout { Layout.fillWidth: true; Layout.topMargin: 6; spacing: 10
@@ -1326,34 +1326,34 @@ FloatingWindow {
                             }
                             ColumnLayout { Layout.fillWidth: true; spacing: 1; clip: true
                                 Text { text: root.weatherTemp; color: colors.foreground; font.family: "Iceland"; font.pixelSize: 42; font.weight: Font.Normal; lineHeight: 0.95; elide: Text.ElideRight; maximumLineCount: 1; Layout.fillWidth: true }
-                                Text { text: root.weatherCond; color: colors.alpha(colors.foreground,0.78); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true; maximumLineCount: 1; wrapMode: Text.NoWrap }
-                                Text { text: "H:" + root.weatherHigh + "  L:" + root.weatherLow; color: colors.alpha(colors.outline,0.75); font.family: colors.fontSans; font.pixelSize: 8; elide: Text.ElideRight; maximumLineCount: 1; Layout.fillWidth: true; wrapMode: Text.NoWrap }
+                                Text { text: root.weatherCond; color: colors.alpha(colors.foreground,0.78); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true; maximumLineCount: 1; wrapMode: Text.NoWrap }
+                                Text { text: "H:" + root.weatherHigh + "  L:" + root.weatherLow; color: colors.alpha(colors.outline,0.75); font.family: colors.fontSans; font.pixelSize: 11; elide: Text.ElideRight; maximumLineCount: 1; Layout.fillWidth: true; wrapMode: Text.NoWrap }
                             }
                         }
                         Item { Layout.fillHeight: true }
                         Rectangle { Layout.fillWidth: true; height: 1; color: colors.alpha(colors.tertiary, 0.20) }
                         RowLayout { Layout.fillWidth: true; Layout.topMargin: 6; Layout.bottomMargin: 2; Layout.leftMargin: 10; spacing: 8
                             ColumnLayout { Layout.fillWidth: true; spacing: 2
-                                Text { text: "FEELS"; color: colors.alpha(colors.outline,0.60); font.family: colors.fontSans; font.pixelSize: 6; font.weight: Font.Bold; font.letterSpacing: 1.1; Layout.alignment: Qt.AlignHCenter }
+                                Text { text: "FEELS"; color: colors.alpha(colors.outline,0.60); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1.1; Layout.alignment: Qt.AlignHCenter }
                                 RowLayout { spacing: 3; Layout.alignment: Qt.AlignHCenter
-                                    Text { text: "󰔏"; color: colors.tertiary; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 13; Layout.alignment: Qt.AlignVCenter }
-                                    Text { text: root.weatherFeel; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold; Layout.alignment: Qt.AlignVCenter }
+                                    Text { text: "󰔏"; color: colors.tertiary; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 14; Layout.alignment: Qt.AlignVCenter }
+                                    Text { text: root.weatherFeel; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold; Layout.alignment: Qt.AlignVCenter }
                                 }
                             }
                             Rectangle { width: 1; height: 22; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.tertiary, 0.20) }
                             ColumnLayout { Layout.fillWidth: true; spacing: 2
-                                Text { text: "HUMIDITY"; color: colors.alpha(colors.outline,0.60); font.family: colors.fontSans; font.pixelSize: 6; font.weight: Font.Bold; font.letterSpacing: 1.1; Layout.alignment: Qt.AlignHCenter }
+                                Text { text: "HUMIDITY"; color: colors.alpha(colors.outline,0.60); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1.1; Layout.alignment: Qt.AlignHCenter }
                                 RowLayout { spacing: 3; Layout.alignment: Qt.AlignHCenter
-                                    Text { text: "󰸊"; color: colors.tertiary; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 13; Layout.alignment: Qt.AlignVCenter }
-                                    Text { text: root.weatherHumidity; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold; Layout.alignment: Qt.AlignVCenter }
+                                    Text { text: "󰸊"; color: colors.tertiary; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 14; Layout.alignment: Qt.AlignVCenter }
+                                    Text { text: root.weatherHumidity; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold; Layout.alignment: Qt.AlignVCenter }
                                 }
                             }
                             Rectangle { width: 1; height: 22; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.tertiary, 0.20) }
                             ColumnLayout { Layout.fillWidth: true; spacing: 2
-                                Text { text: "WIND"; color: colors.alpha(colors.outline,0.60); font.family: colors.fontSans; font.pixelSize: 6; font.weight: Font.Bold; font.letterSpacing: 1.1; Layout.alignment: Qt.AlignHCenter }
+                                Text { text: "WIND"; color: colors.alpha(colors.outline,0.60); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1.1; Layout.alignment: Qt.AlignHCenter }
                                 RowLayout { spacing: 3; Layout.alignment: Qt.AlignHCenter
-                                    Text { text: "󰖝"; color: colors.tertiary; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 13; Layout.alignment: Qt.AlignVCenter }
-                                    Text { text: root.weatherWind; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold; Layout.alignment: Qt.AlignVCenter }
+                                    Text { text: "󰖝"; color: colors.tertiary; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 14; Layout.alignment: Qt.AlignVCenter }
+                                    Text { text: root.weatherWind; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold; Layout.alignment: Qt.AlignVCenter }
                                 }
                             }
                         }
@@ -1491,10 +1491,10 @@ FloatingWindow {
                         ColumnLayout {
                             Layout.fillWidth: true; spacing: 4
                             RowLayout { spacing: 8; Layout.alignment: Qt.AlignVCenter; Layout.bottomMargin: 4
-                                Rectangle { width: 24; height: 24; radius: 12; color: colors.alpha(colors.secondary,0.15); border.width:1; border.color: colors.alpha(colors.secondary,0.3); Text { anchors.centerIn: parent; text: "󰃠"; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 11 } }
-                                Text { text: "BRIGHTNESS"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3 }
+                                Rectangle { width: 24; height: 24; radius: 12; color: colors.alpha(colors.secondary,0.15); border.width:1; border.color: colors.alpha(colors.secondary,0.3); Text { anchors.centerIn: parent; text: "󰃠"; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 13 } }
+                                Text { text: "BRIGHTNESS"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3 }
                                 Item { Layout.fillWidth: true }
-                                Text { text: Math.round(root.brightness*100)+"%"; Layout.alignment: Qt.AlignVCenter; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold }
+                                Text { text: Math.round(root.brightness*100)+"%"; Layout.alignment: Qt.AlignVCenter; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold }
                             }
                             Slider {
                                 id: briSlider
@@ -1511,10 +1511,10 @@ FloatingWindow {
                         ColumnLayout {
                             Layout.fillWidth: true; spacing: 4
                             RowLayout { spacing: 8; Layout.alignment: Qt.AlignVCenter; Layout.bottomMargin: 4
-                                Rectangle { width: 24; height: 24; radius: 12; color: colors.alpha(colors.primary,0.15); border.width:1; border.color: colors.alpha(colors.primary,0.3); Text { anchors.centerIn: parent; text: root.muted ? "󰝟" : ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 11 } MouseArea { anchors.fill: parent; onClicked: { root.muted=!root.muted; Quickshell.execDetached(["sh","-c","wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle >/dev/null 2>&1 &"]) } } }
-                                Text { text: "VOLUME"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3 }
+                                Rectangle { width: 24; height: 24; radius: 12; color: colors.alpha(colors.primary,0.15); border.width:1; border.color: colors.alpha(colors.primary,0.3); Text { anchors.centerIn: parent; text: root.muted ? "󰝟" : ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 13 } MouseArea { anchors.fill: parent; onClicked: { root.muted=!root.muted; Quickshell.execDetached(["sh","-c","wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle >/dev/null 2>&1 &"]) } } }
+                                Text { text: "VOLUME"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3 }
                                 Item { Layout.fillWidth: true }
-                                Text { text: Math.round(root.volume*100)+"%"; Layout.alignment: Qt.AlignVCenter; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold }
+                                Text { text: Math.round(root.volume*100)+"%"; Layout.alignment: Qt.AlignVCenter; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold }
                             }
                             Slider {
                                 id: volSlider
@@ -1531,14 +1531,14 @@ FloatingWindow {
                         ColumnLayout {
                             Layout.fillWidth: true; spacing: 4
                             RowLayout { spacing: 8; Layout.alignment: Qt.AlignVCenter; Layout.bottomMargin: 4
-                                Rectangle { width: 24; height: 24; radius: 12; color: colors.alpha(colors.tertiary,0.15); border.width:1; border.color: colors.alpha(colors.tertiary,0.3); Text { anchors.centerIn: parent; text: "󰋊"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 11 } }
-                                Text { text: "SPACE"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3 }
+                                Rectangle { width: 24; height: 24; radius: 12; color: colors.alpha(colors.tertiary,0.15); border.width:1; border.color: colors.alpha(colors.tertiary,0.3); Text { anchors.centerIn: parent; text: "󰋊"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 13 } }
+                                Text { text: "SPACE"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3 }
                                 Item { Layout.fillWidth: true }
                                 Row {
                                     spacing: 4
                                     Layout.alignment: Qt.AlignVCenter
-                                    Text { text: root.diskPct + "%"; Layout.alignment: Qt.AlignVCenter; color: root.diskPct > 90 ? colors.error : (root.diskPct > 75 ? colors.secondary : colors.tertiary); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold }
-                                    Text { text: root.diskUsed + " / " + root.diskTotal; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Medium }
+                                    Text { text: root.diskPct + "%"; Layout.alignment: Qt.AlignVCenter; color: root.diskPct > 90 ? colors.error : (root.diskPct > 75 ? colors.secondary : colors.tertiary); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold }
+                                    Text { text: root.diskUsed + " / " + root.diskTotal; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Medium }
                                 }
                             }
                             Item {
@@ -1574,8 +1574,8 @@ FloatingWindow {
                         ColumnLayout {
                             Layout.fillWidth: true; Layout.preferredWidth: 90; spacing: 4
                             RowLayout { spacing: 8
-                                Rectangle { width: 22; height: 22; radius: 11; color: colors.alpha(colors.tertiary,0.15); border.width:1; border.color: colors.alpha(colors.tertiary,0.3); Text { anchors.centerIn: parent; text: "󰐊"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 11 } }
-                                Text { text: "VISUALIZER"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3 }
+                                Rectangle { width: 22; height: 22; radius: 11; color: colors.alpha(colors.tertiary,0.15); border.width:1; border.color: colors.alpha(colors.tertiary,0.3); Text { anchors.centerIn: parent; text: "󰐊"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 13 } }
+                                Text { text: "VISUALIZER"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3 }
                             }
                             Item {
                                 Layout.fillWidth: true; Layout.fillHeight: true
@@ -1601,7 +1601,7 @@ FloatingWindow {
                                         }
                                     }
                                 }
-                                Text { anchors.centerIn: parent; visible: root.vizLevels.length===0; text: "listening…"; color: colors.alpha(colors.outline,0.45); font.family: colors.fontSans; font.pixelSize: 7 }
+                                Text { anchors.centerIn: parent; visible: root.vizLevels.length===0; text: "listening…"; color: colors.alpha(colors.outline,0.45); font.family: colors.fontSans; font.pixelSize: 10 }
                             }
                         }
                     }
@@ -1673,29 +1673,29 @@ FloatingWindow {
                                 ctx.fillStyle=colors.tertiary; ctx.fill()
                             }
                         }
-                        Text { anchors.centerIn: parent; visible: netRate.rxHistory.length<2; text: "collecting…"; color: colors.alpha(colors.outline,0.45); font.family: colors.fontSans; font.pixelSize: 7 }
+                        Text { anchors.centerIn: parent; visible: netRate.rxHistory.length<2; text: "collecting…"; color: colors.alpha(colors.outline,0.45); font.family: colors.fontSans; font.pixelSize: 10 }
                     }
                     Rectangle { width: 1; height: parent.height - 16; color: colors.alpha(colors.outline,0.12) }
                     ColumnLayout {
                         Layout.fillWidth: true; Layout.fillHeight: true; spacing: 1
                         Layout.alignment: Qt.AlignHCenter
                         RowLayout { spacing: 5; Layout.alignment: Qt.AlignHCenter
-                            Rectangle { width: 18; height: 18; radius: 9; color: colors.alpha(colors.primary,0.15); border.width:1; border.color: colors.alpha(colors.primary,0.3); Text { anchors.centerIn: parent; text: "󰇚"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 9 } }
-                            Text { text: netRate.fmt(netRate.rxKbs); Layout.alignment: Qt.AlignVCenter; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold }
+                            Rectangle { width: 18; height: 18; radius: 9; color: colors.alpha(colors.primary,0.15); border.width:1; border.color: colors.alpha(colors.primary,0.3); Text { anchors.centerIn: parent; text: "󰇚"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 12 } }
+                            Text { text: netRate.fmt(netRate.rxKbs); Layout.alignment: Qt.AlignVCenter; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14; font.weight: Font.ExtraBold }
                         }
-                        Text { text: "DOWNLOAD"; color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 6; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignHCenter }
-                        Text { text: "today " + netRate.fmtTotal(netRate.totalRxMb); color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 6; Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter }
+                        Text { text: "DOWNLOAD"; color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignHCenter }
+                        Text { text: "today " + netRate.fmtTotal(netRate.totalRxMb); color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 9; Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter }
                     }
                     Rectangle { width: 1; height: parent.height - 16; color: colors.alpha(colors.outline,0.12) }
                     ColumnLayout {
                         Layout.fillWidth: true; Layout.fillHeight: true; spacing: 1
                         Layout.alignment: Qt.AlignHCenter
                         RowLayout { spacing: 5; Layout.alignment: Qt.AlignHCenter
-                            Rectangle { width: 18; height: 18; radius: 9; color: colors.alpha(colors.secondary,0.15); border.width:1; border.color: colors.alpha(colors.secondary,0.3); Text { anchors.centerIn: parent; text: "󰕒"; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 9 } }
-                            Text { text: netRate.fmt(netRate.txKbs); Layout.alignment: Qt.AlignVCenter; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold }
+                            Rectangle { width: 18; height: 18; radius: 9; color: colors.alpha(colors.secondary,0.15); border.width:1; border.color: colors.alpha(colors.secondary,0.3); Text { anchors.centerIn: parent; text: "󰕒"; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 12 } }
+                            Text { text: netRate.fmt(netRate.txKbs); Layout.alignment: Qt.AlignVCenter; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14; font.weight: Font.ExtraBold }
                         }
-                        Text { text: "UPLOAD"; color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 6; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignHCenter }
-                        Text { text: "today " + netRate.fmtTotal(netRate.totalTxMb); color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 6; Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter }
+                        Text { text: "UPLOAD"; color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignHCenter }
+                        Text { text: "today " + netRate.fmtTotal(netRate.totalTxMb); color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 9; Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter }
                     }
                 }
             }
@@ -1715,7 +1715,7 @@ FloatingWindow {
                         anchors.fill: parent; anchors.margins: 10; spacing: 3
                         RowLayout {
                             Layout.fillWidth: true
-                            Text { text: "PET — HORNET"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.2 }
+                            Text { text: "PET — HORNET"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.2 }
                             Item { Layout.fillWidth: true }
                         }
                         Item {
@@ -1757,7 +1757,7 @@ FloatingWindow {
                         RowLayout {
                             Layout.alignment: Qt.AlignHCenter; spacing: 5
                             Rectangle { width: 6; height: 6; radius: 3; color: colors.primary }
-                            Text { text: "ALIVE"; color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 6; font.weight: Font.Bold; font.letterSpacing: 1 }
+                            Text { text: "ALIVE"; color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1 }
                         }
                     }
                 }
@@ -1769,9 +1769,9 @@ FloatingWindow {
                     clip: true
                     ColumnLayout {
                         anchors.fill: parent; anchors.margins: 10; spacing: 5
-                        Text { text: "ACTIVITY — 7 DAYS"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3 }
+                        Text { text: "ACTIVITY — 7 DAYS"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3 }
                         Item { Layout.fillWidth: true }
-                        Text { text: "PEAK " + root.fmtDurShort(root.activityMax); Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.primary,0.75); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold }
+                        Text { text: "PEAK " + root.fmtDurShort(root.activityMax); Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.primary,0.75); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold }
                         RowLayout {
                             Layout.fillWidth: true; Layout.fillHeight: true; spacing: 5
                             Repeater {
@@ -1807,13 +1807,13 @@ FloatingWindow {
                                             anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter
                                             text: modelData.dow
                                             color: modelData.today ? colors.primary : colors.alpha(colors.outline,0.6)
-                                            font.family: colors.fontSans; font.pixelSize: 7; font.weight: modelData.today ? Font.Bold : Font.Normal
+                                            font.family: colors.fontSans; font.pixelSize: 10; font.weight: modelData.today ? Font.Bold : Font.Normal
                                         }
                                         Text {
                                             anchors.top: parent.top; anchors.topMargin: 10; anchors.horizontalCenter: parent.horizontalCenter
                                             text: root.fmtDurShort(modelData.secs || 0)
                                             color: modelData.today ? colors.primary : colors.alpha(colors.outline,0.55)
-                                            font.family: colors.fontSans; font.pixelSize: 7; font.weight: modelData.today ? Font.Bold : Font.Normal
+                                            font.family: colors.fontSans; font.pixelSize: 10; font.weight: modelData.today ? Font.Bold : Font.Normal
                                         }
                                     }
                                 }
@@ -1835,22 +1835,22 @@ FloatingWindow {
                             Rectangle {
                                 width: 22; height: 22; radius: 11
                                 color: prevCalMa.containsMouse ? colors.alpha(colors.primary,0.2) : colors.alpha(colors.primary,0.08)
-                                Text { anchors.centerIn: parent; text: "‹"; color: colors.primary; font.pixelSize: 12 }
+                                Text { anchors.centerIn: parent; text: "‹"; color: colors.primary; font.pixelSize: 14 }
                                 MouseArea { id: prevCalMa; anchors.fill: parent; hoverEnabled: true; onClicked: { root.calOffset -= 1; root.rebuildCal() } }
                             }
-                            Text { text: root.calTitle; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.ExtraBold; Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter }
+                            Text { text: root.calTitle; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 13; font.weight: Font.ExtraBold; Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter }
                             Rectangle {
                                 visible: root.calOffset !== 0
                                 width: todayTxt.implicitWidth + 14; height: 22; radius: 11
                                 color: todayMa.containsMouse ? colors.alpha(colors.primary,0.2) : colors.alpha(colors.primary,0.08)
                                 border.width: 1; border.color: colors.alpha(colors.primary,0.3)
-                                Text { id: todayTxt; anchors.centerIn: parent; text: "today"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold }
+                                Text { id: todayTxt; anchors.centerIn: parent; text: "today"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold }
                                 MouseArea { id: todayMa; anchors.fill: parent; hoverEnabled: true; onClicked: { root.calOffset = 0; root.rebuildCal() } }
                             }
                             Rectangle {
                                 width: 22; height: 22; radius: 11
                                 color: nextCalMa.containsMouse ? colors.alpha(colors.primary,0.2) : colors.alpha(colors.primary,0.08)
-                                Text { anchors.centerIn: parent; text: "›"; color: colors.primary; font.pixelSize: 12 }
+                                Text { anchors.centerIn: parent; text: "›"; color: colors.primary; font.pixelSize: 14 }
                                 MouseArea { id: nextCalMa; anchors.fill: parent; hoverEnabled: true; onClicked: { root.calOffset += 1; root.rebuildCal() } }
                             }
                         }
@@ -1858,16 +1858,16 @@ FloatingWindow {
                             Layout.fillWidth: true
                             spacing: 6
                             Text { id: calClock; text: "--:--"; Layout.alignment: Qt.AlignVCenter; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 20; font.weight: Font.ExtraBold }
-                            Text { id: calSecs; text: "--"; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: 3; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold }
+                            Text { id: calSecs; text: "--"; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: 3; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold }
                             Item { Layout.fillWidth: true }
                             Rectangle {
                                 Layout.alignment: Qt.AlignVCenter
                                 width: calWeek.implicitWidth + 12; height: 18; radius: 9
                                 color: colors.alpha(colors.tertiary, 0.14)
                                 border.width: 1; border.color: colors.alpha(colors.tertiary, 0.3)
-                                Text { id: calWeek; anchors.centerIn: parent; text: "W–"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold }
+                                Text { id: calWeek; anchors.centerIn: parent; text: "W–"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold }
                             }
-                            Text { id: calDate; text: "—"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 0.8 }
+                            Text { id: calDate; text: "—"; Layout.alignment: Qt.AlignVCenter; color: colors.alpha(colors.outline,0.65); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 0.8 }
                             Timer {
                                 interval: 1000; running: root.open; repeat: true; triggeredOnStart: true
                                 onTriggered: {
@@ -1888,7 +1888,7 @@ FloatingWindow {
                                     required property int index
                                     text: modelData
                                     color: index >= 5 ? colors.alpha(colors.tertiary,0.65) : colors.alpha(colors.outline,0.5)
-                                    font.family: colors.fontSans; font.pixelSize: 6; font.weight: Font.Bold
+                                    font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold
                                     Layout.alignment: Qt.AlignHCenter
                                 }
                             }
@@ -1898,7 +1898,7 @@ FloatingWindow {
                                     required property var modelData
                                     Layout.fillWidth: true; Layout.fillHeight: true; Layout.preferredHeight: 14; radius: 6
                                     color: modelData.today ? colors.primary : dayMa.containsMouse ? colors.alpha(colors.surfaceVariant,0.4) : "transparent"
-                                    Text { anchors.centerIn: parent; visible: modelData.d > 0; text: modelData.d; color: modelData.today ? colors.background : (modelData.wd >= 5 ? colors.alpha(colors.foreground,0.45) : colors.alpha(colors.foreground,0.8)); font.family: colors.fontSans; font.pixelSize: 8; font.weight: modelData.today ? Font.Bold : Font.Normal }
+                                    Text { anchors.centerIn: parent; visible: modelData.d > 0; text: modelData.d; color: modelData.today ? colors.background : (modelData.wd >= 5 ? colors.alpha(colors.foreground,0.45) : colors.alpha(colors.foreground,0.8)); font.family: colors.fontSans; font.pixelSize: 11; font.weight: modelData.today ? Font.Bold : Font.Normal }
                                     MouseArea { id: dayMa; anchors.fill: parent; hoverEnabled: true }
                                 }
                             }
@@ -1911,7 +1911,7 @@ FloatingWindow {
             Text {
                 text: "Esc or SUPER ALT P to close  •  regular window — move / resize / tile like any other"
                 color: colors.alpha(colors.outline, 0.38)
-                font.family: colors.fontSans; font.pixelSize: 7; Layout.alignment: Qt.AlignHCenter
+                font.family: colors.fontSans; font.pixelSize: 10; Layout.alignment: Qt.AlignHCenter
             }
         }
     }

@@ -36,7 +36,7 @@ Item {
             text: root.dnd ? "󰂛" : "󰂚"
             color: colors.error
             font.family: colors.fontSans
-            font.pixelSize: 13
+            font.pixelSize: 14
 
             Behavior on color { ColorAnimation { duration: 300 } }
         }

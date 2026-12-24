@@ -75,7 +75,7 @@ WlSessionLock {
                         placeholderTextColor: Qt.rgba(1,1,1,0.5)
                         color: "white"
                         font.family: "FiraCode Nerd Font"
-                        font.pixelSize: 14
+                        font.pixelSize: 15
                         echoMode: TextInput.Password
                         background: null
                         onAccepted: {
@@ -89,7 +89,7 @@ WlSessionLock {
                     text: ""
                     color: "#ff9e64"
                     font.family: "FiraCode Nerd Font"
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     Layout.alignment: Qt.AlignHCenter
                 }
                 PamContext {
@@ -119,7 +119,7 @@ WlSessionLock {
                     text: ""
                     color: Qt.rgba(1,1,1,0.6)
                     font.family: "FiraCode Nerd Font"
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     Timer {
                         interval: 5000; running: true; repeat: true; triggeredOnStart: true
                         onTriggered: {
@@ -135,7 +135,7 @@ WlSessionLock {
                     text: ""
                     color: Qt.rgba(1,1,1,0.6)
                     font.family: "FiraCode Nerd Font"
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     Timer {
                         interval: 10000; running: true; repeat: true; triggeredOnStart: true
                         onTriggered: {

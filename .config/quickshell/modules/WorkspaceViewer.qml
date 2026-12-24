@@ -189,7 +189,7 @@ PanelWindow {
                     text: "← → cycle · 1-9 jump · SHIFT+1-9 move window · click focuses · ESC"
                     color: colors.alpha(colors.outline, 0.55)
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                     font.weight: Font.Bold
                     font.letterSpacing: 1
                 }
@@ -296,7 +296,7 @@ PanelWindow {
                                          : cell.hovered ? colors.foreground
                                          : colors.alpha(colors.foreground, 0.85)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 13
+                                    font.pixelSize: 14
                                     font.weight: Font.ExtraBold
                                     font.letterSpacing: 0.5
                                 }
@@ -327,7 +327,7 @@ PanelWindow {
                                         color: cell.isActive ? colors.alpha(colors.background, 0.75)
                                              : colors.alpha(colors.outline, 0.7)
                                         font.family: colors.fontSans
-                                        font.pixelSize: 8
+                                        font.pixelSize: 11
                                         font.weight: Font.Bold
                                     }
                                 }
@@ -387,7 +387,7 @@ PanelWindow {
                                             color: cell.isActive ? colors.alpha(colors.background, 0.5)
                                                  : colors.alpha(colors.outline, 0.35)
                                             font.family: colors.fontSans
-                                            font.pixelSize: 7
+                                            font.pixelSize: 10
                                             font.weight: Font.Bold
                                             font.letterSpacing: 1.5
                                         }
@@ -421,7 +421,7 @@ PanelWindow {
                                                  : cell.hovered ? colors.alpha(colors.foreground, 0.9)
                                                  : colors.alpha(colors.foreground, 0.65)
                                             font.family: colors.fontSans
-                                            font.pixelSize: 9
+                                            font.pixelSize: 12
                                             font.weight: modelData.activated ? Font.DemiBold : Font.Medium
                                         }
 
@@ -451,7 +451,7 @@ PanelWindow {
                                     color: cell.isActive ? colors.alpha(colors.background, 0.55)
                                          : colors.alpha(colors.outline, 0.5)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                     font.weight: Font.Bold
                                 }
 
@@ -463,7 +463,7 @@ PanelWindow {
                                     color: cell.isActive ? colors.alpha(colors.background, 0.6)
                                          : colors.alpha(colors.outline, 0.4)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 9
+                                    font.pixelSize: 12
                                     font.weight: Font.Medium
                                 }
                             }

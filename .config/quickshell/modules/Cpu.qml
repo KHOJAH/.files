@@ -24,7 +24,7 @@ Item {
     onUsageChanged: if (usage >= 0) lastUsage = usage
 
     implicitWidth: label.implicitWidth + 32
-    implicitHeight: 30
+    implicitHeight: 34
 
     Process {
         id: proc
@@ -68,7 +68,7 @@ Item {
             text: "󰻠 " + root.usage + "%"
             color: root.hovered ? colors.foreground : colors.secondary
             font.family: colors.fontSans
-            font.pixelSize: 11
+            font.pixelSize: 13
             font.weight: Font.DemiBold
             font.letterSpacing: 0.3
             Behavior on color { ColorAnimation { duration: 300 } }

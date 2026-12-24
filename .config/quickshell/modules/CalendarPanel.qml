@@ -156,7 +156,7 @@ PanelWindow {
                         width: 56; height: 26; radius: 13
                         color: todayMa.containsMouse ? colors.alpha(colors.primary,0.15) : colors.alpha(colors.surface,0.5)
                         border.width:1; border.color: colors.alpha(colors.primary,0.3)
-                        Text { anchors.centerIn: parent; text: "Today"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.DemiBold }
+                        Text { anchors.centerIn: parent; text: "Today"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.DemiBold }
                         MouseArea { id: todayMa; anchors.fill: parent; hoverEnabled:true; onClicked: { root.currentMonth=new Date(new Date().getFullYear(), new Date().getMonth(),1); root.selectedDate=new Date() } }
                     }
                 }
@@ -174,7 +174,7 @@ PanelWindow {
                         text: modelData
                         color: colors.tertiary
                         font.family: colors.fontSans
-                        font.pixelSize: 9
+                        font.pixelSize: 12
                         font.weight: Font.Bold
                         font.letterSpacing: 0.5
                     }
@@ -218,7 +218,7 @@ PanelWindow {
                                 text: d.getDate()
                                 color: isSelected ? colors.background : isCurrentMonth ? colors.foreground : colors.alpha(colors.outline,0.4)
                                 font.family: colors.fontSans
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                                 font.weight: isSelected||isToday ? Font.DemiBold : Font.Medium
                                 Layout.alignment: Qt.AlignHCenter
                             }
@@ -256,7 +256,7 @@ PanelWindow {
                     text: "Reminders — " + Qt.formatDate(root.selectedDate, "dd MMM")
                     color: colors.secondary
                     font.family: colors.fontSans
-                    font.pixelSize: 10
+                    font.pixelSize: 12
                     font.weight: Font.DemiBold
                     Layout.fillWidth: true
                 }
@@ -265,7 +265,7 @@ PanelWindow {
                     text: root.reminders.filter(function(r){return r.date===fmtDate(root.selectedDate)}).length + ""
                     color: colors.tertiary
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                 }
             }
 
@@ -337,7 +337,7 @@ PanelWindow {
                                 text: root.pomodoroMode ? (root.pomodoroIsBreak ? "BREAK" : "FOCUS") + " · " + (root.pomodoroCycles+1) : "TIMER"
                                 color: root.pomodoroMode ? colors.primary : colors.alpha(colors.outline,0.7)
                                 font.family: colors.fontSans
-                                font.pixelSize: 9
+                                font.pixelSize: 12
                                 font.weight: Font.Bold
                                 font.letterSpacing: 1.4
                                 Layout.fillWidth: true
@@ -347,7 +347,7 @@ PanelWindow {
                                 text: root.timerTotal>0 ? Math.round((1-root.timerSeconds/root.timerTotal)*100)+"%" : "0%"
                                 color: colors.alpha(colors.foreground,0.7)
                                 font.family: colors.fontSans
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                                 font.weight: Font.Bold
                             }
                             Rectangle {
@@ -373,13 +373,13 @@ PanelWindow {
                             Rectangle {
                                 width: 68; height: 28; radius: 8
                                 color: root.timerRunning ? colors.alpha(colors.error,0.9) : colors.primary
-                                Text { anchors.centerIn: parent; text: root.timerRunning?"PAUSE":"START"; color: root.timerRunning?colors.background:colors.background; font.family: colors.fontSans; font.pixelSize:10; font.weight:Font.ExtraBold }
+                                Text { anchors.centerIn: parent; text: root.timerRunning?"PAUSE":"START"; color: root.timerRunning?colors.background:colors.background; font.family: colors.fontSans; font.pixelSize:12; font.weight:Font.ExtraBold }
                                 MouseArea { anchors.fill: parent; onClicked: root.timerRunning=!root.timerRunning }
                             }
                             Rectangle {
                                 width: 48; height: 28; radius: 8
                                 color: colors.alpha(colors.surface,0.5)
-                                Text { anchors.centerIn: parent; text: "RESET"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize:9; font.weight:Font.Bold }
+                                Text { anchors.centerIn: parent; text: "RESET"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize:12; font.weight:Font.Bold }
                                 MouseArea { anchors.fill: parent; onClicked: { root.timerRunning=false; root.timerSeconds=root.timerTotal>0?root.timerTotal: (root.pomodoroMode?root.pomodoroWork:0) } }
                             }
                         }
@@ -408,7 +408,7 @@ PanelWindow {
                                 text: modelData.text
                                 color: colors.foreground
                                 font.family: colors.fontSans
-                                font.pixelSize: 10
+                                font.pixelSize: 12
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -416,7 +416,7 @@ PanelWindow {
                                 text: "󰅖"
                                 color: delMa.containsMouse ? colors.error : colors.alpha(colors.outline,0.6)
                                 font.family: colors.fontSans
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                                 MouseArea { id: delMa; anchors.fill: parent; hoverEnabled:true; onClicked: root.delReminder(modelData.id) }
                             }
                         }
@@ -427,7 +427,7 @@ PanelWindow {
                     text: "No reminders"
                     color: colors.alpha(colors.outline,0.5)
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                     Layout.alignment: Qt.AlignHCenter
                 }
             }
@@ -447,7 +447,7 @@ PanelWindow {
                     placeholderTextColor: colors.alpha(colors.primary,0.6)
                     color: colors.foreground
                     font.family: colors.fontSans
-                    font.pixelSize: 11
+                    font.pixelSize: 13
                     background: Rectangle {
                         radius: 10
                         color: colors.alpha(colors.surface, 0.75)
@@ -460,7 +460,7 @@ PanelWindow {
                 Rectangle {
                     width: 60; height: 32; radius: 10
                     color: remInput.text.trim().length>0 ? colors.alpha(colors.primary,0.2) : colors.alpha(colors.surfaceVariant,0.3)
-                    Text { anchors.centerIn: parent; text: "Add"; color: remInput.text.trim().length>0?colors.primary:colors.alpha(colors.outline,0.5); font.family: colors.fontSans; font.pixelSize:10; font.weight: Font.DemiBold }
+                    Text { anchors.centerIn: parent; text: "Add"; color: remInput.text.trim().length>0?colors.primary:colors.alpha(colors.outline,0.5); font.family: colors.fontSans; font.pixelSize:12; font.weight: Font.DemiBold }
                     MouseArea { anchors.fill: parent; onClicked: { root.addReminder(fmtDate(root.selectedDate), remInput.text); remInput.text="" } }
                 }
             }

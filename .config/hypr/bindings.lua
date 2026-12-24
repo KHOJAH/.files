@@ -1,68 +1,53 @@
--- Keybinding overrides for Uthman rice on Omarchy
--- Maps keys to Quickshell modules and Ghostty terminal
+-- Clean Mnemonic Keybindings for Uthman Rice on Omarchy
+-- Every single letter matches its name — simple, consistent, zero duplicates.
 
--- Unbind defaults that conflict
-hl.unbind("SUPER + RETURN")
-hl.unbind("SUPER + SPACE")
-hl.unbind("SUPER + H")
-hl.unbind("SUPER + U")
-hl.unbind("SUPER + K")
-hl.unbind("SUPER + E")
-hl.unbind("SUPER + N")
+local qs = "quickshell -p ~/.config/quickshell ipc call "
+
+-- ── Everyday Core Apps ───────────────────────────────────────
+o.rebind("SUPER + SPACE",  "App launcher",    qs .. "launcher toggle")
+o.rebind("SUPER + RETURN", "Terminal",        "uwsm-app -- ghostty")
+o.rebind("SUPER + E",      "Files (Folio)",   { omarchy = "files" })
+o.rebind("SUPER + B",      "Browser",         { omarchy = "browser" })
+
+-- ── Windows & Focus ──────────────────────────────────────────
+-- SUPER + Q (Close), SUPER + F (Fullscreen), ALT + TAB (Switch window),
+-- SUPER + 1..9 (Workspaces), SUPER + Arrows (Focus / +Shift Swap) stay clean defaults.
+o.rebind("SUPER + Q",         "Close window",        hl.dsp.window.close())
+o.rebind("SUPER + SHIFT + F", "Float / tile window", hl.dsp.window.float({ action = "toggle" }))
+
+-- ── Uthman Quickshell Core Panels (1-letter mnemonics) ───────
+o.rebind("SUPER + C",         "Control Center",      qs .. "controlcenter toggle")
+o.rebind("SUPER + N",         "Notifications",       qs .. "notifications toggle")
+o.rebind("SUPER + SHIFT + N", "Toggle Do Not Disturb", qs .. "notifications toggleDnd")
+o.rebind("SUPER + W",         "Wi-Fi & Network",     qs .. "wifi toggle")
+o.rebind("SUPER + V",         "Clipboard history",   qs .. "clipboard toggle")
+o.rebind("SUPER + T",         "Theme switcher",      qs .. "theme toggle")
+o.rebind("SUPER + K",         "Keybinds cheatsheet", qs .. "keybinds toggle")
+o.rebind("SUPER + L",         "Lock screen",         "pidof hyprlock || hyprlock")
+o.rebind("SUPER + ESCAPE",    "Power menu",          qs .. "power toggle")
+o.rebind("XF86PowerOff",      "Power menu",          qs .. "power toggle", { locked = true })
+
+-- ── Power Tools & Bar Extras (Super + Shift + Letter) ────────
+o.rebind("SUPER + SHIFT + B",   "Toggle top bar",       qs .. "bar toggle")
+o.rebind("SUPER + ALT + SPACE", "Toggle island style",  qs .. "bar toggleIsland")
+o.rebind("SUPER + SHIFT + W",   "Wallpaper browser",    qs .. "wallshelf toggle")
+o.rebind("SUPER + SHIFT + S",   "System monitor",       qs .. "sysmon toggle")
+o.rebind("SUPER + SHIFT + A",   "Audio devices",        "uwsm-app -- pavucontrol")
+o.rebind("SUPER + CTRL + B",    "Bluetooth manager",    "uwsm-app -- blueman-manager")
+o.rebind("SUPER + SHIFT + O",   "Workspace overview",   qs .. "wsview toggle")
+o.rebind("SUPER + SHIFT + G",   "Activity dashboard",   qs .. "github toggle")
+o.rebind("SUPER + SHIFT + P",   "PDF library",          qs .. "pdfviewer toggle")
+o.rebind("SUPER + SHIFT + I",   "Package manager",      qs .. "pkgman toggle")
+
+-- Unbind confusing legacy duplicate bindings so Super+K stays spotless
+hl.unbind("SUPER + CTRL + V")
 hl.unbind("SUPER + COMMA")
 hl.unbind("SUPER + SHIFT + COMMA")
 hl.unbind("SUPER + ALT + COMMA")
-hl.unbind("SUPER + CTRL + V")
-hl.unbind("SUPER + V")
-hl.unbind("SUPER + CTRL + SPACE")
-hl.unbind("SUPER + ALT + B")
-hl.unbind("SUPER + W")
 hl.unbind("SUPER + SHIFT + SPACE")
-hl.unbind("SUPER + CTRL + B")
-hl.unbind("SUPER + CTRL + A")
-hl.unbind("SUPER + ALT + SPACE")
-hl.unbind("SUPER + ESCAPE")
-hl.unbind("XF86PowerOff")
-hl.unbind("SUPER + G")
-hl.unbind("SUPER + ALT + T")
 
--- Window management: Close window with SUPER + Z instead of SUPER + W
-o.bind("SUPER + Z", "Close window", hl.dsp.window.close())
-
--- Island Style Toggle (Capsule vs Trapezoid)
-o.bind("SUPER + ALT + SPACE", "Toggle island style", "quickshell -p ~/.config/quickshell ipc call bar toggleIsland")
-
--- Bluetooth & Audio Device Managers
-o.bind("SUPER + CTRL + B", "Bluetooth Manager", "uwsm-app -- blueman-manager")
-o.bind("SUPER + CTRL + A", "Audio Devices & Volume", "uwsm-app -- pavucontrol")
-
--- Top bar toggle: hide top bar to give windows full screen
-o.bind("SUPER + B", "Toggle top bar (full screen)", "quickshell -p ~/.config/quickshell ipc call bar toggle")
-o.bind("SUPER + SHIFT + SPACE", "Toggle top bar (full screen)", "quickshell -p ~/.config/quickshell ipc call bar toggle")
-
--- Terminal
-o.bind("SUPER + RETURN", "Ghostty terminal", "uwsm-app -- ghostty")
-
-
--- Quickshell Panels & IPC
-o.bind("SUPER + SPACE", "App launcher", "quickshell -p ~/.config/quickshell ipc call launcher toggle")
-o.bind("SUPER + H", "WiFi controls", "quickshell -p ~/.config/quickshell ipc call wifi toggle")
-o.bind("SUPER + U", "System monitor", "quickshell -p ~/.config/quickshell ipc call sysmon toggle")
-o.bind("SUPER + ALT + B", "Battery panel", "quickshell -p ~/.config/quickshell ipc call battery toggle")
-o.bind("SUPER + V", "Clipboard manager", "quickshell -p ~/.config/quickshell ipc call clipboard toggle")
-o.bind("SUPER + CTRL + V", "Clipboard manager", "quickshell -p ~/.config/quickshell ipc call clipboard toggle")
-o.bind("SUPER + K", "Keybindings browser", "quickshell -p ~/.config/quickshell ipc call keybinds toggle")
-o.bind("SUPER + E", "Theme switcher", "quickshell -p ~/.config/quickshell ipc call theme toggle")
-o.bind("SUPER + N", "System info (fastfetch)", "quickshell -p ~/.config/quickshell ipc call fastfetch toggle")
-o.bind("SUPER + COMMA", "Notification center", "quickshell -p ~/.config/quickshell ipc call notifications toggle")
-o.bind("SUPER + ALT + COMMA", "Notification center", "quickshell -p ~/.config/quickshell ipc call notifications toggle")
-o.bind("SUPER + SHIFT + COMMA", "Toggle Do Not Disturb", "quickshell -p ~/.config/quickshell ipc call notifications toggleDnd")
-o.bind("SUPER + ALT + N", "PDF viewer library", "quickshell -p ~/.config/quickshell ipc call pdfviewer toggle")
-o.bind("SUPER + CTRL + SPACE", "Wallshelf wallpaper browser", "quickshell -p ~/.config/quickshell ipc call wallshelf toggle")
-o.bind("SUPER + ALT + O", "Workspace view", "quickshell -p ~/.config/quickshell ipc call wsview toggle")
-o.bind("SUPER + ALT + P", "Control center", "quickshell -p ~/.config/quickshell ipc call controlcenter toggle")
-o.bind("SUPER + G", "Activity Dashboard (GitHub & Screen Time)", "quickshell -p ~/.config/quickshell ipc call github toggle")
-o.bind("SUPER + ALT + T", "Screen time activity calendar", "quickshell -p ~/.config/quickshell ipc call screentime toggle")
-o.bind("SUPER + ALT + V", "Audio visualizer", "quickshell -p ~/.config/quickshell ipc call visualizer toggle")
-o.bind("SUPER + ESCAPE", "Power menu", "quickshell -p ~/.config/quickshell ipc call power toggle")
-o.bind("XF86PowerOff", "Power menu", "quickshell -p ~/.config/quickshell ipc call power toggle", { locked = true })
+-- Dictation keys (preserved if dictation is installed)
+if o.dictation_installed and o.dictation_installed() then
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
+end

@@ -87,7 +87,7 @@ PanelWindow {
                 text: "PLUGINS"
                 color: colors.primary
                 font.family: colors.fontSans
-                font.pixelSize: 13
+                font.pixelSize: 14
                 font.weight: Font.ExtraBold
                 font.letterSpacing: 2
                 Layout.alignment: Qt.AlignHCenter
@@ -103,7 +103,7 @@ PanelWindow {
                 placeholderTextColor: colors.alpha(colors.outline, 0.6)
                 color: colors.foreground
                 font.family: colors.fontSans
-                font.pixelSize: 11
+                font.pixelSize: 13
                 background: Rectangle {
                     radius: 10
                     color: colors.alpha(colors.surfaceVariant, 0.30)
@@ -159,7 +159,7 @@ PanelWindow {
                                         text: modelData.name.charAt(0)
                                         color: root.accents(index)
                                         font.family: colors.fontSans
-                                        font.pixelSize: 13
+                                        font.pixelSize: 14
                                         font.weight: Font.ExtraBold
                                     }
                                 }
@@ -167,7 +167,7 @@ PanelWindow {
                                     text: modelData.name
                                     color: colors.foreground
                                     font.family: colors.fontSans
-                                    font.pixelSize: 10
+                                    font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                     Layout.alignment: Qt.AlignHCenter
                                     elide: Text.ElideRight
@@ -190,7 +190,7 @@ PanelWindow {
                         text: root.plugins.length === 0 ? "no plugins installed yet" : "no match"
                         color: colors.alpha(colors.outline, 0.5)
                         font.family: colors.fontSans
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                     }
                 }
             }

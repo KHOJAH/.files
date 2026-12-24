@@ -502,10 +502,10 @@ FloatingWindow {
                     Layout.preferredWidth: 28; Layout.preferredHeight: 28; radius: 14
                     color: colors.alpha(colors.primary, 0.15)
                     border.width: 1; border.color: colors.alpha(colors.primary, 0.3)
-                    Text { anchors.centerIn: parent; text: ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 13 }
+                    Text { anchors.centerIn: parent; text: ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 14 }
                     Layout.alignment: Qt.AlignVCenter
                 }
-                Text { text: "WALLSHELF"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 13; font.weight: Font.ExtraBold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignVCenter }
+                Text { text: "WALLSHELF"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14; font.weight: Font.ExtraBold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignVCenter }
                 Item { Layout.fillWidth: true }
                 // loader (font-independent spinning bar)
                 Rectangle {
@@ -514,7 +514,7 @@ FloatingWindow {
                     color: colors.alpha(colors.primary, 0.15)
                     Text {
                         anchors.centerIn: parent
-                        text: ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 14
+                        text: ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 15
                         RotationAnimation on rotation { running: root.loading || root.scanningLocal; loops: Animation.Infinite; from: 0; to: 360; duration: 800 }
                     }
                 }
@@ -522,7 +522,7 @@ FloatingWindow {
                     width: 28; height: 28; radius: 14
                     color: wsCloseMa.containsMouse ? colors.alpha(colors.surfaceVariant, 0.6) : colors.alpha(colors.surface, 0.6)
                     border.width: 1; border.color: colors.alpha(colors.outline, 0.15)
-                    Text { anchors.centerIn: parent; text: "󰅖"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12 }
+                    Text { anchors.centerIn: parent; text: "󰅖"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14 }
                     MouseArea { id: wsCloseMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.open = false }
                     Layout.alignment: Qt.AlignVCenter
                 }
@@ -535,7 +535,7 @@ FloatingWindow {
                     Rectangle { width: 104; height: 30; radius: 15
                         color: root.tab === modelData.k ? colors.alpha(colors.primary, 0.2) : colors.alpha(colors.surface, 0.5)
                         border.width: 1; border.color: root.tab === modelData.k ? colors.alpha(colors.primary, 0.45) : colors.alpha(colors.outline, 0.12)
-                        Text { anchors.centerIn: parent; text: modelData.t; color: root.tab === modelData.k ? colors.primary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 0.5 }
+                        Text { anchors.centerIn: parent; text: modelData.t; color: root.tab === modelData.k ? colors.primary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold; font.letterSpacing: 0.5 }
                         MouseArea { anchors.fill: parent; hoverEnabled: true; onClicked: { root.tab = modelData.k; if(root.tab === "downloaded") root.refreshLocal() } }
                     }
                 }
@@ -545,8 +545,8 @@ FloatingWindow {
                     color: colors.alpha(colors.surface, 0.85)
                     border.width: 1; border.color: qField.activeFocus ? colors.alpha(colors.primary, 0.5) : colors.alpha(colors.outline, 0.14)
                     RowLayout { anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 8; spacing: 6
-                        Text { text: "󰍉"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 11 }
-                        TextField { id: qField; Layout.fillWidth: true; placeholderText: "Search Wallhaven…  (v/s select • d download • t delete)"; placeholderTextColor: colors.alpha(colors.outline, 0.45); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; background: null; selectByMouse: true; onAccepted: { root.query = text.trim(); root.search(true); card.forceActiveFocus() } }
+                        Text { text: "󰍉"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 13 }
+                        TextField { id: qField; Layout.fillWidth: true; placeholderText: "Search Wallhaven…  (v/s select • d download • t delete)"; placeholderTextColor: colors.alpha(colors.outline, 0.45); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; background: null; selectByMouse: true; onAccepted: { root.query = text.trim(); root.search(true); card.forceActiveFocus() } }
                             Keys.onEscapePressed: function(event){ card.forceActiveFocus(); event.accepted = true }
                     }
                 }
@@ -555,7 +555,7 @@ FloatingWindow {
                     visible: root.selCount > 0; width: 150; height: 34; radius: 9
                     color: bulkMa.containsMouse ? colors.alpha(colors.primary, 0.3) : colors.alpha(colors.primary, 0.18)
                     border.width: 1; border.color: colors.alpha(colors.primary, 0.4)
-                    Text { anchors.centerIn: parent; text: "↓ " + root.selCount + " selected"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.ExtraBold }
+                    Text { anchors.centerIn: parent; text: "↓ " + root.selCount + " selected"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold }
                     MouseArea { id: bulkMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.downloadBulk() }
                 }
             }
@@ -564,7 +564,7 @@ FloatingWindow {
             Text {
                 visible: root.tab === "browse"
                 text: (root.tags.length ? "TAGS: " + root.tags.join(" + ") + "  •  " : "") + (root.query !== "" ? "q: \"" + root.query + "\"  •  " : "") + resultModel.count + " walls" + (root.page > 1 || root.lastPage > 1 ? "  •  page " + root.page + "/" + root.lastPage : "") + "  •  " + root.resolution
-                color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 8
+                color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 11
             }
 
             // filter row
@@ -576,7 +576,7 @@ FloatingWindow {
                         property bool on: modelData.k === "g" ? root.catGeneral : (modelData.k === "a" ? root.catAnime : root.catPeople)
                         color: on ? colors.alpha(colors.primary, 0.2) : colors.alpha(colors.surface, 0.5)
                         border.width: 1; border.color: on ? colors.alpha(colors.primary, 0.45) : colors.alpha(colors.outline, 0.12)
-                        Text { anchors.centerIn: parent; text: modelData.t; color: on ? colors.primary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold; font.letterSpacing: 0.5 }
+                        Text { anchors.centerIn: parent; text: modelData.t; color: on ? colors.primary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 0.5 }
                         MouseArea { anchors.fill: parent; hoverEnabled: true; onClicked: { if(modelData.k === "g") root.catGeneral = !root.catGeneral; else if(modelData.k === "a") root.catAnime = !root.catAnime; else root.catPeople = !root.catPeople; root.search(true) } }
                     }
                 }
@@ -585,7 +585,7 @@ FloatingWindow {
                         property bool on: modelData.k === "s" ? true : (modelData.k === "k" ? root.purSketchy : root.purNsfw)
                         color: on ? colors.alpha(colors.tertiary, 0.2) : colors.alpha(colors.surface, 0.5)
                         border.width: 1; border.color: on ? colors.alpha(colors.tertiary, 0.45) : colors.alpha(colors.outline, 0.12)
-                        Text { anchors.centerIn: parent; text: modelData.t; color: (modelData.k !== "s" && root.apiKey === "") ? colors.alpha(colors.outline, 0.45) : (on ? colors.tertiary : colors.foreground); font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold; font.letterSpacing: 0.5 }
+                        Text { anchors.centerIn: parent; text: modelData.t; color: (modelData.k !== "s" && root.apiKey === "") ? colors.alpha(colors.outline, 0.45) : (on ? colors.tertiary : colors.foreground); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 0.5 }
                         MouseArea { anchors.fill: parent; hoverEnabled: true; onClicked: {
                             if(modelData.k === "s") return
                             if(root.apiKey === ""){ root.errorMsg = "Sketchy/NSFW need an API key (see wallshelf.json)"; return }
@@ -598,7 +598,7 @@ FloatingWindow {
                     Rectangle { width: 62; height: 26; radius: 13
                         color: root.sorting === modelData.k ? colors.alpha(colors.primary, 0.2) : colors.alpha(colors.surface, 0.5)
                         border.width: 1; border.color: root.sorting === modelData.k ? colors.alpha(colors.primary, 0.45) : colors.alpha(colors.outline, 0.12)
-                        Text { anchors.centerIn: parent; text: modelData.t; color: root.sorting === modelData.k ? colors.primary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold; font.letterSpacing: 0.5 }
+                        Text { anchors.centerIn: parent; text: modelData.t; color: root.sorting === modelData.k ? colors.primary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 0.5 }
                         MouseArea { anchors.fill: parent; hoverEnabled: true; onClicked: { root.sorting = modelData.k; root.search(true) } }
                     }
                 }
@@ -608,14 +608,14 @@ FloatingWindow {
             RowLayout {
                 visible: root.tab === "browse"
                 Layout.fillWidth: true; spacing: 6
-                Text { text: "TAGS"; color: colors.alpha(colors.outline, 0.55); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignVCenter }
+                Text { text: "TAGS"; color: colors.alpha(colors.outline, 0.55); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignVCenter }
                 RowLayout {
                     Layout.fillWidth: true; spacing: 6; clip: true
                     Repeater { model: root.tags
                         Rectangle { height: 22; radius: 11; color: colors.alpha(colors.tertiary, 0.15); border.width: 1; border.color: colors.alpha(colors.tertiary, 0.35)
                             RowLayout { anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 5; spacing: 5
-                                Text { text: "#" + modelData; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold }
-                                Text { text: "󰅖"; color: colors.alpha(colors.tertiary, 0.8); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold
+                                Text { text: "#" + modelData; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold }
+                                Text { text: "󰅖"; color: colors.alpha(colors.tertiary, 0.8); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold
                                     MouseArea { anchors.fill: parent; hoverEnabled: true; onClicked: { var t = root.tags.slice(); t.splice(index, 1); root.tags = t; root.search(true) } } }
                             }
                         }
@@ -626,8 +626,8 @@ FloatingWindow {
                     color: colors.alpha(colors.surface, 0.85)
                     border.width: 1; border.color: tagField.activeFocus ? colors.alpha(colors.tertiary, 0.5) : colors.alpha(colors.outline, 0.14)
                     RowLayout { anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 6; spacing: 6
-                        Text { text: "󰍉"; color: colors.alpha(colors.tertiary, 0.7); font.family: colors.fontSans; font.pixelSize: 10 }
-                        TextField { id: tagField; Layout.fillWidth: true; placeholderText: "add tags (comma sep)"; placeholderTextColor: colors.alpha(colors.outline, 0.45); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 9; background: null; selectByMouse: true
+                        Text { text: "󰍉"; color: colors.alpha(colors.tertiary, 0.7); font.family: colors.fontSans; font.pixelSize: 12 }
+                        TextField { id: tagField; Layout.fillWidth: true; placeholderText: "add tags (comma sep)"; placeholderTextColor: colors.alpha(colors.outline, 0.45); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; background: null; selectByMouse: true
                             onAccepted: { root.addTags(text); text = ""; card.forceActiveFocus() }
                             Keys.onEscapePressed: function(event){ card.forceActiveFocus(); event.accepted = true }
                         }
@@ -635,7 +635,7 @@ FloatingWindow {
                 }
             }
 
-            Text { visible: root.errorMsg !== ""; text: root.errorMsg; color: colors.error; font.family: colors.fontSans; font.pixelSize: 9; Layout.alignment: Qt.AlignHCenter }
+            Text { visible: root.errorMsg !== ""; text: root.errorMsg; color: colors.error; font.family: colors.fontSans; font.pixelSize: 12; Layout.alignment: Qt.AlignHCenter }
 
             // ── browse grid ──
             GridView {
@@ -673,14 +673,14 @@ FloatingWindow {
                         anchors.left: parent.left; anchors.bottom: parent.bottom; anchors.margins: 7
                         width: resText.implicitWidth + 12; height: 18; radius: 9
                         color: colors.alpha(colors.background, 0.78)
-                        Text { id: resText; anchors.centerIn: parent; text: wres; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold }
+                        Text { id: resText; anchors.centerIn: parent; text: wres; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold }
                     }
                     Rectangle {
                         anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 7
                         width: 22; height: 22; radius: 11
                         visible: !!root.downloaded[wid]
                         color: colors.alpha(colors.primary, 0.9)
-                        Text { anchors.centerIn: parent; text: ""; color: colors.alpha(colors.background, 1); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.ExtraBold }
+                        Text { anchors.centerIn: parent; text: ""; color: colors.alpha(colors.background, 1); font.family: colors.fontSans; font.pixelSize: 13; font.weight: Font.ExtraBold }
                     }
                     // selected checkbox (top-left) + progress overlay
                     Rectangle {
@@ -689,7 +689,7 @@ FloatingWindow {
                         color: root.selected[wid] ? colors.alpha(colors.primary, 0.9) : colors.alpha(colors.background, 0.6)
                         border.width: 1; border.color: colors.alpha(colors.primary, 0.6)
                         visible: root.selected[wid] || thumbMa.containsMouse
-                        Text { anchors.centerIn: parent; text: ""; visible: root.selected[wid]; color: colors.alpha(colors.background, 1); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.ExtraBold }
+                        Text { anchors.centerIn: parent; text: ""; visible: root.selected[wid]; color: colors.alpha(colors.background, 1); font.family: colors.fontSans; font.pixelSize: 13; font.weight: Font.ExtraBold }
                         MouseArea { anchors.fill: parent; onClicked: root.toggleSelect({id: wid}) }
                     }
                     Rectangle {
@@ -703,7 +703,7 @@ FloatingWindow {
                             width: Math.max(0, (parent.width - 6) * ((root.dlState[wid] || {}).pct || 0) / 100)
                             color: colors.alpha(colors.primary, 0.7)
                         }
-                        Text { anchors.centerIn: parent; text: ((root.dlState[wid] || {}).status === "queued") ? "queued" : (Math.round(((root.dlState[wid] || {}).pct || 0)) + "%  ↓"); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold }
+                        Text { anchors.centerIn: parent; text: ((root.dlState[wid] || {}).status === "queued") ? "queued" : (Math.round(((root.dlState[wid] || {}).pct || 0)) + "%  ↓"); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold }
                     }
                     MouseArea {
                         id: thumbMa; anchors.fill: parent; hoverEnabled: true
@@ -739,7 +739,7 @@ FloatingWindow {
                         anchors.left: parent.left; anchors.bottom: parent.bottom; anchors.margins: 7
                         width: Math.min(sizeText.implicitWidth + 12, parent.width - 14); height: 18; radius: 9
                         color: colors.alpha(colors.background, 0.78)
-                        Text { id: sizeText; anchors.centerIn: parent; text: modelData.name + "  •  " + modelData.size + "K"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 7; elide: Text.ElideRight; width: parent.width - 12; horizontalAlignment: Text.AlignHCenter }
+                        Text { id: sizeText; anchors.centerIn: parent; text: modelData.name + "  •  " + modelData.size + "K"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; elide: Text.ElideRight; width: parent.width - 12; horizontalAlignment: Text.AlignHCenter }
                     }
                     MouseArea {
                         id: localMa; anchors.fill: parent; hoverEnabled: true
@@ -752,7 +752,7 @@ FloatingWindow {
                         width: 52; height: 22; radius: 11
                         visible: localMa.containsMouse
                         color: colors.alpha(colors.primary, 0.92)
-                        Text { anchors.centerIn: parent; text: "Set"; color: colors.background; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.ExtraBold }
+                        Text { anchors.centerIn: parent; text: "Set"; color: colors.background; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.ExtraBold }
                         MouseArea { anchors.fill: parent; hoverEnabled: true; onClicked: root.setAsWallpaper(modelData.path) }
                     }
                 }
@@ -760,10 +760,10 @@ FloatingWindow {
             Text {
                 visible: root.tab === "downloaded"
                 text: root.scanningLocal ? "Scanning…" : (root.localFiles.length + " files  •  t deletes hovered (via keyboard: focus + t)")
-                color: colors.alpha(colors.outline, 0.55); font.family: colors.fontSans; font.pixelSize: 8; Layout.alignment: Qt.AlignHCenter
+                color: colors.alpha(colors.outline, 0.55); font.family: colors.fontSans; font.pixelSize: 11; Layout.alignment: Qt.AlignHCenter
             }
 
-            Text { visible: root.tab === "browse"; text: "arrows move · v/s select · d download · t delete · enter preview · esc unfocus · click tags to search"; color: colors.alpha(colors.outline, 0.45); font.family: colors.fontSans; font.pixelSize: 7; Layout.alignment: Qt.AlignHCenter }
+            Text { visible: root.tab === "browse"; text: "arrows move · v/s select · d download · t delete · enter preview · esc unfocus · click tags to search"; color: colors.alpha(colors.outline, 0.45); font.family: colors.fontSans; font.pixelSize: 10; Layout.alignment: Qt.AlignHCenter }
         }
 
         // ── preview overlay ──
@@ -775,10 +775,10 @@ FloatingWindow {
                 anchors.fill: parent; anchors.margins: 18; spacing: 10
                 RowLayout {
                     Layout.fillWidth: true; spacing: 10
-                    Text { text: (root.previewIdx + 1) + " / " + resultModel.count; color: colors.alpha(colors.outline, 0.7); font.family: colors.fontSans; font.pixelSize: 9 }
-                    Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignCenter; elide: Text.ElideMiddle; text: root.previewIdx !== -1 && root.wAt(root.previewIdx) ? (root.wAt(root.previewIdx).res + "  •  " + root.wAt(root.previewIdx).views + " views  •  " + root.wAt(root.previewIdx).favs + " favs") : ""; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold }
+                    Text { text: (root.previewIdx + 1) + " / " + resultModel.count; color: colors.alpha(colors.outline, 0.7); font.family: colors.fontSans; font.pixelSize: 12 }
+                    Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignCenter; elide: Text.ElideMiddle; text: root.previewIdx !== -1 && root.wAt(root.previewIdx) ? (root.wAt(root.previewIdx).res + "  •  " + root.wAt(root.previewIdx).views + " views  •  " + root.wAt(root.previewIdx).favs + " favs") : ""; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
                     Rectangle { width: 30; height: 30; radius: 15; color: pvCloseMa.containsMouse ? colors.alpha(colors.error, 0.18) : colors.alpha(colors.surface, 0.6); border.width: 1; border.color: colors.alpha(colors.outline, 0.15)
-                        Text { anchors.centerIn: parent; text: "󰅖"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
+                        Text { anchors.centerIn: parent; text: "󰅖"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14; font.weight: Font.Bold }
                         MouseArea { id: pvCloseMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.previewIdx = -1 } }
                 }
                 Image {
@@ -791,14 +791,14 @@ FloatingWindow {
                 RowLayout {
                     visible: root.pvTags.length > 0
                     Layout.fillWidth: true; spacing: 6; Layout.preferredHeight: 22
-                    Text { text: "TAGS:"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold; font.letterSpacing: 1; Layout.alignment: Qt.AlignVCenter }
+                    Text { text: "TAGS:"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 1; Layout.alignment: Qt.AlignVCenter }
                     ListView {
                         Layout.fillWidth: true; Layout.preferredHeight: 22; spacing: 6; orientation: ListView.Horizontal; clip: true
                         model: root.pvTags
                         delegate: Rectangle { implicitWidth: tagText.implicitWidth + 16; height: 22; radius: 11
                             color: pvTagMa.containsMouse ? colors.alpha(colors.tertiary, 0.28) : colors.alpha(colors.tertiary, 0.15)
                             border.width: 1; border.color: colors.alpha(colors.tertiary, 0.35)
-                            Text { id: tagText; anchors.centerIn: parent; text: "#" + modelData; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold }
+                            Text { id: tagText; anchors.centerIn: parent; text: "#" + modelData; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold }
                             MouseArea { id: pvTagMa; anchors.fill: parent; hoverEnabled: true; onClicked: {
                                 var n = String(modelData).replace(/^#/, "").toLowerCase()
                                 var t = root.tags.slice()
@@ -811,13 +811,13 @@ FloatingWindow {
                 RowLayout {
                     Layout.fillWidth: true; spacing: 10; Layout.alignment: Qt.AlignHCenter
                     Rectangle { visible: root.previewIdx !== -1 && root.wAt(root.previewIdx) && !!root.downloaded[root.wAt(root.previewIdx).id]; width: 170; height: 36; radius: 18; color: pvSetMa.containsMouse ? colors.primary : colors.alpha(colors.primary, 0.2); border.width: 1; border.color: colors.alpha(colors.primary, 0.5)
-                        Text { anchors.centerIn: parent; text: "Set wallpaper"; color: pvSetMa.containsMouse ? colors.background : colors.primary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold }
+                        Text { anchors.centerIn: parent; text: "Set wallpaper"; color: pvSetMa.containsMouse ? colors.background : colors.primary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold }
                         MouseArea { id: pvSetMa; anchors.fill: parent; hoverEnabled: true; onClicked: { var w = root.wAt(root.previewIdx); if(w) root.setAsWallpaper(root.linkDir + "/" + root.fnameFor(w)) } } }
                     Rectangle { width: 150; height: 36; radius: 10; color: pvDlMa.containsMouse ? colors.alpha(colors.primary, 0.32) : colors.alpha(colors.primary, 0.2); border.width: 1; border.color: colors.alpha(colors.primary, 0.5)
-                        Text { anchors.centerIn: parent; text: "↓ Download"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold }
+                        Text { anchors.centerIn: parent; text: "↓ Download"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold }
                         MouseArea { id: pvDlMa; anchors.fill: parent; hoverEnabled: true; onClicked: { var w = root.wAt(root.previewIdx); if(w) root.downloadOne(w) } } }
                     Rectangle { visible: root.previewIdx !== -1 && root.wAt(root.previewIdx) && !!root.downloaded[root.wAt(root.previewIdx).id]; width: 130; height: 36; radius: 10; color: pvDelMa.containsMouse ? colors.alpha(colors.error, 0.2) : colors.alpha(colors.surface, 0.6); border.width: 1; border.color: colors.alpha(colors.outline, 0.15)
-                        Text { anchors.centerIn: parent; text: "Delete"; color: colors.error; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold }
+                        Text { anchors.centerIn: parent; text: "Delete"; color: colors.error; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
                         MouseArea { id: pvDelMa; anchors.fill: parent; hoverEnabled: true; onClicked: { var w = root.wAt(root.previewIdx); if(w){ root.removeWall(w); root.previewIdx = -1 } } } }
                 }
             }

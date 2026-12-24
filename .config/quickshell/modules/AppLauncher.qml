@@ -128,7 +128,7 @@ PanelWindow {
         id: card
         anchors.centerIn: parent
         width: 560
-        height: Math.min(520, col.implicitHeight + 28)
+        height: Math.min(580, col.implicitHeight + 28)
         radius: 18
         color: colors.alpha(colors.background, 0.78)
         border.width: 1
@@ -165,7 +165,7 @@ PanelWindow {
                         text: ""
                         color: colors.alpha(colors.outline, 0.8)
                         font.family: colors.fontSans
-                        font.pixelSize: 14
+                        font.pixelSize: 15
                     }
 
                     TextField {
@@ -175,7 +175,7 @@ PanelWindow {
                         placeholderTextColor: colors.alpha(colors.outline, 0.5)
                         color: colors.foreground
                         font.family: colors.fontSans
-                        font.pixelSize: 13
+                        font.pixelSize: 14
                         background: null
                         selectByMouse: true
                         Keys.onPressed: function(event) {
@@ -196,7 +196,7 @@ PanelWindow {
                         text: "󰅖"
                         color: clearMouse.containsMouse ? colors.foreground : colors.alpha(colors.outline, 0.6)
                         font.family: colors.fontSans
-                        font.pixelSize: 13
+                        font.pixelSize: 14
                         MouseArea { id: clearMouse; anchors.fill: parent; hoverEnabled: true; onClicked: search.text = "" }
                     }
                 }
@@ -207,7 +207,7 @@ PanelWindow {
                 text: "RECENT"
                 color: colors.alpha(colors.outline, 0.55)
                 font.family: colors.fontSans
-                font.pixelSize: 8
+                font.pixelSize: 11
                 font.letterSpacing: 1.5
                 font.weight: Font.Bold
                 Layout.leftMargin: 4
@@ -285,7 +285,7 @@ PanelWindow {
                                 text: modelData.name ? modelData.name.charAt(0).toUpperCase() : "?"
                                 color: colors.primary
                                 font.family: colors.fontSans
-                                font.pixelSize: 13
+                                font.pixelSize: 14
                                 font.weight: Font.ExtraBold
                             }
                         }
@@ -297,7 +297,7 @@ PanelWindow {
                                 text: modelData.name
                                 color: colors.foreground
                                 font.family: colors.fontSans
-                                font.pixelSize: 12
+                                font.pixelSize: 14
                                 font.weight: Font.DemiBold
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
@@ -306,7 +306,7 @@ PanelWindow {
                                 text: modelData.genericName || modelData.comment || modelData.id
                                 color: colors.alpha(colors.outline, 0.7)
                                 font.family: colors.fontSans
-                                font.pixelSize: 9
+                                font.pixelSize: 12
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -331,7 +331,7 @@ PanelWindow {
                 text: "No results"
                 color: colors.alpha(colors.outline, 0.6)
                 font.family: colors.fontSans
-                font.pixelSize: 11
+                font.pixelSize: 13
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 16
                 Layout.bottomMargin: 16
@@ -342,7 +342,7 @@ PanelWindow {
                 text: "↑↓ navigate  •  ↵ launch  •  esc close"
                 color: colors.alpha(colors.outline, 0.45)
                 font.family: colors.fontSans
-                font.pixelSize: 8
+                font.pixelSize: 11
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 2
             }

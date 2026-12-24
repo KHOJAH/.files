@@ -57,8 +57,16 @@ fi
 # 2. Sync active Omarchy Lua configs from ~/.config/hypr/
 if [ -d "$CONFIG_SRC/hypr" ]; then
     info "Syncing live Hyprland Lua configs from $CONFIG_SRC/hypr..."
-    cp -u "$CONFIG_SRC/hypr/"*.lua "$REPO_DIR/.config/hypr/" 2>/dev/null || true
-    [ -f "$CONFIG_SRC/hypr/.luarc.json" ] && cp -u "$CONFIG_SRC/hypr/.luarc.json" "$REPO_DIR/.config/hypr/"
+    cp -f "$CONFIG_SRC/hypr/"*.lua "$REPO_DIR/.config/hypr/" 2>/dev/null || true
+    [ -f "$CONFIG_SRC/hypr/.luarc.json" ] && cp -f "$CONFIG_SRC/hypr/.luarc.json" "$REPO_DIR/.config/hypr/"
+fi
+
+# 2b. Sync Omarchy post-update hooks (e.g., keeping Uthman Quickshell as sole shell)
+if [ -f "$CONFIG_SRC/omarchy/hooks/post-update.d/keep-uthman-shell.sh" ]; then
+    info "Syncing Omarchy post-update hook..."
+    mkdir -p "$REPO_DIR/.config/omarchy/hooks/post-update.d"
+    cp -f "$CONFIG_SRC/omarchy/hooks/post-update.d/keep-uthman-shell.sh" \
+          "$REPO_DIR/.config/omarchy/hooks/post-update.d/keep-uthman-shell.sh"
 fi
 
 # 3. Ensure wallpapers are real files (dereference any symlinks)

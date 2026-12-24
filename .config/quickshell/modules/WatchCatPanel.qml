@@ -133,9 +133,9 @@ FloatingWindow {
                         anchors.fill: parent
                         anchors.margins: 12
                         spacing: 2
-                        Text { text: "DOWN"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3 }
+                        Text { text: "DOWN"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3 }
                         Text { text: rate.rxKbs >= 1024 ? (rate.rxKbs / 1024).toFixed(1) : Math.round(rate.rxKbs); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 24; font.weight: Font.ExtraBold }
-                        Text { text: rate.rxKbs >= 1024 ? "MB/s" : "KB/s"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold }
+                        Text { text: rate.rxKbs >= 1024 ? "MB/s" : "KB/s"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
                         Canvas {
                             antialiasing: true
                             Layout.fillWidth: true
@@ -172,9 +172,9 @@ FloatingWindow {
                         anchors.fill: parent
                         anchors.margins: 12
                         spacing: 2
-                        Text { text: "UP"; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3 }
+                        Text { text: "UP"; color: colors.secondary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3 }
                         Text { text: rate.txKbs >= 1024 ? (rate.txKbs / 1024).toFixed(1) : Math.round(rate.txKbs); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 24; font.weight: Font.ExtraBold }
-                        Text { text: rate.txKbs >= 1024 ? "MB/s" : "KB/s"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold }
+                        Text { text: rate.txKbs >= 1024 ? "MB/s" : "KB/s"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
                         Canvas {
                             antialiasing: true
                             Layout.fillWidth: true
@@ -211,9 +211,9 @@ FloatingWindow {
                         anchors.fill: parent
                         anchors.margins: 12
                         spacing: 2
-                        Text { text: "TODAY"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3 }
+                        Text { text: "TODAY"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3 }
                         Text { text: root.todayMb >= 1024 ? (root.todayMb / 1024).toFixed(2) : Math.round(root.todayMb); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 24; font.weight: Font.ExtraBold }
-                        Text { text: root.todayMb >= 1024 ? "GB / 1 GB" : "MB / 1 GB"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold }
+                        Text { text: root.todayMb >= 1024 ? "GB / 1 GB" : "MB / 1 GB"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
                         Rectangle {
                             Layout.fillWidth: true
                             height: 7
@@ -254,7 +254,7 @@ FloatingWindow {
                             : root.liveState === "idle" ? "offline — waiting for a network"
                             : "contacting daemon…"
                         color: root.liveState === "error" ? colors.error : colors.alpha(colors.outline, 0.65)
-                        font.family: colors.fontSans; font.pixelSize: 9
+                        font.family: colors.fontSans; font.pixelSize: 12
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignVCenter
@@ -266,8 +266,8 @@ FloatingWindow {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
-                Text { text: "HEAVIEST PROCESSES"; color: colors.alpha(colors.outline, 0.55); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.fillWidth: true }
-                Text { text: root.unattKb >= 1 ? Math.round(root.unattKb) + " KB/s kernel traffic" : root.talkers.length > 0 ? root.talkers.length + " processes" : "listening…"; color: colors.alpha(colors.outline, 0.55); font.family: colors.fontSans; font.pixelSize: 8 }
+                Text { text: "HEAVIEST PROCESSES"; color: colors.alpha(colors.outline, 0.55); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3; Layout.fillWidth: true }
+                Text { text: root.unattKb >= 1 ? Math.round(root.unattKb) + " KB/s kernel traffic" : root.talkers.length > 0 ? root.talkers.length + " processes" : "listening…"; color: colors.alpha(colors.outline, 0.55); font.family: colors.fontSans; font.pixelSize: 11 }
             }
 
             // ── talkers list ──
@@ -303,10 +303,10 @@ FloatingWindow {
                         anchors.fill: parent
                         anchors.leftMargin: 12; anchors.rightMargin: 12
                         spacing: 8
-                        Text { text: (index + 1) + "."; color: colors.alpha(colors.outline, 0.4); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; Layout.preferredWidth: 24 }
-                        Text { text: modelData.prog; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 11; elide: Text.ElideRight; Layout.fillWidth: true }
-                        Text { text: "pid " + modelData.pid; color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 8 }
-                        Text { text: "↓" + modelData.down.toFixed(0) + "  ↑" + modelData.up.toFixed(0); color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold }
+                        Text { text: (index + 1) + "."; color: colors.alpha(colors.outline, 0.4); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold; Layout.preferredWidth: 24 }
+                        Text { text: modelData.prog; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 13; elide: Text.ElideRight; Layout.fillWidth: true }
+                        Text { text: "pid " + modelData.pid; color: colors.alpha(colors.outline, 0.65); font.family: colors.fontSans; font.pixelSize: 11 }
+                        Text { text: "↓" + modelData.down.toFixed(0) + "  ↑" + modelData.up.toFixed(0); color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold }
                     }
                     MouseArea { id: rowMa; anchors.fill: parent; hoverEnabled: true }
                 }
@@ -316,7 +316,7 @@ FloatingWindow {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
-                Text { text: "500 KB/s × 10s · 500 MB / 1 GB · notify only"; color: colors.alpha(colors.outline, 0.45); font.family: colors.fontSans; font.pixelSize: 8; Layout.fillWidth: true }
+                Text { text: "500 KB/s × 10s · 500 MB / 1 GB · notify only"; color: colors.alpha(colors.outline, 0.45); font.family: colors.fontSans; font.pixelSize: 11; Layout.fillWidth: true }
                 Rectangle {
                     width: dashLabel.implicitWidth + 22; height: 28; radius: 8
                     color: dashMa.containsMouse ? colors.alpha(colors.tertiary, 0.28) : colors.alpha(colors.tertiary, 0.14)
@@ -324,7 +324,7 @@ FloatingWindow {
                     scale: dashMa.containsMouse ? 1.06 : 1
                     Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
                     Behavior on color { ColorAnimation { duration: 150 } }
-                    Text { id: dashLabel; anchors.centerIn: parent; text: root.dashBusy ? "…" : "dashboard"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold }
+                    Text { id: dashLabel; anchors.centerIn: parent; text: root.dashBusy ? "…" : "dashboard"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
                     MouseArea { id: dashMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.openDashboard() }
                     Layout.alignment: Qt.AlignVCenter
                 }

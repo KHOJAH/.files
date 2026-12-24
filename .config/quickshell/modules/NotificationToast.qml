@@ -86,7 +86,7 @@ Rectangle {
                 text: root.alive ? notification.appName : ""
                 color: colors.alpha(colors.outline, 0.9)
                 font.family: colors.fontSans
-                font.pixelSize: 10
+                font.pixelSize: 12
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
@@ -100,7 +100,7 @@ Rectangle {
                     text: "󰅖"
                     color: closeMouse.containsMouse ? colors.foreground : colors.alpha(colors.outline, 0.7)
                     font.family: colors.fontSans
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                 }
 
                 MouseArea {
@@ -135,7 +135,7 @@ Rectangle {
                     text: root.alive ? (notification.summary || "").replace(/<[^>]*>/g, "").substring(0, 120) : ""
                     color: colors.foreground
                     font.family: colors.fontSans
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     font.weight: Font.Bold
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
@@ -148,7 +148,7 @@ Rectangle {
                     text: root.alive ? (notification.body || "").replace(/<[^>]*>/g, "").substring(0, 200) : ""
                     color: colors.on_surface
                     font.family: colors.fontSans
-                    font.pixelSize: 11
+                    font.pixelSize: 13
                     font.letterSpacing: 0.3
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
@@ -185,7 +185,7 @@ Rectangle {
                         text: tAct.modelData.text || ""
                         color: colors.foreground
                         font.family: colors.fontSans
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                         font.weight: Font.DemiBold
                     }
 
@@ -211,7 +211,7 @@ Rectangle {
                 width: 68; height: 22; radius: 11
                 color: saveMa.containsMouse ? colors.alpha(colors.primary,0.18) : colors.alpha(colors.surfaceVariant,0.35)
                 border.width: 1; border.color: colors.alpha(colors.outline,0.2)
-                Text { anchors.centerIn: parent; text: "Save"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10 }
+                Text { anchors.centerIn: parent; text: "Save"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12 }
                 MouseArea {
                     id: saveMa; anchors.fill: parent; hoverEnabled:true
                     onClicked: {

@@ -97,8 +97,8 @@ FloatingWindow {
                         id: upRow
                         anchors.centerIn: parent
                         spacing: 5
-                        Text { text: root.glyphs.clock; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 10; anchors.verticalCenter: parent.verticalCenter }
-                        Text { text: root.uptime; color: colors.alpha(colors.foreground, 0.8); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Medium; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: root.glyphs.clock; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: root.uptime; color: colors.alpha(colors.foreground, 0.8); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Medium; anchors.verticalCenter: parent.verticalCenter }
                     }
                 }
             }
@@ -142,7 +142,7 @@ FloatingWindow {
                         text: "SYSTEM"
                         color: colors.alpha(colors.outline, 0.65)
                         font.family: colors.fontSans
-                        font.pixelSize: 9
+                        font.pixelSize: 12
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
                     }
@@ -160,9 +160,9 @@ FloatingWindow {
                             required property var modelData
                             Layout.fillWidth: true
                             spacing: 8
-                            Text { text: modelData.i; color: root.accents[index % 3]; font.family: colors.fontSans; font.pixelSize: 12 }
-                            Text { text: modelData.l; color: colors.alpha(colors.outline, 0.8); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1.2; Layout.preferredWidth: 62 }
-                            Text { text: modelData.v; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Medium; elide: Text.ElideRight; Layout.fillWidth: true }
+                            Text { text: modelData.i; color: root.accents[index % 3]; font.family: colors.fontSans; font.pixelSize: 14 }
+                            Text { text: modelData.l; color: colors.alpha(colors.outline, 0.8); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold; font.letterSpacing: 1.2; Layout.preferredWidth: 62 }
+                            Text { text: modelData.v; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 13; font.weight: Font.Medium; elide: Text.ElideRight; Layout.fillWidth: true }
                         }
                     }
 

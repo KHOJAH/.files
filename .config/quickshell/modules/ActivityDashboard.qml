@@ -158,7 +158,7 @@ FloatingWindow {
                     text: "ACTIVITY DASHBOARD"
                     color: colors.primary
                     font.family: colors.fontSans
-                    font.pixelSize: 11
+                    font.pixelSize: 13
                     font.weight: Font.ExtraBold
                     font.letterSpacing: 1.4
                 }
@@ -167,7 +167,7 @@ FloatingWindow {
                     text: "Last 3 Months"
                     color: colors.alpha(colors.foreground, 0.55)
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                     font.weight: Font.Medium
                 }
 
@@ -183,7 +183,7 @@ FloatingWindow {
                         text: root.lastUpdated ? ("Last updated: " + root.lastUpdated) : "Updating..."
                         color: colors.alpha(colors.outline, 0.65)
                         font.family: colors.fontSans
-                        font.pixelSize: 9
+                        font.pixelSize: 12
                         font.weight: Font.Medium
                     }
 
@@ -198,7 +198,7 @@ FloatingWindow {
                             text: "󰑐"
                             color: root.isRefreshing ? colors.primary : (refreshMa.containsMouse ? colors.primary : colors.alpha(colors.outline, 0.7))
                             font.family: colors.fontSans
-                            font.pixelSize: 11
+                            font.pixelSize: 13
                             rotation: root.isRefreshing ? 360 : 0
                             Behavior on rotation { NumberAnimation { duration: 500; loops: Animation.Infinite } }
                         }
@@ -223,7 +223,7 @@ FloatingWindow {
                         text: "󰅖"
                         color: closeMa.containsMouse ? colors.foreground : colors.alpha(colors.outline, 0.7)
                         font.family: colors.fontSans
-                        font.pixelSize: 11
+                        font.pixelSize: 13
                     }
                     MouseArea {
                         id: closeMa
@@ -285,7 +285,7 @@ FloatingWindow {
                                     text: "GITHUB"
                                     color: colors.primary
                                     font.family: colors.fontSans
-                                    font.pixelSize: 10
+                                    font.pixelSize: 12
                                     font.weight: Font.Bold
                                     font.letterSpacing: 1.0
                                 }
@@ -300,7 +300,7 @@ FloatingWindow {
                                     }
                                     color: (root.ghData.status && root.ghData.status !== "ok" && root.ghData.status !== "loading") ? colors.error : colors.alpha(colors.foreground, 0.55)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 9
+                                    font.pixelSize: 12
                                 }
                             }
 
@@ -313,7 +313,7 @@ FloatingWindow {
                                     text: "" + (root.ghData.totalCount || 0)
                                     color: colors.primary
                                     font.family: colors.fontSans
-                                    font.pixelSize: 9
+                                    font.pixelSize: 12
                                     font.weight: Font.Bold
                                 }
 
@@ -321,14 +321,14 @@ FloatingWindow {
                                     text: "contributions"
                                     color: colors.alpha(colors.foreground, 0.6)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                 }
 
                                 Text {
                                     text: "• " + (root.ghData.currentStreak || 0) + "d streak"
                                     color: colors.alpha(colors.foreground, 0.5)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                 }
                             }
                         }
@@ -353,7 +353,7 @@ FloatingWindow {
                                         text: (modelData.name || "").toUpperCase()
                                         color: colors.alpha(colors.outline, 0.65)
                                         font.family: colors.fontSans
-                                        font.pixelSize: 8
+                                        font.pixelSize: 11
                                         font.weight: Font.Bold
                                     }
                                 }
@@ -368,15 +368,15 @@ FloatingWindow {
 
                                 Item {
                                     y: 16; width: 22; height: 13
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Mon"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8 }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Mon"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11 }
                                 }
                                 Item {
                                     y: 48; width: 22; height: 13
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Wed"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8 }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Wed"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11 }
                                 }
                                 Item {
                                     y: 80; width: 22; height: 13
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Fri"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8 }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Fri"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11 }
                                 }
                             }
 
@@ -435,7 +435,7 @@ FloatingWindow {
                                 text: root.hoveredGhDay ? (root.formatDate(root.hoveredGhDay.date) + " — " + (root.hoveredGhDay.count > 0 ? (root.hoveredGhDay.count + (root.hoveredGhDay.count === 1 ? " contribution" : " contributions")) : "No commits")) : (root.ghData.status === "auth_required" ? "GitHub CLI login required — run 'gh auth login' in terminal" : (root.ghData.status === "not_installed" ? "GitHub CLI not found — install github-cli" : (root.ghData.status === "error" ? (root.ghData.statusMessage || "GitHub API error — click refresh to retry") : "Hover day for details")))
                                 color: root.hoveredGhDay ? colors.foreground : colors.alpha(colors.outline, 0.55)
                                 font.family: colors.fontSans
-                                font.pixelSize: 9
+                                font.pixelSize: 12
                                 font.weight: Font.Medium
                             }
 
@@ -450,7 +450,7 @@ FloatingWindow {
                                     text: "Less"
                                     color: colors.alpha(colors.outline, 0.45)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                 }
                                 Row {
                                     anchors.verticalCenter: parent.verticalCenter
@@ -471,7 +471,7 @@ FloatingWindow {
                                     text: "More"
                                     color: colors.alpha(colors.outline, 0.45)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                 }
                             }
                         }
@@ -506,7 +506,7 @@ FloatingWindow {
                                     text: "SCREEN TIME"
                                     color: colors.secondary
                                     font.family: colors.fontSans
-                                    font.pixelSize: 10
+                                    font.pixelSize: 12
                                     font.weight: Font.Bold
                                     font.letterSpacing: 1.0
                                 }
@@ -521,7 +521,7 @@ FloatingWindow {
                                     text: root.stData.totalFormatted || "0m"
                                     color: colors.secondary
                                     font.family: colors.fontSans
-                                    font.pixelSize: 9
+                                    font.pixelSize: 12
                                     font.weight: Font.Bold
                                 }
 
@@ -529,14 +529,14 @@ FloatingWindow {
                                     text: "total"
                                     color: colors.alpha(colors.foreground, 0.6)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                 }
 
                                 Text {
                                     text: "• today: " + (root.stData.todayFormatted || "0m")
                                     color: colors.alpha(colors.foreground, 0.5)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                 }
                             }
                         }
@@ -561,7 +561,7 @@ FloatingWindow {
                                         text: (modelData.name || "").toUpperCase()
                                         color: colors.alpha(colors.outline, 0.65)
                                         font.family: colors.fontSans
-                                        font.pixelSize: 8
+                                        font.pixelSize: 11
                                         font.weight: Font.Bold
                                     }
                                 }
@@ -576,15 +576,15 @@ FloatingWindow {
 
                                 Item {
                                     y: 16; width: 22; height: 13
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Mon"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8 }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Mon"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11 }
                                 }
                                 Item {
                                     y: 48; width: 22; height: 13
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Wed"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8 }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Wed"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11 }
                                 }
                                 Item {
                                     y: 80; width: 22; height: 13
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Fri"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8 }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Fri"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11 }
                                 }
                             }
 
@@ -643,7 +643,7 @@ FloatingWindow {
                                 text: root.hoveredStDay ? (root.formatDate(root.hoveredStDay.date) + " — " + (root.hoveredStDay.seconds > 0 ? (root.hoveredStDay.formatted + " active") : "No activity")) : "Hover day for details"
                                 color: root.hoveredStDay ? colors.foreground : colors.alpha(colors.outline, 0.55)
                                 font.family: colors.fontSans
-                                font.pixelSize: 9
+                                font.pixelSize: 12
                                 font.weight: Font.Medium
                             }
 
@@ -658,7 +658,7 @@ FloatingWindow {
                                     text: "Less"
                                     color: colors.alpha(colors.outline, 0.45)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                 }
                                 Row {
                                     anchors.verticalCenter: parent.verticalCenter
@@ -679,7 +679,7 @@ FloatingWindow {
                                     text: "More"
                                     color: colors.alpha(colors.outline, 0.45)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 8
+                                    font.pixelSize: 11
                                 }
                             }
                         }

@@ -42,7 +42,7 @@ Item {
     readonly property int dividerCount: (idleActive ? 1 : 0) + (dnd ? 1 : 0) + (recActive ? 1 : 0) + (trayItems.length > 0 ? 1 : 0) - (hasContent ? 1 : 0)
 
     implicitWidth: hasContent ? pill.implicitWidth : 0
-    implicitHeight: 30
+    implicitHeight: 34
     visible: hasContent
     clip: false
 
@@ -95,9 +95,9 @@ Item {
         id: pill
         anchors.centerIn: parent
         implicitWidth: row.implicitWidth + 22
-        implicitHeight: 30
+        implicitHeight: 34
         width: implicitWidth
-        height: 30
+        height: 34
         radius: 14
         color: colors.alpha(colors.surface, 0.55)
         border.width: 1
@@ -121,7 +121,7 @@ Item {
                     text: root.idleText
                     color: colors.tertiary
                     font.family: colors.fontSans
-                    font.pixelSize: 13
+                    font.pixelSize: 14
                     opacity: idleMa.containsMouse ? 1 : 0.92
                     Behavior on opacity { NumberAnimation { duration: 120 } }
                 }
@@ -153,7 +153,7 @@ Item {
                     text: "󰂛"
                     color: colors.error
                     font.family: colors.fontSans
-                    font.pixelSize: 13
+                    font.pixelSize: 14
                     opacity: dndMa.containsMouse ? 1 : 0.92
                 }
                 MouseArea {
@@ -183,7 +183,7 @@ Item {
                     text: root.recText
                     color: colors.error
                     font.family: colors.fontSans
-                    font.pixelSize: 13
+                    font.pixelSize: 14
                     opacity: recMa.containsMouse ? 1 : 0.92
                 }
                 MouseArea {

@@ -20,7 +20,7 @@ Item {
     readonly property bool hot: rate.rxKbs >= hotKbs
 
     implicitWidth: label.implicitWidth + 32
-    implicitHeight: 30
+    implicitHeight: 34
 
     Rectangle {
         anchors.fill: parent
@@ -40,7 +40,7 @@ Item {
             text: "↓ " + rate.fmt(rate.rxKbs)
             color: root.hot ? colors.error : root.hovered ? colors.foreground : colors.tertiary
             font.family: colors.fontSans
-            font.pixelSize: 11
+            font.pixelSize: 13
             font.weight: Font.DemiBold
             font.letterSpacing: 0.3
             Behavior on color { ColorAnimation { duration: 300 } }

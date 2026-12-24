@@ -116,7 +116,7 @@ PanelWindow {
                                 text: modelData.label
                                 color: hovered ? colors.foreground : colors.alpha(colors.outline, 0.9)
                                 font.family: colors.fontSans
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                                 font.weight: Font.DemiBold
                                 Layout.alignment: Qt.AlignHCenter
                             }

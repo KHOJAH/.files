@@ -16,7 +16,7 @@ PanelWindow {
     visible: bar.fullBarVisible
     anchors { top: true; left: true; right: true }
     exclusionMode: bar.fullBarVisible ? ExclusionMode.Auto : ExclusionMode.Ignore
-    implicitHeight: bar.fullBarVisible ? 54 : 0
+    implicitHeight: bar.fullBarVisible ? 58 : 0
     color: "transparent"
     WlrLayershell.namespace: "qs-bar"
     WlrLayershell.layer: WlrLayer.Bottom
@@ -90,7 +90,7 @@ PanelWindow {
             anchors { top: parent.top; horizontalCenter: parent.horizontalCenter }
             anchors.topMargin: bar.dynamicIsland ? 7 : 0
             width: islandRow.implicitWidth + (bar.dynamicIsland ? 36 : 40)
-            height: bar.dynamicIsland ? 40 : 54
+            height: bar.dynamicIsland ? 44 : 58
             Behavior on anchors.topMargin { NumberAnimation { duration: 320; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
             Behavior on height { NumberAnimation { duration: 320; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
             // trapezoid geometry shared by fill + border — fixed rounding

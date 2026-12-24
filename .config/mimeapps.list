@@ -92,6 +92,7 @@ application/x-xz-compressed-tar=com.codetesla51.filemanager.desktop
 application/x-zstd-compressed-tar=com.codetesla51.filemanager.desktop
 application/zip=com.codetesla51.filemanager.desktop
 application/zstd=com.codetesla51.filemanager.desktop
+x-scheme-handler/lightning=project-lightning-v2.desktop
 
 [Added Associations]
 x-scheme-handler/http=firefox.desktop;

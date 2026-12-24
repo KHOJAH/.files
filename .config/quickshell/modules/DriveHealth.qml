@@ -90,7 +90,7 @@ FloatingWindow {
 
     // ===== static: lsblk + df =====
     function refreshStatic() {
-        staticProc.command = ["sh", "-c", "lsblk -J -b -o NAME,MODEL,SIZE,TYPE -e 7,11,254 2>/dev/null; echo '---DF---'; df -B1 --output=target,used,avail / /home 2>/dev/null | tail -n +2"]
+        staticProc.command = ["sh", "-c", "lsblk -J -b -o NAME,MODEL,SIZE,TYPE -e 7,11,254 2>/dev/null; echo '---DF---'; df -B1 --output=target,used,avail / /home /mnt/extra_storage 2>/dev/null | tail -n +2"]
         staticProc.running = true
     }
     Process {
@@ -405,7 +405,7 @@ FloatingWindow {
                 horizontalAlignment: Text.AlignHCenter
                 text: root.noteText
                 color: root.failing ? colors.error : colors.secondary
-                font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold
+                font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold
                 elide: Text.ElideRight
             }
 
@@ -441,22 +441,22 @@ FloatingWindow {
                         Text {
                             text: root.model !== "" ? root.model + "  ·  " + root.sizeStr : "detecting drive…"
                             color: colors.alpha(colors.outline, 0.55)
-                            font.family: colors.fontSans; font.pixelSize: 9
+                            font.family: colors.fontSans; font.pixelSize: 12
                             elide: Text.ElideRight; Layout.fillWidth: true
                         }
                     }
                     Row { spacing: 16; Layout.alignment: Qt.AlignVCenter
                         Column { spacing: 2
-                            Text { text: "TEMP"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold; anchors.horizontalCenter: parent.horizontalCenter }
-                            Text { text: root.hasTemp ? Math.round(root.tempC) + "°C" : "—"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14; font.weight: Font.ExtraBold; anchors.horizontalCenter: parent.horizontalCenter }
+                            Text { text: "TEMP"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold; anchors.horizontalCenter: parent.horizontalCenter }
+                            Text { text: root.hasTemp ? Math.round(root.tempC) + "°C" : "—"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 15; font.weight: Font.ExtraBold; anchors.horizontalCenter: parent.horizontalCenter }
                         }
                         Column { spacing: 2
-                            Text { text: "UPTIME"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold; anchors.horizontalCenter: parent.horizontalCenter }
-                            Text { text: root.hasHours ? root.fmtHours(root.powerHours) : "—"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14; font.weight: Font.ExtraBold; anchors.horizontalCenter: parent.horizontalCenter }
+                            Text { text: "UPTIME"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold; anchors.horizontalCenter: parent.horizontalCenter }
+                            Text { text: root.hasHours ? root.fmtHours(root.powerHours) : "—"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 15; font.weight: Font.ExtraBold; anchors.horizontalCenter: parent.horizontalCenter }
                         }
                         Column { spacing: 2
-                            Text { text: "SELF-TEST"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold; anchors.horizontalCenter: parent.horizontalCenter }
-                            Text { text: root.selftest !== "" ? root.selftest : "—"; color: root.selftest === "success" ? colors.secondary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 14; font.weight: Font.ExtraBold; anchors.horizontalCenter: parent.horizontalCenter }
+                            Text { text: "SELF-TEST"; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold; anchors.horizontalCenter: parent.horizontalCenter }
+                            Text { text: root.selftest !== "" ? root.selftest : "—"; color: root.selftest === "success" ? colors.secondary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 15; font.weight: Font.ExtraBold; anchors.horizontalCenter: parent.horizontalCenter }
                         }
                     }
                 }
@@ -465,14 +465,14 @@ FloatingWindow {
             // ── Disk Space ──
             RowLayout {
                 Layout.fillWidth: true
-                Text { text: "STORAGE"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold; font.letterSpacing: 2; Layout.fillWidth: true }
+                Text { text: "STORAGE"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 2; Layout.fillWidth: true }
             }
             Repeater {
                 model: root.parts
                 delegate: RowLayout {
                     required property var modelData
                     Layout.fillWidth: true; spacing: 10
-                    Text { text: modelData.mp; color: colors.alpha(colors.foreground, 0.7); font.family: colors.fontSans; font.pixelSize: 9; Layout.preferredWidth: 50; elide: Text.ElideRight }
+                    Text { text: modelData.mp; color: colors.alpha(colors.foreground, 0.7); font.family: colors.fontSans; font.pixelSize: 12; Layout.preferredWidth: 50; elide: Text.ElideRight }
                     Rectangle {
                         Layout.fillWidth: true; height: 8; radius: 4
                         color: colors.alpha(colors.surfaceVariant, 0.4)
@@ -483,8 +483,8 @@ FloatingWindow {
                             Behavior on width { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
                         }
                     }
-                    Text { text: modelData.pct + "%"; color: modelData.pct > 90 ? colors.error : colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; Layout.preferredWidth: 30; horizontalAlignment: Text.AlignRight }
-                    Text { text: modelData.usedGb + " / " + modelData.totalGb; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 8 }
+                    Text { text: modelData.pct + "%"; color: modelData.pct > 90 ? colors.error : colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold; Layout.preferredWidth: 30; horizontalAlignment: Text.AlignRight }
+                    Text { text: modelData.usedGb + " / " + modelData.totalGb; color: colors.alpha(colors.outline, 0.5); font.family: colors.fontSans; font.pixelSize: 11 }
                 }
             }
 
@@ -500,8 +500,8 @@ FloatingWindow {
                     anchors.fill: parent; anchors.margins: 10; spacing: 4
                     RowLayout {
                         Layout.fillWidth: true
-                        Text { text: "THROUGHPUT"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold; font.letterSpacing: 1; Layout.fillWidth: true }
-                        Text { text: "↓ " + root.fmtRate(root.readKBs) + "   ↑ " + root.fmtRate(root.writeKBs); color: colors.alpha(colors.foreground, 0.7); font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold }
+                        Text { text: "THROUGHPUT"; color: colors.alpha(colors.outline, 0.6); font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 1; Layout.fillWidth: true }
+                        Text { text: "↓ " + root.fmtRate(root.readKBs) + "   ↑ " + root.fmtRate(root.writeKBs); color: colors.alpha(colors.foreground, 0.7); font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
                     }
                     Canvas {
                         id: ioChart
@@ -573,13 +573,13 @@ FloatingWindow {
                     Text {
                         anchors.centerIn: parent
                         text: root.speedBusy ? "testing…" : "speed test"
-                        color: colors.primary; font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold
+                        color: colors.primary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold
                     }
                     MouseArea { id: speedMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.runSpeed() }
                 }
                 Text {
                     text: root.speedBusy ? ("↓ " + root.fmtRate(root.liveReadMBs) + "   ↑ " + root.fmtRate(root.liveWriteMBs)) : root.speedMsg
-                    color: colors.alpha(colors.foreground, 0.8); font.family: colors.fontSans; font.pixelSize: 10
+                    color: colors.alpha(colors.foreground, 0.8); font.family: colors.fontSans; font.pixelSize: 12
                     elide: Text.ElideRight; Layout.fillWidth: true
                 }
             }
@@ -595,13 +595,13 @@ FloatingWindow {
                     Text {
                         anchors.centerIn: parent
                         text: root.selfBusy ? "testing…" : "self-test"
-                        color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold
+                        color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold
                     }
                     MouseArea { id: selfMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.runSelftest() }
                 }
                 Text {
                     text: root.selfMsg
-                    color: colors.alpha(colors.foreground, 0.8); font.family: colors.fontSans; font.pixelSize: 10
+                    color: colors.alpha(colors.foreground, 0.8); font.family: colors.fontSans; font.pixelSize: 12
                     elide: Text.ElideRight; Layout.fillWidth: true
                 }
             }

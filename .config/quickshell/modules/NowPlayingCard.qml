@@ -118,7 +118,7 @@ PanelWindow {
                 text: root.hasPlayer ? (player.trackTitle || "Unknown") : ""
                 color: "white"
                 font.family: colors.fontSans
-                font.pixelSize: 13
+                font.pixelSize: 14
                 font.weight: Font.Bold
                 elide: Text.ElideRight
             }
@@ -132,7 +132,7 @@ PanelWindow {
                 }
                 color: Qt.rgba(1, 1, 1, 0.65)
                 font.family: colors.fontSans
-                font.pixelSize: 10
+                font.pixelSize: 12
                 elide: Text.ElideRight
             }
             Rectangle {

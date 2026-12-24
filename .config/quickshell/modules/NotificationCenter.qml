@@ -189,7 +189,7 @@ Item {
                         text: "Notifications"
                         color: colors.foreground
                         font.family: colors.fontSans
-                        font.pixelSize: 13
+                        font.pixelSize: 14
                         font.weight: Font.ExtraBold
                         Layout.fillWidth: true
                     }
@@ -207,7 +207,7 @@ Item {
                             text: root.historyCount
                             color: colors.primary
                             font.family: colors.fontSans
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                             font.weight: Font.Bold
                         }
                     }
@@ -229,7 +229,7 @@ Item {
                             text: (root.dnd ? "󰂛" : "󰂚") + " DND"
                             color: root.dnd ? colors.error : colors.alpha(colors.outline, 0.9)
                             font.family: colors.fontSans
-                            font.pixelSize: 10
+                            font.pixelSize: 12
                         }
 
                         MouseArea {
@@ -249,7 +249,7 @@ Item {
                             text: "󰩹"
                             color: clearMouse.containsMouse ? colors.error : colors.alpha(colors.outline, 0.9)
                             font.family: colors.fontSans
-                            font.pixelSize: 12
+                            font.pixelSize: 14
                         }
 
                         MouseArea {
@@ -269,7 +269,7 @@ Item {
                             text: "󰅖"
                             color: closePanelMouse.containsMouse ? colors.foreground : colors.alpha(colors.outline, 0.9)
                             font.family: colors.fontSans
-                            font.pixelSize: 12
+                            font.pixelSize: 14
                         }
 
                         MouseArea {
@@ -343,7 +343,7 @@ Item {
                                             text: modelData.appName ? modelData.appName.charAt(0).toUpperCase() : "?"
                                             color: colors.primary
                                             font.family: colors.fontSans
-                                            font.pixelSize: 13
+                                            font.pixelSize: 14
                                             font.weight: Font.Bold
                                         }
                                     }
@@ -360,7 +360,7 @@ Item {
                                                 text: modelData.summary
                                                 color: colors.foreground
                                                 font.family: colors.fontSans
-                                                font.pixelSize: 11
+                                                font.pixelSize: 13
                                                 font.weight: Font.DemiBold
                                                 Layout.fillWidth: true
                                                 elide: Text.ElideRight
@@ -370,7 +370,7 @@ Item {
                                                 text: (modelData.appName ? modelData.appName : "") + (modelData.appName ? " · " : "") + modelData.time
                                                 color: colors.alpha(colors.outline, 0.55)
                                                 font.family: colors.fontSans
-                                                font.pixelSize: 9
+                                                font.pixelSize: 12
                                             }
                                         }
 
@@ -381,7 +381,7 @@ Item {
                                             text: modelData.body
                                             color: colors.on_surface
                                             font.family: colors.fontSans
-                                            font.pixelSize: 10
+                                            font.pixelSize: 12
                                             Layout.fillWidth: true
                                             wrapMode: Text.WordWrap
                                             maximumLineCount: 2
@@ -413,7 +413,7 @@ Item {
                                                         text: actChip.modelData.label
                                                         color: colors.primary
                                                         font.family: colors.fontSans
-                                                        font.pixelSize: 9
+                                                        font.pixelSize: 12
                                                         font.weight: Font.Bold
                                                     }
 
@@ -445,7 +445,7 @@ Item {
                                             text: "󰅖"
                                             color: rowCloseMouse.containsMouse ? colors.foreground : colors.alpha(colors.outline, 0.7)
                                             font.family: colors.fontSans
-                                            font.pixelSize: 11
+                                            font.pixelSize: 13
                                         }
 
                                         MouseArea {
@@ -487,7 +487,7 @@ Item {
                                     text: "No notifications"
                                     color: colors.alpha(colors.outline, 0.6)
                                     font.family: colors.fontSans
-                                    font.pixelSize: 11
+                                    font.pixelSize: 13
                                     Layout.alignment: Qt.AlignHCenter
                                 }
                             }

@@ -18,7 +18,22 @@ PanelWindow {
     focusable: true
     IpcHandler { target: "keybinds"; function toggle(): void { root.open = !root.open } }
 
-    onOpenChanged: if(open){ slide.y = 20; slideIn.restart(); filter=""; searchField.text=""; searchField.forceActiveFocus() }
+    onOpenChanged: if(open){ slide.y = 20; slideIn.restart(); filter=""; searchField.text=""; searchField.forceActiveFocus(); if(!bindsProc.running) bindsProc.running = true }
+    Component.onCompleted: if(!bindsProc.running) bindsProc.running = true
+
+    Process {
+        id: bindsProc
+        command: ["python3", Quickshell.env("HOME") + "/.config/quickshell/scripts/keybinds-probe.py"]
+        stdout: StdioCollector {
+            waitForEnd: true
+            onStreamFinished: {
+                try {
+                    var parsed = JSON.parse(text)
+                    if (parsed && parsed.length > 0) root.binds = parsed
+                } catch(e) {}
+            }
+        }
+    }
 
     property var binds: [
         {key:"SUPER + Return", desc:"Terminal", cat:"Apps", disp:"exec", arg:"uwsm-app -- ghostty"},
@@ -44,6 +59,9 @@ PanelWindow {
         {key:"SUPER Shift + Q", desc:"Shut down", cat:"System", disp:"exec", arg:"systemctl poweroff"},
         {key:"SUPER Shift + R", desc:"Reboot", cat:"System", disp:"exec", arg:"systemctl reboot"},
         {key:"SUPER Alt + P", desc:"Control center", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call controlcenter toggle"},
+        {key:"SUPER Shift + P", desc:"Control center", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call controlcenter toggle"},
+        {key:"SUPER + G", desc:"Activity Dashboard", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call github toggle"},
+        {key:"SUPER + B", desc:"Toggle top bar", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call bar toggle"},
         {key:"SUPER + I", desc:"Package manager", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call pkgman toggle"},
         {key:"SUPER Ctrl + Space", desc:"Wallpaper store", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call wallshelf toggle"},
         {key:"SUPER Alt + N", desc:"PDF library", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call pdfviewer toggle"},
@@ -72,7 +90,7 @@ PanelWindow {
         {key:"Mic Mute", desc:"Mic mute toggle", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call media micmute"},
         {key:"Brightness Up", desc:"Brightness up", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call media briup"},
         {key:"Brightness Down", desc:"Brightness down", cat:"System", disp:"exec", arg:"quickshell -p ~/.config/quickshell ipc call media bridown"},
-        {key:"SUPER + W", desc:"Close window", cat:"Windows", disp:"killactive", arg:""},
+        {key:"SUPER + Z", desc:"Close window", cat:"Windows", disp:"killactive", arg:""},
         {key:"SUPER + T", desc:"Float / tile window", cat:"Windows", disp:"togglefloating", arg:""},
         {key:"SUPER + F", desc:"Full screen", cat:"Windows", disp:"fullscreen", arg:"0"},
         {key:"SUPER + Left", desc:"Focus left", cat:"Windows", disp:"movefocus", arg:"l"},
@@ -132,8 +150,8 @@ PanelWindow {
     Rectangle {
         id: card
         anchors.centerIn: parent
-        width: 640
-        height: 520
+        width: 740
+        height: 580
         radius: 18
         color: colors.alpha(colors.background,0.97)
         border.width:1; border.color: colors.alpha(colors.outline,0.25)
@@ -159,12 +177,12 @@ PanelWindow {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 10
-                Text { text: "Keybindings"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14; font.weight: Font.ExtraBold; Layout.fillWidth:true }
-                Text { text: filtered.length+" / "+binds.length; color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 9 }
+                Text { text: "Keybindings"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 15; font.weight: Font.ExtraBold; Layout.fillWidth:true }
+                Text { text: filtered.length+" / "+binds.length; color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 12 }
                 Rectangle {
                     width: 28; height: 28; radius: 14
                     color: closeMa.containsMouse?colors.alpha(colors.error,0.12):"transparent"
-                    Text { anchors.centerIn: parent; text: "󰅖"; color: closeMa.containsMouse?colors.error:colors.alpha(colors.outline,0.7); font.family: colors.fontSans; font.pixelSize: 13 }
+                    Text { anchors.centerIn: parent; text: "󰅖"; color: closeMa.containsMouse?colors.error:colors.alpha(colors.outline,0.7); font.family: colors.fontSans; font.pixelSize: 14 }
                     MouseArea { id: closeMa; anchors.fill: parent; hoverEnabled:true; onClicked: root.open=false }
                 }
             }
@@ -177,7 +195,7 @@ PanelWindow {
                 placeholderText: "Search keybindings… (try 'window' or 'super')"
                 placeholderTextColor: colors.alpha(colors.outline,0.5)
                 color: colors.foreground
-                font.family: colors.fontSans; font.pixelSize: 11
+                font.family: colors.fontSans; font.pixelSize: 13
                 background: Rectangle {
                     radius: 10
                     color: colors.alpha(colors.surface,0.8)
@@ -222,7 +240,7 @@ PanelWindow {
                                 anchors.centerIn: parent
                                 text: modelData.key
                                 color: colors.primary
-                                font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold
+                                font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold
                             }
                         }
                         ColumnLayout {
@@ -231,14 +249,14 @@ PanelWindow {
                             Text {
                                 text: modelData.desc
                                 color: colors.foreground
-                                font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.DemiBold
+                                font.family: colors.fontSans; font.pixelSize: 13; font.weight: Font.DemiBold
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
                             Text {
                                 text: modelData.cat
                                 color: colors.alpha(colors.outline,0.6)
-                                font.family: colors.fontSans; font.pixelSize: 8
+                                font.family: colors.fontSans; font.pixelSize: 11
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -256,7 +274,7 @@ PanelWindow {
                 visible: root.filtered.length===0
                 text: "No matches"
                 color: colors.alpha(colors.outline,0.6)
-                font.family: colors.fontSans; font.pixelSize: 11
+                font.family: colors.fontSans; font.pixelSize: 13
                 Layout.alignment: Qt.AlignHCenter
             }
         }

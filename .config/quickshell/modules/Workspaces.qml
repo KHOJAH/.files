@@ -20,14 +20,14 @@ Item {
     }
 
     implicitWidth: btnRow.implicitWidth + 10
-    implicitHeight: 30
+    implicitHeight: 34
 
     // segmented-control container (width driven by the Row's implicit size — no childrenRect)
     Rectangle {
         id: container
         anchors.centerIn: parent
         width: btnRow.implicitWidth + 10
-        height: 30
+        height: 34
         radius: 14
         color: colors.alpha(colors.surface, 0.55)
         border.width: 1
@@ -53,7 +53,7 @@ Item {
                     readonly property bool hovered: btnMouse.containsMouse
 
                     width: Math.max(22, label.implicitWidth + 20)
-                    height: 24
+                    height: 28
                     radius: 11
                     color: isActive ? "transparent"
                          : isUrgent ? colors.error

@@ -50,7 +50,7 @@ FloatingWindow {
                     text: "TIME"
                     color: colors.alpha(colors.outline, 0.65)
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                     font.weight: Font.Bold
                     font.letterSpacing: 1.5
                 }
@@ -68,7 +68,7 @@ FloatingWindow {
                         text: Qt.formatDateTime(root.now, "ddd dd MMM")
                         color: colors.alpha(colors.foreground, 0.85)
                         font.family: colors.fontSans
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                         font.weight: Font.Medium
                     }
                 }
@@ -111,7 +111,7 @@ FloatingWindow {
                 text: Qt.formatDateTime(root.now, "dddd dd MMMM yyyy") + "  ·  W" + Qt.formatDateTime(root.now, "ww")
                 color: colors.alpha(colors.foreground, 0.65)
                 font.family: colors.fontSans
-                font.pixelSize: 10
+                font.pixelSize: 12
                 font.weight: Font.Medium
             }
         }

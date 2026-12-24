@@ -249,21 +249,21 @@ FloatingWindow {
                     Layout.preferredWidth: 26; Layout.preferredHeight: 26; radius: 13
                     color: colors.alpha(colors.primary, 0.15)
                     border.width: 1; border.color: colors.alpha(colors.primary, 0.3)
-                    Text { anchors.centerIn: parent; text: ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 12 }
+                    Text { anchors.centerIn: parent; text: ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 14 }
                     Layout.alignment: Qt.AlignVCenter
                 }
-                Text { text: "PDF LIBRARY"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignVCenter }
+                Text { text: "PDF LIBRARY"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14; font.weight: Font.ExtraBold; font.letterSpacing: 1.3; Layout.alignment: Qt.AlignVCenter }
                 Item { Layout.fillWidth: true }
-                Text { text: root.scanning ? "Scanning…" : (root.library.length+" pdfs"); color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 8; Layout.alignment: Qt.AlignVCenter }
+                Text { text: root.scanning ? "Scanning…" : (root.library.length+" pdfs"); color: colors.alpha(colors.outline,0.55); font.family: colors.fontSans; font.pixelSize: 11; Layout.alignment: Qt.AlignVCenter }
                 Rectangle { width: 28; height: 28; radius: 14; color: rescanMa.containsMouse?colors.alpha(colors.primary,0.22):colors.alpha(colors.surface,0.6); border.width:1; border.color: colors.alpha(colors.primary,0.3)
-                    Text { anchors.centerIn: parent; text: ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 11
+                    Text { anchors.centerIn: parent; text: ""; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 13
                         RotationAnimation on rotation { running: root.scanning; loops: Animation.Infinite; from: 0; to: 360; duration: 700 } }
                     MouseArea { id: rescanMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.libRescan() } }
                 Rectangle {
                     width: 28; height: 28; radius: 14
                     color: closeMa.containsMouse ? colors.alpha(colors.surfaceVariant, 0.6) : colors.alpha(colors.surface, 0.6)
                     border.width:1; border.color: colors.alpha(colors.outline, 0.15)
-                    Text { anchors.centerIn: parent; text: "󰅖"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12 }
+                    Text { anchors.centerIn: parent; text: "󰅖"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14 }
                     MouseArea { id: closeMa; anchors.fill: parent; hoverEnabled:true; onClicked: root.open=false }
                 }
             }
@@ -280,15 +280,15 @@ FloatingWindow {
                     anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 10; spacing: 10
                     ColumnLayout {
                         Layout.fillWidth: true; spacing: 2
-                        Text { text: "CONTINUE READING"; color: colors.alpha(colors.primary,0.75); font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 1.3 }
-                        Text { text: root.recentTop() ? root.recentTop().title : ""; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.ExtraBold; elide: Text.ElideRight; Layout.fillWidth: true }
-                        Text { text: root.recentTop() ? ("last opened "+root.fmtAgo(root.recentTop().last)+"  •  "+(root.recentTop().reads||0)+"× read") : ""; color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 8 }
+                        Text { text: "CONTINUE READING"; color: colors.alpha(colors.primary,0.75); font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.3 }
+                        Text { text: root.recentTop() ? root.recentTop().title : ""; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 13; font.weight: Font.ExtraBold; elide: Text.ElideRight; Layout.fillWidth: true }
+                        Text { text: root.recentTop() ? ("last opened "+root.fmtAgo(root.recentTop().last)+"  •  "+(root.recentTop().reads||0)+"× read") : ""; color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 11 }
                     }
                     Rectangle {
                         Layout.preferredWidth: 76; Layout.preferredHeight: 30; radius: 15
                         color: openTopMa.containsMouse ? colors.primary : colors.alpha(colors.primary,0.18)
                         border.width: 1; border.color: colors.alpha(colors.primary,0.4)
-                        Text { anchors.centerIn: parent; text: "Open"; color: openTopMa.containsMouse ? colors.background : colors.primary; font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold }
+                        Text { anchors.centerIn: parent; text: "Open"; color: openTopMa.containsMouse ? colors.background : colors.primary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
                         MouseArea { id: openTopMa; anchors.fill: parent; hoverEnabled: true; onClicked: { var t=root.recentTop(); if(t) root.openWith(t.path) } }
                     }
                 }
@@ -302,8 +302,8 @@ FloatingWindow {
                     color: colors.alpha(colors.surface, 0.85)
                     border.width: 1; border.color: libSearch.activeFocus ? colors.alpha(colors.primary,0.5) : colors.alpha(colors.outline,0.14)
                     RowLayout { anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 8; spacing: 6
-                        Text { text: "󰍉"; color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 11 }
-                        TextField { id: libSearch; Layout.fillWidth: true; placeholderText: "Search titles… (3+ chars also searches inside the text)"; placeholderTextColor: colors.alpha(colors.outline,0.45); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; background: null; selectByMouse: true; onTextChanged: root.libQuery = text }
+                        Text { text: "󰍉"; color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 13 }
+                        TextField { id: libSearch; Layout.fillWidth: true; placeholderText: "Search titles… (3+ chars also searches inside the text)"; placeholderTextColor: colors.alpha(colors.outline,0.45); color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; background: null; selectByMouse: true; onTextChanged: root.libQuery = text }
                     }
                 }
                 Rectangle {
@@ -317,7 +317,7 @@ FloatingWindow {
                             Layout.fillWidth: true
                             placeholderText: "/path/to/file.pdf"
                             placeholderTextColor: colors.alpha(colors.outline,0.45)
-                            color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 9
+                            color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12
                             background: null
                             selectByMouse: true
                             onAccepted: { root.openWith(text.trim()); text = "" }
@@ -325,7 +325,7 @@ FloatingWindow {
                         Rectangle {
                             Layout.preferredWidth: 46; Layout.preferredHeight: 22; radius: 6
                             color: openMa.containsMouse ? colors.alpha(colors.primary,0.22) : colors.alpha(colors.primary,0.14)
-                            Text { anchors.centerIn: parent; text: "Open"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 8; font.weight: Font.Bold }
+                            Text { anchors.centerIn: parent; text: "Open"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 11; font.weight: Font.Bold }
                             MouseArea { id: openMa; anchors.fill: parent; hoverEnabled:true; onClicked: { root.openWith(pathField.text.trim()); pathField.text = "" } }
                         }
                     }
@@ -339,11 +339,11 @@ FloatingWindow {
                     Rectangle { width: modelData.k==="content" ? 84 : 72; height: 26; radius: 13
                         color: root.chipActive(modelData.k) ? colors.alpha(colors.primary,0.2) : (chipMa.containsMouse?colors.alpha(colors.surfaceVariant,0.5):colors.alpha(colors.surface,0.5))
                         border.width: 1; border.color: root.chipActive(modelData.k) ? colors.alpha(colors.primary,0.45) : colors.alpha(colors.outline,0.12)
-                        Text { anchors.centerIn: parent; text: modelData.t; color: root.chipActive(modelData.k) ? colors.primary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 0.6 }
+                        Text { anchors.centerIn: parent; text: modelData.t; color: root.chipActive(modelData.k) ? colors.primary : colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 0.6 }
                         MouseArea { id: chipMa; anchors.fill: parent; hoverEnabled: true; onClicked: root.chipClicked(modelData.k) }
                     }
                 }
-                Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignRight; text: root.libContentOnly ? root.contentHits.length+" text matches" : ""; color: colors.alpha(colors.primary,0.7); font.family: colors.fontSans; font.pixelSize: 8 }
+                Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignRight; text: root.libContentOnly ? root.contentHits.length+" text matches" : ""; color: colors.alpha(colors.primary,0.7); font.family: colors.fontSans; font.pixelSize: 11 }
             }
 
             // rows — Enter/click opens in Zathura
@@ -359,20 +359,20 @@ FloatingWindow {
                     color: rowMa.containsMouse ? colors.alpha(colors.primary,0.12) : colors.alpha(colors.surface,0.45)
                     border.width: 1; border.color: colors.alpha(colors.outline,0.10)
                     RowLayout { anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10; spacing: 8
-                        Text { text: modelData.fav ? "★" : "☆"; color: modelData.fav ? colors.primary : colors.alpha(colors.outline,0.5); font.family: colors.fontSans; font.pixelSize: 13
+                        Text { text: modelData.fav ? "★" : "☆"; color: modelData.fav ? colors.primary : colors.alpha(colors.outline,0.5); font.family: colors.fontSans; font.pixelSize: 14
                             MouseArea { anchors.fill: parent; onClicked: root.toggleFav(modelData.path) } }
                         ColumnLayout { Layout.fillWidth: true; spacing: 1
-                            Text { text: modelData.title; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.ExtraBold; elide: Text.ElideRight; Layout.fillWidth: true }
-                            Text { text: (modelData.folder||"") + ((modelData.reads||0)>0 ? "  •  "+modelData.reads+"×  •  "+root.fmtAgo(modelData.last) : "  •  unread"); color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 8; elide: Text.ElideRight; Layout.fillWidth: true }
+                            Text { text: modelData.title; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.ExtraBold; elide: Text.ElideRight; Layout.fillWidth: true }
+                            Text { text: (modelData.folder||"") + ((modelData.reads||0)>0 ? "  •  "+modelData.reads+"×  •  "+root.fmtAgo(modelData.last) : "  •  unread"); color: colors.alpha(colors.outline,0.6); font.family: colors.fontSans; font.pixelSize: 11; elide: Text.ElideRight; Layout.fillWidth: true }
                         }
                         Rectangle {
                             visible: root.contentHits.indexOf(modelData.path) !== -1
                             width: 52; height: 18; radius: 9
                             color: colors.alpha(colors.tertiary, 0.15)
                             border.width: 1; border.color: colors.alpha(colors.tertiary, 0.35)
-                            Text { anchors.centerIn: parent; text: "TEXT"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 7; font.weight: Font.Bold; font.letterSpacing: 0.6 }
+                            Text { anchors.centerIn: parent; text: "TEXT"; color: colors.tertiary; font.family: colors.fontSans; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 0.6 }
                         }
-                        Text { text: "Zathura →"; color: colors.alpha(colors.primary,0.7); font.family: colors.fontSans; font.pixelSize: 8 }
+                        Text { text: "Zathura →"; color: colors.alpha(colors.primary,0.7); font.family: colors.fontSans; font.pixelSize: 11 }
                     }
                     MouseArea { id: rowMa; anchors.fill: parent; hoverEnabled: true; onClicked: { libList.currentIndex = index; root.openWith(modelData.path) } }
                 }
@@ -382,7 +382,7 @@ FloatingWindow {
                     text: root.scanning ? "scanning for pdfs…" : (root.contentSearching ? "searching inside pdfs…" : "nothing here — try another filter")
                     color: colors.alpha(colors.outline, 0.5)
                     font.family: colors.fontSans
-                    font.pixelSize: 9
+                    font.pixelSize: 12
                 }
             }
 
@@ -393,18 +393,18 @@ FloatingWindow {
                 border.width: 1; border.color: colors.alpha(colors.outline, 0.12)
                 RowLayout {
                     anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 8; spacing: 8
-                    Text { text: root.selFile() ? root.selFile().title : "—"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold; elide: Text.ElideRight; Layout.fillWidth: true }
+                    Text { text: root.selFile() ? root.selFile().title : "—"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold; elide: Text.ElideRight; Layout.fillWidth: true }
                     Rectangle { width: 30; height: 26; radius: 8; color: actFavMa.containsMouse?colors.alpha(colors.primary,0.22):"transparent"
-                        Text { anchors.centerIn: parent; text: (root.selFile() && root.selFile().fav) ? "★" : "☆"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 12 }
+                        Text { anchors.centerIn: parent; text: (root.selFile() && root.selFile().fav) ? "★" : "☆"; color: colors.primary; font.family: colors.fontSans; font.pixelSize: 14 }
                         MouseArea { id: actFavMa; anchors.fill: parent; hoverEnabled: true; onClicked: { var r=root.selFile(); if(r) root.toggleFav(r.path) } } }
                     Rectangle { width: 34; height: 26; radius: 8; color: actCpMa.containsMouse?colors.alpha(colors.primary,0.22):"transparent"
-                        Text { anchors.centerIn: parent; text: "󰅌"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12 }
+                        Text { anchors.centerIn: parent; text: "󰅌"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14 }
                         MouseArea { id: actCpMa; anchors.fill: parent; hoverEnabled: true; onClicked: { var r=root.selFile(); if(r) root.copyPath(r.path) } } }
                     Rectangle { width: 34; height: 26; radius: 8; color: actFoMa.containsMouse?colors.alpha(colors.primary,0.22):"transparent"
-                        Text { anchors.centerIn: parent; text: "󰉋"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 12 }
+                        Text { anchors.centerIn: parent; text: "󰉋"; color: colors.foreground; font.family: colors.fontSans; font.pixelSize: 14 }
                         MouseArea { id: actFoMa; anchors.fill: parent; hoverEnabled: true; onClicked: { var r=root.selFile(); if(r) root.openFolder(r.path) } } }
                     Rectangle { width: 64; height: 26; radius: 13; color: actOpMa.containsMouse ? colors.primary : colors.alpha(colors.primary,0.18); border.width: 1; border.color: colors.alpha(colors.primary,0.4)
-                        Text { anchors.centerIn: parent; text: "Open"; color: actOpMa.containsMouse ? colors.background : colors.primary; font.family: colors.fontSans; font.pixelSize: 9; font.weight: Font.Bold }
+                        Text { anchors.centerIn: parent; text: "Open"; color: actOpMa.containsMouse ? colors.background : colors.primary; font.family: colors.fontSans; font.pixelSize: 12; font.weight: Font.Bold }
                         MouseArea { id: actOpMa; anchors.fill: parent; hoverEnabled: true; onClicked: { var r=root.selFile(); if(r) root.openWith(r.path) } } }
                 }
             }
@@ -416,7 +416,7 @@ FloatingWindow {
                 text: "↑↓ browse · ↵ open · F favourite · C copy path · Esc close"
                 color: colors.alpha(colors.outline, 0.5)
                 font.family: colors.fontSans
-                font.pixelSize: 8
+                font.pixelSize: 11
                 font.letterSpacing: 0.3
             }
         }

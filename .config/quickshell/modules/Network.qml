@@ -25,7 +25,7 @@ Item {
     // compact cap — small names stay small, long SSIDs elide at ~96px total
     readonly property int maxLabelW: 64
     implicitWidth: Math.min(label.implicitWidth + 32, root.maxLabelW + 32)
-    implicitHeight: 30
+    implicitHeight: 34
 
     Rectangle {
         anchors.fill: parent
@@ -52,7 +52,7 @@ Item {
                  : root.hovered ? colors.foreground
                  : colors.primary
             font.family: colors.fontSans
-            font.pixelSize: 11
+            font.pixelSize: 13
             font.weight: Font.DemiBold
             font.letterSpacing: 0.3
             Behavior on color { ColorAnimation { duration: 300 } }

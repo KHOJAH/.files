@@ -16,7 +16,7 @@ Item {
     Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
     implicitWidth: label.implicitWidth + (historyCount > 0 ? 26 : 24)
-    implicitHeight: 30
+    implicitHeight: 34
 
     // flat inside the trapezium — state lives in icon color only
     Rectangle {
@@ -31,7 +31,7 @@ Item {
                  : root.historyCount > 0 ? colors.foreground
                  : colors.alpha(colors.outline, 0.9)
             font.family: colors.fontSans
-            font.pixelSize: 13
+            font.pixelSize: 14
         }
 
         // count badge
@@ -39,7 +39,7 @@ Item {
             visible: root.historyCount > 0
             anchors { right: parent.right; top: parent.top; margins: 3 }
             width: countText.implicitWidth + 6
-            height: 12
+            height: 15
             radius: 6
             color: colors.error
 
@@ -49,7 +49,7 @@ Item {
                 text: root.historyCount > 99 ? "99" : root.historyCount
                 color: colors.background
                 font.family: colors.fontSans
-                font.pixelSize: 8
+                font.pixelSize: 11
                 font.weight: Font.Bold
             }
         }

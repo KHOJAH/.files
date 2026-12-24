@@ -21,7 +21,7 @@ Item {
     readonly property string extended: time + "  ·  " + Qt.formatDateTime(now, "dddd dd MMMM yyyy")
 
     implicitWidth: label.implicitWidth + 40
-    implicitHeight: 30
+    implicitHeight: 34
 
     // flat inside the trapezium — hover lives in the letter-spacing only
     Rectangle {
@@ -34,7 +34,7 @@ Item {
             text: root.altFormat ? root.extended : root.time
             color: colors.primary
             font.family: colors.fontSans
-            font.pixelSize: 13
+            font.pixelSize: 14
             font.weight: Font.ExtraBold
             font.letterSpacing: root.hovered ? 2 : 1.2
         }

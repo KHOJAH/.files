@@ -9,7 +9,7 @@ Item {
     property bool hovered: logoMouse.containsMouse
 
     implicitWidth: label.implicitWidth + 26
-    implicitHeight: 30
+    implicitHeight: 34
 
     Rectangle {
         anchors.fill: parent

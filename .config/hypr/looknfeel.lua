@@ -113,6 +113,7 @@ hl.layer_rule({ match = { namespace = "qs-launcher" }, blur = true, ignore_alpha
 hl.layer_rule({ match = { namespace = "qs-settings" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-capture" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-dock" }, blur = true, ignore_alpha = 0.15 })
+hl.layer_rule({ match = { namespace = "qs-mixer" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-notes" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-theme" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-passprompt" }, blur = true, ignore_alpha = 0.15 })

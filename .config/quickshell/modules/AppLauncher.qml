@@ -79,6 +79,7 @@ PanelWindow {
     readonly property string qsPath: Quickshell.env("HOME") + "/.config/quickshell"
 
     readonly property var systemActions: [
+        { name: "App Volume Mixer",        sub: "Per-app & per-tab volume sliders",      icon: "󰺢", kw: "volume mixer audio app tab sound mute",       cmd: ["quickshell", "-p", qsPath, "ipc", "call", "mixer", "toggle"] },
         { name: "Quick Settings",          sub: "Audio, power, Game Mode, sizing & sync",  icon: "󰒓", kw: "settings audio volume power dock blur gaps",  cmd: ["quickshell", "-p", qsPath, "ipc", "call", "settings", "toggle"] },
         { name: "Control Center",          sub: "Music, weather, toggles & visualizer",    icon: "󰕮", kw: "control center wifi bluetooth dock",          cmd: ["quickshell", "-p", qsPath, "ipc", "call", "controlcenter", "toggle"] },
         { name: "Capture Bar",             sub: "Screenshot, OCR text, color picker, rec", icon: "󰩭", kw: "screenshot capture ocr record color picker",  cmd: ["quickshell", "-p", qsPath, "ipc", "call", "capture", "toggle"] },

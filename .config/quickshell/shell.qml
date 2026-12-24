@@ -22,6 +22,7 @@ ShellRoot {
     QuickSettings { colors: barPalette }
     CaptureBar { colors: barPalette }
     FloatingDock { colors: barPalette }
+    VolumeMixer { colors: barPalette }
 
     Colors { id: barPalette }
 }

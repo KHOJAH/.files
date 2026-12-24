@@ -35,6 +35,7 @@ Rules of the house (from AGENTS.md / memory.md):
 | PhoneBridge.qml | ADB file sender: drop-to-phone, pull browser, queue, progress | `phonebridge` | `SUPER ALT K` | wireless ADB, one-time cable tcpip; no app on phone |
 | QuickSettings.qml | **Quick Settings hub** — audio volume/output switcher, power profile, caffeine, EN/AR keymap, Game Mode, blur/gaps, nightlight & Ghostty opacity sliders, text size & layout switcher, updates/cache/sync | `settings` | `SUPER S` | 4-tab frosted glass overlay (`scripts/quick-settings.py`) |
 | CaptureBar.qml | **Capture Bar** — floating glass pill for Area Shot, Fullscreen, OCR Text, Color Picker, and Screen Recording | `capture` | `Print` | auto-hides 180ms before capture |
+| VolumeMixer.qml | **App Volume Mixer** — per-app & per-tab PipeWire volume sliders (0–150%) + individual mute toggles | `mixer` | `SUPER A` | frosted glass overlay (`scripts/volume-mixer.py`) |
 | Bar pills (ArchLogo, Memory, Cpu, Network, Temp, Tray, DndIndicator, ScriptIndicator) | status pills | — | — | ScriptIndicator runs scripts/update.sh + idle.sh |
 
 ## Unwired / dormant

@@ -17,6 +17,7 @@ o.rebind("SUPER + Z",         "Close window",        hl.dsp.window.close())
 o.rebind("SUPER + SHIFT + F", "Float / tile window", hl.dsp.window.float({ action = "toggle" }))
 
 -- ── Quickshell Core Panels (1-letter mnemonics) ──────────────
+o.rebind("SUPER + A",         "App Volume Mixer",    qs .. "mixer toggle")
 o.rebind("SUPER + S",         "Quick Settings",      qs .. "settings toggle")
 o.rebind("SUPER + C",         "Control Center",      qs .. "controlcenter toggle")
 o.rebind("PRINT",             "Capture Bar",         qs .. "capture toggle")

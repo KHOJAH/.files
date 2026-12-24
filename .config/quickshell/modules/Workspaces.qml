@@ -1,3 +1,4 @@
+import Quickshell
 import Quickshell.Hyprland
 import QtQuick
 
@@ -102,7 +103,12 @@ Item {
                         id: btnMouse
                         anchors.fill: parent
                         hoverEnabled: true
-                        onClicked: Hyprland.dispatch("workspace " + btn.wsId)
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: Quickshell.execDetached(["hyprctl", "eval", "o.workspaces.focus(" + btn.wsId + ")()"])
+                        onWheel: function(wheel) {
+                            var dir = wheel.angleDelta.y > 0 ? "m-1" : "m+1"
+                            Quickshell.execDetached(["hyprctl", "eval", 'hl.dispatch(hl.dsp.focus({ workspace = "' + dir + '" }))'])
+                        }
                     }
                 }
             }

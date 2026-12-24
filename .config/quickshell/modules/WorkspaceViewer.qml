@@ -113,7 +113,7 @@ PanelWindow {
     onOpenChanged: if (root.open) { root.refresh(); card.forceActiveFocus() }
 
     function jumpTo(id: int): void {
-        Hyprland.dispatch("workspace " + id)
+        Quickshell.execDetached(["hyprctl", "eval", "o.workspaces.focus(" + id + ")()"])
         root.open = false
     }
     function cycle(dir: int): void {
@@ -122,7 +122,8 @@ PanelWindow {
         var fId = (mon && mon.activeWorkspace) ? mon.activeWorkspace.id : -1
         var cur = ids.indexOf(fId)
         if (cur < 0) cur = 0
-        Hyprland.dispatch("workspace " + ids[(cur + dir + ids.length) % ids.length])
+        var targetId = ids[(cur + dir + ids.length) % ids.length]
+        Quickshell.execDetached(["hyprctl", "eval", "o.workspaces.focus(" + targetId + ")()"])
     }
 
     // dimmed backdrop — click to dismiss
@@ -157,7 +158,7 @@ PanelWindow {
                 var id = event.key - Qt.Key_1 + 1
                 if (root.shownIds.indexOf(id) !== -1) {
                     if ((event.modifiers & Qt.ShiftModifier) !== 0)
-                        Hyprland.dispatch("movetoworkspace " + id)  // throw focused window there, stay open
+                        Quickshell.execDetached(["hyprctl", "eval", "o.workspaces.move_window(" + id + ")()"])  // throw focused window there, stay open
                     else
                         root.jumpTo(id)
                     event.accepted = true
@@ -431,11 +432,12 @@ PanelWindow {
                                             cursorShape: Qt.PointingHandCursor
                                             acceptedButtons: Qt.LeftButton | Qt.MiddleButton
                                             onClicked: (mouse) => {
-                                                if (!modelData.addr) return
+                                                var addr = String(modelData.addr || "")
+                                                if (!/^0x[0-9a-fA-F]+$/.test(addr)) return
                                                 if (mouse.button === Qt.MiddleButton)
-                                                    Hyprland.dispatch("closewindow address:" + modelData.addr)
+                                                    Quickshell.execDetached(["hyprctl", "eval", 'hl.dispatch(hl.dsp.window.close({ window = "address:' + addr + '" }))'])
                                                 else {
-                                                    Hyprland.dispatch("focuswindow address:" + modelData.addr)
+                                                    Quickshell.execDetached(["hyprctl", "eval", 'hl.dispatch(hl.dsp.focus({ window = "address:' + addr + '" }))'])
                                                     root.open = false
                                                 }
                                             }

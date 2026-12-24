@@ -22,29 +22,28 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Bottom
     margins { top: 0; left: 8; right: 8 }
 
-    property alias colors: palette
+    property var sharedColors
+    readonly property var colors: sharedColors
     property alias leftItems: leftRow.children
     property alias centerItems: islandRow.children
     property alias rightItems: rightRow.children
 
-    Colors { id: palette }
+    NotificationCenter { id: ntfy; colors: bar.colors }
 
-    NotificationCenter { id: ntfy; colors: palette }
-
-    WifiPanel { id: wifiPanel; colors: palette }
-    SystemMonitor { id: sysMon; colors: palette }
-    BatteryPanel { id: batPanel; colors: palette }
-    ClipboardPanel { id: clipPanel; colors: palette }
-    ThemePanel { id: themePanel; colors: palette }
-    FastFetchWindow { id: fastFetch; colors: palette }
-    ClockWindow { id: clockWin; colors: palette }
-    ScreenTime { id: screenTime; colors: palette }
-    PhoneBridge { id: phoneLink; colors: palette }
-    PluginMenu { id: pluginMenu; colors: palette }
-    KeybindsPanel { id: keybindsPanel; colors: palette }
-    DriveHealth { id: driveHealth; colors: palette }
-    WatchCatPanel { id: watchCat; colors: palette }
-    MediaOsd { id: mediaOsd; colors: palette }
+    WifiPanel { id: wifiPanel; colors: bar.colors }
+    SystemMonitor { id: sysMon; colors: bar.colors }
+    BatteryPanel { id: batPanel; colors: bar.colors }
+    ClipboardPanel { id: clipPanel; colors: bar.colors }
+    ThemePanel { id: themePanel; colors: bar.colors }
+    FastFetchWindow { id: fastFetch; colors: bar.colors }
+    ClockWindow { id: clockWin; colors: bar.colors }
+    ScreenTime { id: screenTime; colors: bar.colors }
+    PhoneBridge { id: phoneLink; colors: bar.colors }
+    PluginMenu { id: pluginMenu; colors: bar.colors }
+    KeybindsPanel { id: keybindsPanel; colors: bar.colors }
+    DriveHealth { id: driveHealth; colors: bar.colors }
+    WatchCatPanel { id: watchCat; colors: bar.colors }
+    MediaOsd { id: mediaOsd; colors: bar.colors }
 
     // full bar toggle — hides bar and releases exclusion for full screen
     property bool fullBarVisible: true

@@ -102,7 +102,7 @@ PanelWindow {
     Connections { target: root.dev; function onStateChanged(){ maybeAutoSwitch() } }
     onPctChanged: maybeAutoSwitch()
     onCurProfileChanged: { if (Date.now()-lastAutoSwitchMs > 90000) maybeAutoSwitch() }
-    Timer { id: autoPoll; interval: 12000; running: true; repeat: true; onTriggered: { profileProc.running=true; if(!root.open) maybeAutoSwitch() } }
+    Timer { id: autoPoll; interval: 12000; running: root.open; repeat: true; onTriggered: { profileProc.running=true; if(!root.open) maybeAutoSwitch() } }
 
     anchors { top:true; bottom:true; left:true; right:true }
     exclusionMode: ExclusionMode.Ignore

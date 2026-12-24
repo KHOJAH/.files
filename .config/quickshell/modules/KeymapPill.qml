@@ -2,7 +2,8 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-// KeymapPill — Live EN/AR keyboard layout pill in the top bar (1 click to switch).
+// KeymapPill — Zero-polling, event-driven EN/AR keyboard layout pill in the top bar.
+// Listens to Hyprland socket2 activelayout>> events (0ms latency, 0% idle CPU).
 Item {
     id: root
     property var colors
@@ -11,9 +12,11 @@ Item {
     implicitWidth: label.implicitWidth + 24
     implicitHeight: 34
 
+    // One-shot initial layout read on startup
     Process {
-        id: kmProc
-        command: ["python3", "-c", "import json,subprocess; d=json.loads(subprocess.check_output(['hyprctl','devices','-j'])); ks=[k['active_keymap'] for k in d.get('keyboards',[]) if not any(w in k.get('name','').lower() for w in ('power','sleep','video','hid','consumer'))]; print('AR' if ks and 'arab' in ks[0].lower() else 'EN')"]
+        id: initProc
+        running: true
+        command: ["sh", "-c", "hyprctl devices -j | grep -m1 '\"active_keymap\"' | grep -qi arab && echo AR || echo EN"]
         stdout: StdioCollector {
             waitForEnd: true
             onStreamFinished: {
@@ -23,18 +26,18 @@ Item {
         }
     }
 
-    Timer {
-        interval: 2000
+    // Persistent event stream via Hyprland socket2 — zero polling, instant updates on Alt+Shift
+    Process {
+        id: eventProc
         running: true
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: if (!kmProc.running) kmProc.running = true
-    }
-
-    Timer {
-        id: refreshSoon
-        interval: 150
-        onTriggered: if (!kmProc.running) kmProc.running = true
+        command: ["sh", "-c", "socat -U - UNIX-CONNECT:\"$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock\" | grep --line-buffered '^activelayout>>'"]
+        stdout: SplitParser {
+            onRead: function(line) {
+                var low = line.toLowerCase()
+                if (low.indexOf("arab") !== -1) root.lang = "AR"
+                else if (low.indexOf("english") !== -1 || low.indexOf(",us") !== -1) root.lang = "EN"
+            }
+        }
     }
 
     Rectangle {
@@ -47,7 +50,7 @@ Item {
         border.color: root.lang === "AR"
             ? colors.alpha(colors.primary, 0.55)
             : colors.alpha(ma.containsMouse ? colors.primary : colors.outline, ma.containsMouse ? colors.pillBorderHover : colors.pillBorder)
-        Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on color { ColorAnimation { duration: 140 } }
 
         Text {
             id: label
@@ -64,10 +67,7 @@ Item {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: {
-                Quickshell.execDetached(["hyprctl", "switchxkblayout", "all", "next"])
-                refreshSoon.restart()
-            }
+            onClicked: Quickshell.execDetached(["hyprctl", "switchxkblayout", "all", "next"])
         }
     }
 }

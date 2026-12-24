@@ -4,7 +4,7 @@ import "components"
 import "modules"
 
 ShellRoot {
-    Bar { id: mainBar }
+    Bar { id: mainBar; sharedColors: barPalette }
 
     NowPlayingCard { colors: barPalette; hovered: mainBar.musicHover }
 

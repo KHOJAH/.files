@@ -66,7 +66,7 @@ Item {
     // silently breaks FileView's watcher. Poll + force a fresh read by
     // resetting path — cheap for a 300-byte file, bulletproof against replaces.
     Timer {
-        interval: 1000
+        interval: 2500
         running: true
         repeat: true
         triggeredOnStart: true

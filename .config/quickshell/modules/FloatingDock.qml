@@ -23,6 +23,7 @@ PanelWindow {
     implicitHeight: root.revealed ? 114 : 8
     WlrLayershell.namespace: "qs-dock"
     WlrLayershell.layer: WlrLayer.Overlay
+    mask: Region { item: hoverZone }
 
     IpcHandler {
         target: "dock"
@@ -132,11 +133,12 @@ PanelWindow {
         { name: "Quick Settings", icon: "󰒓", ipc: ["settings", "toggle"] }
     ]
 
-    // Invisible thin bottom-center edge sensor when hidden
+    // Invisible thin bottom-center edge sensor (masked so left/right screen corners pass clicks through)
     MouseArea {
+        id: hoverZone
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        width: root.revealed ? (dockPill.width + 60) : 640
+        width: root.revealed ? (dockPill.width + 40) : 560
         height: root.revealed ? 112 : 8
         hoverEnabled: true
         propagateComposedEvents: true

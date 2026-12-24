@@ -152,7 +152,8 @@ def probe():
     anims = bool(get_hypr_opt("animations:enabled", "bool", True))
     gaps_raw = get_hypr_opt("general:gaps_in", "css", "6 6 6 6")
     gaps_on = str(gaps_raw).strip() not in ("0", "0 0 0 0")
-    layout = str(get_hypr_opt("general:layout", "str", "dwindle") or "dwindle")
+    rc_lay, out_lay, _ = run(["omarchy", "hyprland", "workspace", "layout", "default"])
+    layout = out_lay.strip() if rc_lay == 0 and out_lay.strip() in ("dwindle", "scrolling", "floating") else str(get_hypr_opt("general:layout", "str", "dwindle") or "dwindle")
     game_mode = os.path.exists(GAMEMODE_FLAG) or (not blur and not anims)
 
     nl_on, nl_temp = get_nightlight()
@@ -390,8 +391,13 @@ def main():
         set_layout(args[1])
     elif cmd == "check-updates":
         rc, out, _ = run(["checkupdates"], timeout=20)
-        count = len(out.splitlines()) if rc == 0 and out else 0
-        print(f"{count} pending updates" if count else "System is up to date")
+        if rc == 0:
+            count = len(out.splitlines()) if out else 0
+            print(f"{count} pending updates" if count else "System is up to date")
+        elif rc == 2:
+            print("System is up to date")
+        else:
+            print("Update check failed (check network)")
     elif cmd == "clean-caches":
         clean_caches()
     elif cmd == "sync-dotfiles":

@@ -6,7 +6,8 @@ stop_native_shell() {
     pid="${p#/proc/}"
     [[ "$pid" == "$$" || "$pid" == "$PPID" ]] && continue
     [[ -r "$p/cmdline" ]] || continue
-    cmd=$(tr '\0' ' ' < "$p/cmdline" 2>/dev/null || true)
+    cmd=""
+    { cmd=$(tr '\0' ' ' < "$p/cmdline"); } 2>/dev/null || continue
     if [[ "$cmd" == *"/usr/share/omarchy/bin/omarchy-launch-shell"* ]] || \
        [[ "$cmd" == *"quickshell"*"/usr/share/omarchy/shell"* ]]; then
       kill -TERM "$pid" 2>/dev/null || true
@@ -19,8 +20,9 @@ custom_running() {
     pid="${p#/proc/}"
     [[ "$pid" == "$$" || "$pid" == "$PPID" ]] && continue
     [[ -r "$p/cmdline" ]] || continue
-    cmd=$(tr '\0' ' ' < "$p/cmdline" 2>/dev/null || true)
-    if [[ "$cmd" == *"quickshell"*".config/quickshell"* ]]; then
+    cmd=""
+    { cmd=$(tr '\0' ' ' < "$p/cmdline"); } 2>/dev/null || continue
+    if [[ "$cmd" == *"quickshell"*".config/quickshell"* && "$cmd" != *" ipc "* && "$cmd" != *"ensure-shell.sh"* ]]; then
       return 0
     fi
   done

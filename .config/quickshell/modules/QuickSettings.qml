@@ -508,10 +508,8 @@ PanelWindow {
                                 id: volSlider
                                 from: 0; to: 100; stepSize: 2
                                 value: root.volume
-                                onMoved: {
-                                    root.volume = Math.round(value)
-                                    root.runAction(["set-volume", String(root.volume)])
-                                }
+                                onMoved: root.volume = Math.round(value)
+                                onPressedChanged: if (!pressed) root.runAction(["set-volume", String(root.volume)])
                             }
                         }
                     }
@@ -533,6 +531,7 @@ PanelWindow {
                             delegate: Rectangle {
                                 required property var modelData
                                 Layout.fillWidth: true
+                                Layout.preferredWidth: 1
                                 implicitHeight: 54
                                 radius: 13
                                 color: modelData.active

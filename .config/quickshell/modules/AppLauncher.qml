@@ -283,9 +283,10 @@ PanelWindow {
         if (!item) return
         root.open = false
         if (item.kind === "calc") {
-            Quickshell.execDetached(["sh", "-c", "printf '%s' " + JSON.stringify(item.value) + " | wl-copy && notify-send 'Calculator' 'Copied " + item.value + " to clipboard'"])
+            Quickshell.execDetached(["sh", "-c", "printf '%s' \"$1\" | wl-copy && notify-send 'Calculator' \"Copied $1 to clipboard\"", "--", String(item.value)])
         } else if (item.kind === "window") {
-            Quickshell.execDetached(["hyprctl", "eval", 'hl.dispatch(hl.dsp.focus({ window = "address:' + item.address + '" }))'])
+            if (/^0x[0-9a-fA-F]+$/.test(String(item.address || "")))
+                Quickshell.execDetached(["hyprctl", "eval", 'hl.dispatch(hl.dsp.focus({ window = "address:' + item.address + '" }))'])
         } else if (item.kind === "action") {
             Qt.callLater(function() { Quickshell.execDetached(item.cmd) })
         } else if (item.kind === "web") {

@@ -54,10 +54,14 @@ if [ -d "$DOTFILES_SRC" ]; then
     [ -f "$DOTFILES_SRC/.gtkrc-2.0" ] && cp "$DOTFILES_SRC/.gtkrc-2.0" "$REPO_DIR/.gtkrc-2.0"
 fi
 
-# 2. Sync active Omarchy Lua configs from ~/.config/hypr/
+# 2. Sync active Omarchy Lua configs from ~/.config/hypr/ (excluding machine-local local.lua)
 if [ -d "$CONFIG_SRC/hypr" ]; then
     info "Syncing live Hyprland Lua configs from $CONFIG_SRC/hypr..."
-    cp -f "$CONFIG_SRC/hypr/"*.lua "$REPO_DIR/.config/hypr/" 2>/dev/null || true
+    for f in "$CONFIG_SRC/hypr/"*.lua; do
+        [ -f "$f" ] || continue
+        [ "$(basename "$f")" = "local.lua" ] && continue
+        cp -f "$f" "$REPO_DIR/.config/hypr/"
+    done
     [ -f "$CONFIG_SRC/hypr/.luarc.json" ] && cp -f "$CONFIG_SRC/hypr/.luarc.json" "$REPO_DIR/.config/hypr/"
 fi
 

@@ -1,3 +1,6 @@
+# Machine-local overrides (never push)
+.config/hypr/local.lua
+
 # Personal & sensitive files
 *.key
 *.pem

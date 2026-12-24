@@ -27,3 +27,6 @@ require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
+
+-- Optional machine-local overrides (never pushed to dotfiles)
+pcall(require, "hypr.local")

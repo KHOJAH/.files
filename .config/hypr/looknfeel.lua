@@ -79,6 +79,13 @@ hl.config({
   render = {
     direct_scanout = 2,
   },
+
+  -- Keep mouse exactly where you clicked when switching apps/workspaces (no center-screen warp)
+  cursor = {
+    no_warps = true,
+    warp_on_change_workspace = 0,
+    warp_on_toggle_special = 0,
+  },
 })
 
 -- Pro-graded 144Hz curves: immediate impulse, silky expo-out landing, zero sluggishness

@@ -19,6 +19,8 @@ ShellRoot {
     WorkspaceViewer { colors: barPalette }
     AudioVisualizer { colors: barPalette }
     ActivityDashboard { colors: barPalette }
+    QuickSettings { colors: barPalette }
+    CaptureBar { colors: barPalette }
 
     Colors { id: barPalette }
 }

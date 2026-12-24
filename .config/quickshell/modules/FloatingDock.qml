@@ -29,6 +29,7 @@ PanelWindow {
         function toggleEnabled(): void { root.setDockEnabled(!root.dockEnabled) }
         function setEnabled(v: bool): void { root.setDockEnabled(v) }
         function isEnabled(): bool { return root.dockEnabled }
+        function setRevealed(v: bool): void { if (v) root.showDock(); else root.revealed = false }
     }
 
     function setDockEnabled(v) {

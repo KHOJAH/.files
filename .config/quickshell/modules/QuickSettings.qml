@@ -127,6 +127,39 @@ PanelWindow {
         }
     }
 
+    // Reusable Matugen-themed sleek slider
+    component SleekSlider: Slider {
+        id: sl
+        Layout.fillWidth: true
+        implicitHeight: 24
+        background: Rectangle {
+            x: sl.leftPadding
+            y: sl.topPadding + sl.availableHeight / 2 - height / 2
+            width: sl.availableWidth
+            height: 6
+            radius: 3
+            color: colors.alpha(colors.surfaceVariant, 0.65)
+            Rectangle {
+                width: sl.visualPosition * parent.width
+                height: parent.height
+                radius: 3
+                color: colors.primary
+            }
+        }
+        handle: Rectangle {
+            x: sl.leftPadding + sl.visualPosition * (sl.availableWidth - width)
+            y: sl.topPadding + sl.availableHeight / 2 - height / 2
+            width: 16
+            height: 16
+            radius: 8
+            color: sl.pressed ? colors.secondary : colors.primary
+            border.width: 2
+            border.color: colors.background
+            Behavior on scale { NumberAnimation { duration: 100 } }
+            scale: sl.pressed ? 1.15 : 1.0
+        }
+    }
+
     // Reusable sleek toggle tile
     component ToggleTile: Rectangle {
         id: tile
@@ -276,8 +309,8 @@ PanelWindow {
     Rectangle {
         id: cardFocus
         anchors.centerIn: parent
-        width: 780
-        height: 610
+        width: 790
+        height: 560
         radius: 22
         color: colors.alpha(colors.background, 0.90)
         border.width: 1
@@ -471,9 +504,8 @@ PanelWindow {
                                 }
                             }
 
-                            Slider {
+                            SleekSlider {
                                 id: volSlider
-                                Layout.fillWidth: true
                                 from: 0; to: 100; stepSize: 2
                                 value: root.volume
                                 onMoved: {
@@ -686,8 +718,7 @@ PanelWindow {
                                     font.weight: Font.Bold
                                 }
                             }
-                            Slider {
-                                Layout.fillWidth: true
+                            SleekSlider {
                                 from: 3000; to: 6500; stepSize: 250
                                 value: root.nightlightTemp
                                 onMoved: root.nightlightTemp = Math.round(value)
@@ -727,8 +758,7 @@ PanelWindow {
                                     font.weight: Font.Bold
                                 }
                             }
-                            Slider {
-                                Layout.fillWidth: true
+                            SleekSlider {
                                 from: 0.65; to: 1.0; stepSize: 0.05
                                 value: root.ghosttyOpacity
                                 onMoved: root.ghosttyOpacity = Math.round(value * 100) / 100
@@ -786,7 +816,7 @@ PanelWindow {
                         Layout.fillWidth: true
                         spacing: 12
                         ChoiceCard {
-                            icon: "󰕰"; title: "Tiling (Dwindle)"; sub: "Clean auto-arranged glass tiles"
+                            icon: "󰕰"; title: "Tiling (Dwindle)"; sub: "Auto-arranged glass tiles"
                             selected: root.layoutName === "dwindle"
                             onClicked: root.runAction(["set-layout", "dwindle"])
                         }

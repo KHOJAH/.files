@@ -400,7 +400,7 @@ PanelWindow {
             ListView {
                 id: resultList
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(8 * 56, root.results.length * 56)
+                Layout.preferredHeight: Math.min(7 * 60 - 4, root.results.length * 60 - 4)
                 visible: root.results.length > 0
                 clip: true
                 model: root.results

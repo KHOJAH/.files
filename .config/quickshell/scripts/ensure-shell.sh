@@ -5,6 +5,7 @@ stop_native_shell() {
   for p in /proc/[0-9]*; do
     pid="${p#/proc/}"
     [[ "$pid" == "$$" || "$pid" == "$PPID" ]] && continue
+    [[ -r "$p/cmdline" ]] || continue
     cmd=$(tr '\0' ' ' < "$p/cmdline" 2>/dev/null || true)
     if [[ "$cmd" == *"/usr/share/omarchy/bin/omarchy-launch-shell"* ]] || \
        [[ "$cmd" == *"quickshell"*"/usr/share/omarchy/shell"* ]]; then
@@ -17,6 +18,7 @@ custom_running() {
   for p in /proc/[0-9]*; do
     pid="${p#/proc/}"
     [[ "$pid" == "$$" || "$pid" == "$PPID" ]] && continue
+    [[ -r "$p/cmdline" ]] || continue
     cmd=$(tr '\0' ' ' < "$p/cmdline" 2>/dev/null || true)
     if [[ "$cmd" == *"quickshell"*".config/quickshell"* ]]; then
       return 0

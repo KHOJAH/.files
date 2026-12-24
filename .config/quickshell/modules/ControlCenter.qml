@@ -24,9 +24,9 @@ FloatingWindow {
         { type: "PushEvent", repo: "KHOJAH/.files", msg: "chore: clean desktop shell", time: "1d ago" }
     ]
     property var githubHeatCells: []
-    property string weatherTemp: "25°"
-    property string weatherFeel: "26°"
-    property string weatherLoc: "Lagos"
+    property string weatherTemp: "--°"
+    property string weatherFeel: "--°"
+    property string weatherLoc: "Local"
     property string weatherCond: "Overcast"
     property string weatherIcon: "󰖐"
     property string weatherKind: "cloud"
@@ -229,7 +229,7 @@ FloatingWindow {
     function setBrightness(v){ Quickshell.execDetached(["sh","-c","brightnessctl set "+Math.round(v*100)+"% >/dev/null 2>&1 &"]) }
     Process {
         id: weatherProc
-        command: ["sh", "-c", "curl -s --max-time 8 'wttr.in/Lagos,Nigeria?format=j1' 2>/dev/null"]
+        command: ["sh", "-c", "curl -s --max-time 8 'wttr.in/?format=j1' 2>/dev/null"]
         stdout: StdioCollector {
             waitForEnd: true
             onStreamFinished: {
@@ -1426,7 +1426,7 @@ FloatingWindow {
                             active: root.qcNlOn
                             accentColor: colors.secondary
                             iconGlyph: root.qcNlOn ? "󰖔" : "󰖚"
-                            labelText: "NIGHT LIGHT"
+                            labelText: "NIGHT"
                             statusText: root.qcNlSub
                             onToggled: {
                                 root.qcNlOn = !root.qcNlOn
@@ -1453,7 +1453,7 @@ FloatingWindow {
                             active: root.qcDndOn
                             accentColor: colors.error
                             iconGlyph: root.qcDndOn ? "󰂛" : "󰂚"
-                            labelText: "DO NOT DISTURB"
+                            labelText: "DND"
                             statusText: root.qcDndSub
                             onToggled: {
                                 root.qcDndOn = !root.qcDndOn
@@ -1473,7 +1473,7 @@ FloatingWindow {
                             accentColor: colors.primary
                             alertColor: colors.error
                             iconGlyph: root.qcMicLive ? "󰍬" : "󰍭"
-                            labelText: "MICROPHONE"
+                            labelText: "MIC"
                             statusText: root.qcMicSub
                             onToggled: {
                                 root.qcMicLive = !root.qcMicLive
@@ -1931,7 +1931,7 @@ FloatingWindow {
 
 
             Text {
-                text: "Esc or SUPER ALT P to close  •  regular window — move / resize / tile like any other"
+                text: "Esc or SUPER + C to close  •  regular window — move / resize / tile like any other"
                 color: colors.alpha(colors.outline, 0.38)
                 font.family: colors.fontSans; font.pixelSize: 10; Layout.alignment: Qt.AlignHCenter
             }

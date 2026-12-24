@@ -235,6 +235,7 @@ PanelWindow {
                     }
 
                     MixerSlider {
+                        Layout.fillWidth: true
                         from: 0; to: 100; stepSize: 2
                         value: root.masterVol
                         mutedState: root.masterMuted
@@ -344,6 +345,7 @@ PanelWindow {
                                 Layout.fillWidth: true
                                 spacing: 1
                                 RowLayout {
+                                    Layout.fillWidth: true
                                     spacing: 6
                                     Text {
                                         text: modelData.app
@@ -357,6 +359,7 @@ PanelWindow {
                                         width: 7; height: 7; radius: 4
                                         color: colors.primary
                                     }
+                                    Item { Layout.fillWidth: true }
                                 }
                                 Text {
                                     visible: modelData.tab !== ""
@@ -400,6 +403,7 @@ PanelWindow {
                         }
 
                         MixerSlider {
+                            Layout.fillWidth: true
                             from: 0; to: 150; stepSize: 2
                             value: appCard.localVol
                             mutedState: appCard.localMuted

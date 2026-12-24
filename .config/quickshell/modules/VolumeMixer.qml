@@ -126,7 +126,7 @@ PanelWindow {
         id: cardFocus
         anchors.centerIn: parent
         width: 580
-        height: Math.min(620, mainCol.implicitHeight + 44)
+        height: Math.min(650, mainCol.implicitHeight + 44)
         radius: 22
         color: colors.alpha(colors.background, 0.90)
         border.width: 1
@@ -305,7 +305,7 @@ PanelWindow {
                 id: appList
                 visible: root.apps.length > 0
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(350, root.apps.length * 94 - 8)
+                Layout.preferredHeight: Math.min(372, root.apps.length * 94 - 10)
                 clip: true
                 spacing: 10
                 model: root.apps

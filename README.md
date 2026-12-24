@@ -11,9 +11,11 @@ A complete, standalone, production-ready Desktop Environment. Built around [Hypr
 
 ---
 
-## Lineage and Enhancements over uthman_dotfiles
+## Inspiration & Architecture
 
-This setup was built on top of [uthman_dotfiles](https://github.com/codetesla51/uthman_dotfiles) by codetesla51. While preserving the core aesthetic and Matugen dynamic theming pipeline, this repository introduces major architectural enhancements, custom components, and deployment automation:
+> **Inspiration:** This desktop environment was originally inspired by [uthman_dotfiles](https://github.com/codetesla51/uthman_dotfiles) by Uthman (`codetesla51`), which sparked the aesthetic direction and Matugen dynamic theming foundation that this setup builds upon.
+
+Key architectural enhancements and customizations in **KHOJAH/.files**:
 
 1. **Dual Omarchy and Arch Linux Architecture:**
    - Added native Omarchy Linux integration through Lua-based Hyprland modules (`hyprland.lua`, `bindings.lua`, `autostart.lua`, `monitors.lua`, `looknfeel.lua`).

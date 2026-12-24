@@ -1,5 +1,5 @@
 #!/bin/bash
-# Keep Uthman's custom Quickshell as the sole desktop shell after Omarchy updates.
+# Keep custom Quickshell as the sole desktop shell after Omarchy updates.
 pkill -TERM -x omarchy-launch-shell 2>/dev/null || true
 for pid in $(pgrep -x quickshell 2>/dev/null); do
   if tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null | grep -q '/usr/share/omarchy/shell'; then

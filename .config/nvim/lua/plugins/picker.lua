@@ -4,7 +4,7 @@ return {
     "folke/snacks.nvim",
     opts = {
       picker = {
-        prompt = "  OLADELE ▸ ",
+        prompt = "  KHOJAH ▸ ",
         layouts = {
           branding = {
             layout = {
@@ -16,7 +16,7 @@ return {
                 win = "input",
                 height = 1,
                 border = "rounded",
-                title = "  OLADELE USMAN  ",
+                title = "  KHOJAH  ",
                 title_pos = "center",
               },
               {

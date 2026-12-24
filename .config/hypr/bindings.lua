@@ -1,4 +1,4 @@
--- Clean Mnemonic Keybindings for Uthman Rice on Omarchy
+-- Clean Mnemonic Keybindings for KHOJAH Rice on Omarchy
 -- Every single letter matches its name — simple, consistent, zero duplicates.
 
 local qs = "quickshell -p ~/.config/quickshell ipc call "
@@ -15,7 +15,7 @@ o.rebind("SUPER + B",      "Browser",         { omarchy = "browser" })
 o.rebind("SUPER + Q",         "Close window",        hl.dsp.window.close())
 o.rebind("SUPER + SHIFT + F", "Float / tile window", hl.dsp.window.float({ action = "toggle" }))
 
--- ── Uthman Quickshell Core Panels (1-letter mnemonics) ───────
+-- ── Quickshell Core Panels (1-letter mnemonics) ──────────────
 o.rebind("SUPER + C",         "Control Center",      qs .. "controlcenter toggle")
 o.rebind("SUPER + N",         "Notifications",       qs .. "notifications toggle")
 o.rebind("SUPER + SHIFT + N", "Toggle Do Not Disturb", qs .. "notifications toggleDnd")

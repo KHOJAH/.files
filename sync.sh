@@ -61,12 +61,12 @@ if [ -d "$CONFIG_SRC/hypr" ]; then
     [ -f "$CONFIG_SRC/hypr/.luarc.json" ] && cp -f "$CONFIG_SRC/hypr/.luarc.json" "$REPO_DIR/.config/hypr/"
 fi
 
-# 2b. Sync Omarchy post-update hooks (e.g., keeping Uthman Quickshell as sole shell)
-if [ -f "$CONFIG_SRC/omarchy/hooks/post-update.d/keep-uthman-shell.sh" ]; then
+# 2b. Sync Omarchy post-update hooks (keeps custom Quickshell as sole shell)
+if [ -f "$CONFIG_SRC/omarchy/hooks/post-update.d/keep-custom-shell.sh" ]; then
     info "Syncing Omarchy post-update hook..."
     mkdir -p "$REPO_DIR/.config/omarchy/hooks/post-update.d"
-    cp -f "$CONFIG_SRC/omarchy/hooks/post-update.d/keep-uthman-shell.sh" \
-          "$REPO_DIR/.config/omarchy/hooks/post-update.d/keep-uthman-shell.sh"
+    cp -f "$CONFIG_SRC/omarchy/hooks/post-update.d/keep-custom-shell.sh" \
+          "$REPO_DIR/.config/omarchy/hooks/post-update.d/keep-custom-shell.sh"
 fi
 
 # 3. Ensure wallpapers are real files (dereference any symlinks)

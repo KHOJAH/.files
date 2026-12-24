@@ -1,4 +1,4 @@
--- Uthman Sleek Glass Rice — Silky 144Hz Fluidity & Normal-Person Readability
+-- KHOJAH Sleek Glass Rice — Silky 144Hz Fluidity & Normal-Person Readability
 -- Dynamically themed by Matugen (~/.config/theme/current/colors.conf)
 
 local function read_colors()
@@ -92,7 +92,7 @@ o.window("com.mitchellh.ghostty", { tag = "-default-opacity", opacity = "1.0 1.0
 o.window({ tag = "chromium-based-browser" }, { opacity = "1.0 1.0" })
 o.window("^(brave-browser|chromium|firefox|mpv|vlc)$", { opacity = "1.0 1.0" })
 
--- Frosted glass layer rules for Uthman Quickshell surfaces
+-- Frosted glass layer rules for Quickshell surfaces
 hl.layer_rule({ match = { namespace = "qs-bar" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-launcher" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-passprompt" }, blur = true, ignore_alpha = 0.15 })

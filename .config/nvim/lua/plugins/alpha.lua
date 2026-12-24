@@ -6,7 +6,7 @@ return {
     opts = function()
       local dashboard = require("alpha.themes.dashboard")
       local branding_path = vim.fn.expand("~/.config/branding")
-      local header = { "  OLADELE USMAN", "  codetesla51" }
+      local header = { "  KHOJAH", "  .files" }
       if vim.fn.filereadable(branding_path) == 1 then
         local lines = vim.fn.readfile(branding_path)
         while #lines > 0 and lines[#lines]:match("^%s*$") do table.remove(lines) end

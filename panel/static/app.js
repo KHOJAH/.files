@@ -1,4 +1,4 @@
-/* uthmansArch/control-plane — app.js */
+/* khojahArch/control-plane — app.js */
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 

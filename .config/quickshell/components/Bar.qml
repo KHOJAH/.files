@@ -189,26 +189,14 @@ PanelWindow {
             Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
             transform: Translate { x: bar.barsVisible ? 0 : 40; Behavior on x { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } } }
 
-            // unified transient pill: idle · DND · recording · tray (LocalSend/OBS/etc.)
-            // was 4 separate popping pills — now one glass pill, hidden when empty
+            // Unified transient pill: idle · DND · recording · tray (hidden when empty)
             StatusPill {
                 colors: bar.colors
                 dnd: ntfy.dnd
                 onToggleDndRequested: ntfy.toggleDnd()
             }
-            Memory { colors: bar.colors; onOpenRequested: sysMon.open = true }
-            Temp { colors: bar.colors }
-            Cpu { colors: bar.colors; onOpenRequested: sysMon.open = true }
             VolumePill { colors: bar.colors }
             KeymapPill { colors: bar.colors }
-            Network {
-                colors: bar.colors
-                onOpenRequested: wifiPanel.open = !wifiPanel.open
-            }
-            WatchCat {
-                colors: bar.colors
-                onOpenRequested: watchCat.open = !watchCat.open
-            }
             SettingsButton { colors: bar.colors }
         }
     }

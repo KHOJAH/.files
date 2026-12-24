@@ -5,7 +5,7 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Variables/#input
 hl.config({
   input = {
-    -- English (US) and Arabic layouts, toggled with Alt + Shift (or Shift + Alt)
+    -- English (US) and Arabic layouts, toggled with Alt + Shift or Super + Space (bound in bindings.lua)
     kb_layout = "us,ara",
     kb_options = "grp:alt_shift_toggle",
 

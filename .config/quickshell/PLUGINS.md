@@ -11,7 +11,7 @@ Rules of the house (from AGENTS.md / memory.md):
 
 | Module | What it does | IPC target | Keybind | Notes |
 |---|---|---|---|---|
-| AppLauncher.qml | app launcher | `launcher` | `SUPER SPACE` | |
+| AppLauncher.qml | app launcher (apps, math, windows, actions, web search) | `launcher` | `ALT SPACE` | |
 | Workspaces.qml | live Hyprland workspaces | — | — | bar pill, left row |
 | Clock.qml | bar clock, alt format on right-click | — | — | left-click opens ClockWindow |
 | ClockWindow.qml | small draggable clock window | `clockwin` | via bar clock click | FastFetch-style FloatingWindow |

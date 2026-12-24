@@ -27,6 +27,7 @@ Item {
     }
 
     // Persistent event stream via Hyprland socket2 — direct socat (no shell/grep wrapper), 0% idle CPU
+    // Updates instantly on Super+Space or Alt+Shift
     Process {
         id: eventProc
         running: true

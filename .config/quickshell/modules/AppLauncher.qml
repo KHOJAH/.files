@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.LocalStorage 2.0
 
-// Universal Command Launcher — Raycast/Spotlight-style hub (SUPER + SPACE).
+// Universal Command Launcher — Raycast/Spotlight-style hub (ALT + SPACE).
 // Search apps, switch open windows, live math (= 450*1.15), system actions, and g/yt/gh web search.
 PanelWindow {
     id: root

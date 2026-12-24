@@ -150,7 +150,8 @@ matugen image ~/Pictures/wallpaper.png --mode dark --type scheme-fidelity --cont
 | Keybinding | Action |
 | :--- | :--- |
 | `SUPER + RETURN` | Launch **Ghostty** terminal |
-| `SUPER + SPACE` | Launch **Application Launcher** |
+| `ALT + SPACE` | Launch **Universal Search / App Launcher** |
+| `SUPER + SPACE` / `ALT + SHIFT` | Switch **Keyboard Language (EN / AR)** |
 | `SUPER + E` | Open **Theme / Wallpaper Switcher** |
 | `SUPER + V` / `SUPER + CTRL + V` | Open **Clipboard Manager** (`cliphist`) |
 | `SUPER + K` | Show **Interactive Keybindings Browser** |

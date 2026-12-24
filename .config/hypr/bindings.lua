@@ -3,11 +3,13 @@
 
 local qs = "quickshell -p ~/.config/quickshell ipc call "
 
--- ── Everyday Core Apps ───────────────────────────────────────
-o.rebind("SUPER + SPACE",  "App launcher",    qs .. "launcher toggle")
-o.rebind("SUPER + RETURN", "Terminal",        "uwsm-app -- ghostty")
-o.rebind("SUPER + E",      "Files (Folio)",   { omarchy = "files" })
-o.rebind("SUPER + B",      "Browser",         { omarchy = "browser" })
+-- ── Everyday Core Apps & Language ───────────────────────────
+-- ALT + SPACE replaces default Toggle dictation (dictation stays on SUPER+CTRL+X, F9, Right Alt).
+o.rebind("ALT + SPACE",    "App launcher (Search)",              qs .. "launcher toggle")
+o.rebind("SUPER + SPACE",  "Switch keyboard language (EN / AR)", "hyprctl switchxkblayout all next")
+o.rebind("SUPER + RETURN", "Terminal",                           "uwsm-app -- ghostty")
+o.rebind("SUPER + E",      "Files (Folio)",                      { omarchy = "files" })
+o.rebind("SUPER + B",      "Browser",                            { omarchy = "browser" })
 
 -- ── Windows & Focus ──────────────────────────────────────────
 -- SUPER + Z (Close), SUPER + F (Fullscreen), ALT + TAB (Switch window),

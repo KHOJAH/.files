@@ -99,6 +99,12 @@ hl.animation({ leaf = "fadeOut", enabled = true, speed = 2.0, bezier = "gentle" 
 hl.animation({ leaf = "workspaces", enabled = true, speed = 3.0, bezier = "expoOut", style = "slide" })
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2.8, bezier = "expoOut", style = "slidevert" })
 
+-- Sleek border-only windows — disable hyprbars titlebars (minimize/maximize/close) on all windows
+if hl.plugin and hl.plugin.hyprbars then
+  hl.config({ plugin = { hyprbars = { enabled = false } } })
+  hl.window_rule({ match = { class = ".*" }, ["hyprbars:no_bar"] = true })
+end
+
 -- Ghostty keeps razor-sharp 1.0 text opacity while using its own 0.85 frosted glass background
 o.window("com.mitchellh.ghostty", { tag = "-default-opacity", opacity = "1.0 1.0" })
 

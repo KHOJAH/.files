@@ -1,8 +1,8 @@
 * {
-    background:  #141312ee;
-    selected:    #49473e26;
-    accent:      #cdc7ad;
-    border-col:  #9a968b1a;
-    text:        #eae6e3;
-    placeholder: #eae6e333;
+    background:  #131313ee;
+    selected:    #43484726;
+    accent:      #bdc9c7;
+    border-col:  #9297961a;
+    text:        #e9e6e5;
+    placeholder: #e9e6e533;
 }

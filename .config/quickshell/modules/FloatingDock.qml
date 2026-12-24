@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // FloatingDock — Auto-hide Matugen frosted-glass dock along the bottom edge.
-// Uses 0px screen space when idle; glides up smoothly on bottom-edge hover.
+// Uses HoverHandler so moving across icons and gaps NEVER triggers premature hide.
 // Toggleable ON/OFF from Control Center (Super+C) or Quick Settings (Super+S).
 PanelWindow {
     id: root
@@ -14,13 +14,13 @@ PanelWindow {
     property bool revealed: false
     property var runningClasses: ({})
 
-    readonly property string stateFile: Quickshell.env("HOME") + "/.local/state/khojah/dock-enabled"
+    readonly property bool isPointerInside: hoverZoneHandler.hovered || dockPillHandler.hovered
 
     anchors { bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     visible: root.dockEnabled
-    implicitHeight: root.revealed ? 114 : 8
+    implicitHeight: root.revealed ? 124 : 12
     WlrLayershell.namespace: "qs-dock"
     WlrLayershell.layer: WlrLayer.Overlay
     mask: Region { item: hoverZone }
@@ -37,6 +37,14 @@ PanelWindow {
         root.dockEnabled = v
         if (!v) root.revealed = false
         Quickshell.execDetached(["sh", "-c", "mkdir -p ~/.local/state/khojah && echo " + (v ? "1" : "0") + " > ~/.local/state/khojah/dock-enabled"])
+    }
+
+    onIsPointerInsideChanged: {
+        if (isPointerInside) {
+            showDock()
+        } else if (root.revealed) {
+            hideTimer.restart()
+        }
     }
 
     Component.onCompleted: stateLoader.running = true
@@ -74,8 +82,10 @@ PanelWindow {
 
     Timer {
         id: hideTimer
-        interval: 380
-        onTriggered: root.revealed = false
+        interval: 850
+        onTriggered: {
+            if (!root.isPointerInside) root.revealed = false
+        }
     }
 
     function showDock() {
@@ -84,10 +94,6 @@ PanelWindow {
             root.revealed = true
             if (!clientsProc.running) clientsProc.running = true
         }
-    }
-
-    function scheduleHide() {
-        hideTimer.restart()
     }
 
     function isAppRunning(matchKey) {
@@ -100,6 +106,7 @@ PanelWindow {
     }
 
     function launchOrFocus(item) {
+        hideTimer.stop()
         root.revealed = false
         if (item.ipc) {
             Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call"].concat(item.ipc))
@@ -109,8 +116,11 @@ PanelWindow {
             var k = item.match.toLowerCase()
             for (var cls in root.runningClasses) {
                 if (cls.includes(k)) {
-                    Quickshell.execDetached(["hyprctl", "eval", 'hl.dispatch(hl.dsp.focus({ window = "address:' + root.runningClasses[cls] + '" }))'])
-                    return
+                    var addr = String(root.runningClasses[cls] || "")
+                    if (/^0x[0-9a-fA-F]+$/.test(addr)) {
+                        Quickshell.execDetached(["hyprctl", "eval", 'hl.dispatch(hl.dsp.focus({ window = "address:' + addr + '" }))'])
+                        return
+                    }
                 }
             }
         }
@@ -133,17 +143,17 @@ PanelWindow {
         { name: "Quick Settings", icon: "󰒓", ipc: ["settings", "toggle"] }
     ]
 
-    // Invisible thin bottom-center edge sensor (masked so left/right screen corners pass clicks through)
-    MouseArea {
+    // Masked hover zone: thin bottom-center sensor when hidden; generous area around dock when revealed
+    Item {
         id: hoverZone
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        width: root.revealed ? (dockPill.width + 40) : 560
-        height: root.revealed ? 112 : 8
-        hoverEnabled: true
-        propagateComposedEvents: true
-        onEntered: root.showDock()
-        onExited: root.scheduleHide()
+        width: root.revealed ? (dockPill.width + 64) : 640
+        height: root.revealed ? 122 : 12
+
+        HoverHandler {
+            id: hoverZoneHandler
+        }
     }
 
     // Floating Matugen frosted-glass dock pill
@@ -151,23 +161,20 @@ PanelWindow {
         id: dockPill
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.revealed ? 14 : -90
+        anchors.bottomMargin: root.revealed ? 14 : -96
         width: dockRow.implicitWidth + 28
         height: 66
         radius: 22
-        color: colors.alpha(colors.background, 0.86)
+        color: colors.alpha(colors.background, 0.88)
         border.width: 1
-        border.color: colors.alpha(colors.primary, 0.30)
+        border.color: colors.alpha(colors.primary, 0.32)
         opacity: root.revealed ? 1.0 : 0.0
 
         Behavior on anchors.bottomMargin { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
         Behavior on opacity { NumberAnimation { duration: 180 } }
 
-        MouseArea {
-            anchors.fill: parent
-            hoverEnabled: true
-            onEntered: root.showDock()
-            onExited: root.scheduleHide()
+        HoverHandler {
+            id: dockPillHandler
         }
 
         RowLayout {
@@ -185,7 +192,6 @@ PanelWindow {
                     implicitWidth: 50
                     implicitHeight: 54
 
-                    // Floating tooltip pill
                     Rectangle {
                         visible: appMa.containsMouse
                         anchors.bottom: iconBox.top
@@ -234,7 +240,6 @@ PanelWindow {
                         }
                     }
 
-                    // Running app dot
                     Rectangle {
                         visible: isRunning
                         anchors.bottom: parent.bottom
@@ -250,8 +255,6 @@ PanelWindow {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onEntered: root.showDock()
-                        onExited: root.scheduleHide()
                         onClicked: root.launchOrFocus(modelData)
                     }
                 }
@@ -322,8 +325,6 @@ PanelWindow {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onEntered: root.showDock()
-                        onExited: root.scheduleHide()
                         onClicked: root.launchOrFocus(modelData)
                     }
                 }

@@ -97,6 +97,7 @@ hl.layer_rule({ match = { namespace = "qs-bar" }, blur = true, ignore_alpha = 0.
 hl.layer_rule({ match = { namespace = "qs-launcher" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-settings" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-capture" }, blur = true, ignore_alpha = 0.15 })
+hl.layer_rule({ match = { namespace = "qs-dock" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-passprompt" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-nowplaying" }, blur = true, ignore_alpha = 0.15 })
 hl.layer_rule({ match = { namespace = "qs-pet" }, blur = false, ignore_alpha = 0.01, no_anim = true, xray = 1 })

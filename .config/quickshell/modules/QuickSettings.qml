@@ -25,6 +25,7 @@ PanelWindow {
     property bool blurOn: true
     property bool gapsOn: true
     property bool gameMode: false
+    property bool dockEnabled: true
     property string layoutName: "dwindle"
     property bool nightlightOn: false
     property int nightlightTemp: 6500
@@ -95,6 +96,7 @@ PanelWindow {
                     root.blurOn = d.blur !== false
                     root.gapsOn = d.gapsOn !== false
                     root.gameMode = !!d.gameMode
+                    root.dockEnabled = d.dockEnabled !== false
                     root.layoutName = d.layout || "dwindle"
                     root.nightlightOn = !!d.nightlightOn
                     root.nightlightTemp = d.nightlightTemp || 6500
@@ -628,27 +630,26 @@ PanelWindow {
                             active: root.gapsOn
                             onClicked: root.runAction(["toggle-gaps"])
                         }
-                    }
-
-                    // Bar controls row
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 12
-                        ChoiceCard {
-                            icon: "󰖲"; title: "Switch Bar Style"; sub: "Dynamic Island ⇄ Trapezoid"
-                            selected: false
+                        ToggleTile {
+                            icon: "󰘔"
+                            title: "Floating Dock"
+                            subtitle: root.dockEnabled ? "Auto-hide on bottom hover" : "Disabled"
+                            active: root.dockEnabled
                             onClicked: {
-                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "bar", "toggleIsland"])
-                                root.statusMsg = "Switched top bar island style"
+                                root.dockEnabled = !root.dockEnabled
+                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "dock", "toggleEnabled"])
+                                root.statusMsg = root.dockEnabled ? "Floating Dock ON" : "Floating Dock OFF"
                                 toastClear.restart()
                             }
                         }
-                        ChoiceCard {
-                            icon: "󰘔"; title: "Show / Hide Top Bar"; sub: "Shortcut: Super + Shift + B"
-                            selected: false
+                        ToggleTile {
+                            icon: "󰖲"
+                            title: "Top Bar Style"
+                            subtitle: "Switch Island ⇄ Trapezoid"
+                            active: true
                             onClicked: {
-                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "bar", "toggle"])
-                                root.statusMsg = "Toggled top bar visibility"
+                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "bar", "toggleIsland"])
+                                root.statusMsg = "Switched top bar island style"
                                 toastClear.restart()
                             }
                         }

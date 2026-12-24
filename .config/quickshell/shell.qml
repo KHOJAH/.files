@@ -21,6 +21,7 @@ ShellRoot {
     ActivityDashboard { colors: barPalette }
     QuickSettings { colors: barPalette }
     CaptureBar { colors: barPalette }
+    FloatingDock { colors: barPalette }
 
     Colors { id: barPalette }
 }

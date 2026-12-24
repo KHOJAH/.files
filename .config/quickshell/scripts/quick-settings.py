@@ -180,6 +180,15 @@ def probe():
     rc_rec, out_rec, _ = run(["omarchy", "capture", "screenrecording", "--status"])
     recording = rc_rec == 0 and bool(out_rec.strip())
 
+    dock_enabled = True
+    dock_state_file = os.path.join(HOME, ".local/state/khojah/dock-enabled")
+    if os.path.exists(dock_state_file):
+        try:
+            with open(dock_state_file, "r", encoding="utf-8") as f:
+                dock_enabled = f.read().strip() != "0"
+        except Exception:
+            pass
+
     print(json.dumps({
         "volume": vol,
         "muted": muted,
@@ -191,6 +200,7 @@ def probe():
         "animations": anims,
         "gapsOn": gaps_on,
         "gameMode": game_mode,
+        "dockEnabled": dock_enabled,
         "layout": layout,
         "nightlightOn": nl_on,
         "nightlightTemp": nl_temp,

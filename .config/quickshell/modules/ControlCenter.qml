@@ -274,6 +274,8 @@ FloatingWindow {
     property bool qcMicLive: true
     property string qcMicSub: "Live"
 
+    property bool qcDockOn: true
+
     property int diskPct: 0
     property string diskUsed: "0G"
     property string diskTotal: "0G"
@@ -310,6 +312,9 @@ FloatingWindow {
                         root.diskUsed = parts[11] || "0G"
                         root.diskTotal = parts[12] || "0G"
                         root.diskFree = parts[13] || "0G"
+                    }
+                    if (parts.length >= 15) {
+                        root.qcDockOn = parts[14] !== "0"
                     }
                 }
             }
@@ -1478,6 +1483,23 @@ FloatingWindow {
                             }
                             onContextRequested: {
                                 Quickshell.execDetached(["sh", "-c", "if command -v pavucontrol >/dev/null 2>&1; then pavucontrol >/dev/null 2>&1 & elif command -v ghostty >/dev/null 2>&1; then ghostty -e alsamixer & elif command -v foot >/dev/null 2>&1; then foot -e alsamixer & else alsamixer & fi"])
+                            }
+                        }
+
+                        // 6. Floating Dock ON/OFF
+                        QuickToggle {
+                            active: root.qcDockOn
+                            accentColor: colors.secondary
+                            iconGlyph: root.qcDockOn ? "󰘔" : "󰘕"
+                            labelText: "DOCK"
+                            statusText: root.qcDockOn ? "Auto-Hide" : "Off"
+                            onToggled: {
+                                root.qcDockOn = !root.qcDockOn
+                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "dock", "toggleEnabled"])
+                                qcFollowUpTimer.restart()
+                            }
+                            onContextRequested: {
+                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "settings", "openTab", "1"])
                             }
                         }
                     }

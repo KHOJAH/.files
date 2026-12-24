@@ -200,6 +200,8 @@ PanelWindow {
             Memory { colors: bar.colors; onOpenRequested: sysMon.open = true }
             Temp { colors: bar.colors }
             Cpu { colors: bar.colors; onOpenRequested: sysMon.open = true }
+            VolumePill { colors: bar.colors }
+            KeymapPill { colors: bar.colors }
             Network {
                 colors: bar.colors
                 onOpenRequested: wifiPanel.open = !wifiPanel.open
@@ -208,6 +210,7 @@ PanelWindow {
                 colors: bar.colors
                 onOpenRequested: watchCat.open = !watchCat.open
             }
+            SettingsButton { colors: bar.colors }
         }
     }
 }

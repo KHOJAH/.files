@@ -10,9 +10,10 @@ o.rebind("SUPER + E",      "Files (Folio)",   { omarchy = "files" })
 o.rebind("SUPER + B",      "Browser",         { omarchy = "browser" })
 
 -- ── Windows & Focus ──────────────────────────────────────────
--- SUPER + Q (Close), SUPER + F (Fullscreen), ALT + TAB (Switch window),
--- SUPER + 1..9 (Workspaces), SUPER + Arrows (Focus / +Shift Swap) stay clean defaults.
-o.rebind("SUPER + Q",         "Close window",        hl.dsp.window.close())
+-- SUPER + Z (Close), SUPER + F (Fullscreen), ALT + TAB (Switch window),
+-- SUPER + 1..9 (Workspaces), SUPER + Arrows (Focus / +Shift Swap).
+hl.unbind("SUPER + Q")
+o.rebind("SUPER + Z",         "Close window",        hl.dsp.window.close())
 o.rebind("SUPER + SHIFT + F", "Float / tile window", hl.dsp.window.float({ action = "toggle" }))
 
 -- ── Quickshell Core Panels (1-letter mnemonics) ──────────────

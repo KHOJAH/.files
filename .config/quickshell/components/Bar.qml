@@ -6,20 +6,41 @@ import QtQuick.Layouts
 import QtQuick.Shapes
 import "../modules"
 
-// Unified 3-piece symmetric top bar (38px):
-// Left Workspaces capsule · Center dipping Mac Notch · Right unified System capsule.
-// Wallpaper breathes cleanly between all three matched dark-glass pieces.
+// Adaptive top bar supporting 2 zero-config styles (persisted in ~/.local/state/khojah/bar-style):
+//   - "capsules" (default): 38px unified 3-piece symmetric dark-glass capsules
+//   - "strip":              30px edge-to-edge macOS Pro frosted bar
 PanelWindow {
     id: bar
+
+    property string barStyle: "capsules"   // "capsules" | "strip"
+    readonly property bool isStrip: barStyle === "strip"
 
     visible: bar.fullBarVisible
     anchors { top: true; left: true; right: true }
     exclusionMode: bar.fullBarVisible ? ExclusionMode.Auto : ExclusionMode.Ignore
-    implicitHeight: bar.fullBarVisible ? 38 : 0
+    implicitHeight: bar.fullBarVisible ? (bar.isStrip ? 30 : 38) : 0
     color: "transparent"
     WlrLayershell.namespace: "qs-bar"
     WlrLayershell.layer: WlrLayer.Bottom
-    margins { top: 0; left: 10; right: 10 }
+    margins { top: 0; left: bar.isStrip ? 0 : 10; right: bar.isStrip ? 0 : 10 }
+
+    Component.onCompleted: barStyleLoader.running = true
+    Process {
+        id: barStyleLoader
+        command: ["sh", "-c", "cat ~/.local/state/khojah/bar-style 2>/dev/null || echo capsules"]
+        stdout: StdioCollector {
+            waitForEnd: true
+            onStreamFinished: {
+                var v = text.trim()
+                if (v === "strip" || v === "capsules") bar.barStyle = v
+            }
+        }
+    }
+    function setBarStyle(style) {
+        var next = (style === "strip") ? "strip" : "capsules"
+        bar.barStyle = next
+        Quickshell.execDetached(["sh", "-c", "mkdir -p ~/.local/state/khojah && echo " + next + " > ~/.local/state/khojah/bar-style"])
+    }
 
     property var sharedColors
     readonly property var colors: sharedColors
@@ -55,6 +76,9 @@ PanelWindow {
         function toggle(): void { bar.fullBarVisible = !bar.fullBarVisible }
         function toggleSides(): void { bar.barsVisible = !bar.barsVisible }
         function toggleIsland(): void { bar.toggleIslandRequested() }
+        function toggleStyle(): void { bar.setBarStyle(bar.isStrip ? "capsules" : "strip") }
+        function setStyle(style: string): void { bar.setBarStyle(style) }
+        function getStyle(): string { return bar.barStyle }
     }
 
     Item {
@@ -64,28 +88,40 @@ PanelWindow {
         opacity: bar.fullBarVisible ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
 
-        // Left capsule: 9 Workspaces (height 28, radius 14, y 5..33)
+        // Edge-to-edge frosted strip backdrop (only visible in "strip" mode)
+        Rectangle {
+            visible: bar.isStrip
+            anchors.fill: parent
+            color: colors.alpha(colors.background, 0.72)
+            Rectangle {
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                height: 1
+                color: colors.alpha(colors.outline, 0.14)
+            }
+        }
+
+        // Left: 9 Workspaces (capsule in "capsules" mode, flat borderless in "strip" mode)
         RowLayout {
             id: leftRow
-            anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+            anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: bar.isStrip ? 12 : 0 }
             spacing: 6
             opacity: bar.barsVisible ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
             transform: Translate { x: bar.barsVisible ? 0 : -40; Behavior on x { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } } }
-            Workspaces { colors: bar.colors }
+            Workspaces { colors: bar.colors; stripMode: bar.isStrip }
         }
 
-        // Center Mac Notch lives in modules/DynamicIsland.qml (y 0..34, matching dark-glass material).
+        // Center Mac Notch lives in modules/DynamicIsland.qml.
 
-        // Right unified System capsule (exact mirror of Left capsule: height 28, radius 14, bg@0.88, outline@0.20)
+        // Right: Unified System capsule (or flat strip in "strip" mode)
         Rectangle {
             id: rightCapsule
-            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-            width: rightRow.implicitWidth + 14
-            height: 28
-            radius: 14
-            color: colors.alpha(colors.background, 0.88)
-            border.width: 1
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter; rightMargin: bar.isStrip ? 12 : 0 }
+            width: rightRow.implicitWidth + (bar.isStrip ? 4 : 14)
+            height: bar.isStrip ? 24 : 28
+            radius: bar.isStrip ? 0 : 14
+            color: bar.isStrip ? "transparent" : colors.alpha(colors.background, 0.88)
+            border.width: bar.isStrip ? 0 : 1
             border.color: colors.alpha(colors.outline, 0.20)
             opacity: bar.barsVisible ? 1 : 0
             Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }

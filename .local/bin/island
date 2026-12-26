@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# ─────────────────────────────────────────────────────────────────────────────
+#  island — Live Activity CLI for the KHOJAH Mac-Notch Dynamic Island
+#
+#  Usage:
+#    island run [--label "Name"] <cmd...>   Run any command with a live notch spinner & done alert
+#    island progress "<label>" <0-100>      Display/update a live progress bar in the notch
+#    island clear                           Clear active task or progress bar
+#    island timer [minutes]                 Start a Focus Timer in the notch (default: 25)
+#    island notify "<message>" [icon]       Pop a sleek notification peek in the notch
+#    island expand                          Toggle the expanded Mac Notch
+#    island tab <music|timer>               Open a specific expanded notch tab
+# ─────────────────────────────────────────────────────────────────────────────
+
+set -euo pipefail
+
+QS_PATH="$HOME/.config/quickshell"
+
+qs_island() {
+    quickshell -p "$QS_PATH" ipc call island "$@" >/dev/null 2>&1 || true
+}
+
+usage() {
+    cat <<'EOF'
+island — Live Activity CLI for the Mac-Notch Dynamic Island
+
+Commands:
+  island run [--label "Name"] <cmd...>   Run a command with a live notch spinner & completion alert
+  island progress "<label>" <0-100>      Show a live progress bar in the notch
+  island clear                           Clear any active task/progress in the notch
+  island timer [minutes]                 Start a Focus Timer (default: 25 min)
+  island notify "<text>" [icon]          Show a brief pop-up in the notch
+  island expand                          Toggle the expanded notch
+  island tab <music|timer>               Open the expanded notch on a tab
+EOF
+}
+
+fmt_elapsed() {
+    local secs="$1"
+    if (( secs < 60 )); then
+        printf "%ds" "$secs"
+    else
+        printf "%dm%02ds" "$((secs / 60))" "$((secs % 60))"
+    fi
+}
+
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+    run)
+        label=""
+        if [[ "${1:-}" == "--label" || "${1:-}" == "-l" ]]; then
+            label="${2:-}"
+            shift 2 || { echo "Error: --label requires a value" >&2; exit 2; }
+        fi
+        if (( $# == 0 )); then
+            echo "Usage: island run [--label \"Name\"] <command...>" >&2
+            exit 2
+        fi
+        if [[ -z "$label" ]]; then
+            label="$*"
+            if (( ${#label} > 34 )); then
+                label="${label:0:33}…"
+            fi
+        fi
+
+        start_ts="$(date +%s)"
+        qs_island taskStart "$label"
+
+        trap 'qs_island taskClear; exit 130' INT TERM
+
+        set +e
+        "$@"
+        rc=$?
+        set -e
+
+        trap - INT TERM
+        elapsed="$(( $(date +%s) - start_ts ))"
+        dur="$(fmt_elapsed "$elapsed")"
+
+        if (( rc == 0 )); then
+            qs_island taskDone "$label · $dur" true
+        else
+            qs_island taskDone "$label failed ($rc) · $dur" false
+        fi
+        exit "$rc"
+        ;;
+
+    progress)
+        label="${1:-Working…}"
+        pct="${2:-0}"
+        qs_island taskProgress "$label" "$pct"
+        ;;
+
+    done)
+        label="${1:-Done}"
+        ok="${2:-true}"
+        qs_island taskDone "$label" "$ok"
+        ;;
+
+    clear)
+        qs_island taskClear
+        ;;
+
+    timer)
+        mins="${1:-25}"
+        qs_island startTimer "$mins"
+        ;;
+
+    notify)
+        text="${1:-}"
+        icon="${2:-󰂚}"
+        if [[ -z "$text" ]]; then
+            echo "Usage: island notify \"<message>\" [icon]" >&2
+            exit 2
+        fi
+        qs_island notify "$icon" "$text"
+        ;;
+
+    expand)
+        qs_island toggleExpand
+        ;;
+
+    tab)
+        qs_island openTab "${1:-music}"
+        ;;
+
+    -h|--help|help)
+        usage
+        ;;
+
+    *)
+        echo "Unknown subcommand: $cmd" >&2
+        usage >&2
+        exit 2
+        ;;
+esac

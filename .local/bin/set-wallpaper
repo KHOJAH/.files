@@ -37,14 +37,20 @@ fi
 
 if [[ -n "$WALL" ]]; then
     if ! pgrep -x "$DAEMON" >/dev/null 2>&1; then
-        setsid "$DAEMON" >/dev/null 2>&1 &
-        sleep 0.3
+        hyprctl eval "hl.exec_cmd('$DAEMON')" >/dev/null 2>&1 || (setsid "$DAEMON" >/dev/null 2>&1 &)
+        sleep 0.4
     fi
-    "$WALL" img "$IMAGE" --transition-type fade --transition-step 90 --transition-fps 60 &
+    pkill -x swaybg 2>/dev/null || true
+    "$WALL" img "$IMAGE" \
+        --transition-type grow \
+        --transition-pos 0.5,0.5 \
+        --transition-duration 0.75 \
+        --transition-fps 144 \
+        --transition-bezier 0.22,1,0.36,1 &
 else
     pkill -x swaybg 2>/dev/null
     sleep 0.2
-    hyprctl repl "hl.exec_cmd('swaybg -i $IMAGE -m fill')" >/dev/null 2>&1 || (nohup swaybg -i "$IMAGE" -m fill </dev/null >/dev/null 2>&1 &)
+    hyprctl eval "hl.exec_cmd('swaybg -i $IMAGE -m fill')" >/dev/null 2>&1 || (nohup swaybg -i "$IMAGE" -m fill </dev/null >/dev/null 2>&1 &)
 fi
 
 getTheme "$IMAGE"

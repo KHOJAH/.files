@@ -113,6 +113,9 @@ CORE_PACKAGES=(
     rofi
     swayosd
     swaybg
+    awww
+    inotify-tools
+    pacman-contrib
     sddm
     xdg-desktop-portal-hyprland
     uwsm
@@ -130,6 +133,8 @@ for pkg in "${CORE_PACKAGES[@]}"; do
     case "$pkg" in
         "wl-clipboard") cmd_check="wl-copy" ;;
         "github-cli") cmd_check="gh" ;;
+        "inotify-tools") cmd_check="inotifywait" ;;
+        "pacman-contrib") cmd_check="paccache" ;;
         "inter-font")
             if fc-list | grep -qi " inter"; then
                 success "Found font: inter-font"
@@ -362,14 +367,30 @@ else
     info "Skipped wallpaper generation. You can run 'matugen image <wallpaper>' anytime."
 fi
 
+# Ensure executables in ~/.local/bin are marked executable
+chmod +x "$HOME/.local/bin/island" "$HOME/.local/bin/set-wallpaper" "$HOME/.local/bin/getTheme" 2>/dev/null || true
+
+# Mask redundant Omarchy wallpaper daemon (awww/swaybg owns wallpaper rendering)
+if [ "$IS_OMARCHY" = true ]; then
+    systemctl --user mask --now owed.service >/dev/null 2>&1 || true
+    success "Masked redundant owed.service (awww/swaybg is primary wallpaper daemon)"
+fi
+
+# Enable weekly SSD TRIM and automatic pacman cache pruning when running with sudo available
+if ask_confirm "Enable weekly fstrim.timer and paccache.timer for automatic maintenance?" "y"; then
+    sudo systemctl enable --now fstrim.timer paccache.timer >/dev/null 2>&1 \
+        && success "Enabled weekly fstrim.timer & paccache.timer" \
+        || warn "Could not enable system timers automatically (run: sudo systemctl enable --now fstrim.timer paccache.timer)"
+fi
+
 # ── Completion ────────────────────────────────────────────────────────────────
 header "Installation complete!"
-echo -e "${GREEN}${BOLD}  Your Desktop Environment is ready!${RESET}"
+echo -e "${GREEN}${BOLD}  Your Flagship Arch + Hyprland Desktop Environment is ready!${RESET}"
 echo ""
 echo -e "  Quick tips:"
-echo -e "    ${CYAN}• Reload Hyprland:${RESET}      hyprctl reload  (or log out / log back in)"
-echo -e "    ${CYAN}• Change Wallpaper:${RESET}     ~/.local/bin/set-wallpaper <image>  or  matugen image <image>"
-echo -e "    ${CYAN}• Quickshell Keybinds:${RESET}  SUPER + SPACE (Launcher), SUPER + G (Activity Dashboard), SUPER + ALT + P (Control Center)"
-echo -e "    ${CYAN}• App Keybinds:${RESET}         SUPER + RETURN (Ghostty), SUPER + Z (Close Window)"
-echo -e "    ${CYAN}• Theming Palette:${RESET}      ~/.config/theme/current/"
+echo -e "    ${CYAN}• Dynamic Island CLI:${RESET}   island run cargo build  |  island progress \"Sync\" 75  |  island timer 25"
+echo -e "    ${CYAN}• Quick Settings:${RESET}       SUPER + S  (1-click bar style, monochrome dock, icon pack, Cava EQ, Game Mode)"
+echo -e "    ${CYAN}• Mission Control:${RESET}      SUPER + SHIFT + O  (3×3 workspace overview with type-to-filter & drag-swap)"
+echo -e "    ${CYAN}• App Launcher:${RESET}         ALT + SPACE  |  Theme & Wallpaper: SUPER + T  |  Wallshelf: SUPER + SHIFT + W"
+echo -e "    ${CYAN}• Change Wallpaper:${RESET}     set-wallpaper <image>  (144Hz awww radial crossfade + live Matugen palette)"
 echo ""

@@ -181,14 +181,24 @@ def probe():
     rc_rec, out_rec, _ = run(["omarchy", "capture", "screenrecording", "--status"])
     recording = rc_rec == 0 and bool(out_rec.strip())
 
-    dock_enabled = True
-    dock_state_file = os.path.join(HOME, ".local/state/khojah/dock-enabled")
-    if os.path.exists(dock_state_file):
-        try:
-            with open(dock_state_file, "r", encoding="utf-8") as f:
-                dock_enabled = f.read().strip() != "0"
-        except Exception:
-            pass
+    def read_state(fname, default):
+        p = os.path.join(HOME, ".local/state/khojah", fname)
+        if os.path.exists(p):
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    v = f.read().strip()
+                    return v if v else default
+            except Exception:
+                pass
+        return default
+
+    dock_enabled = read_state("dock-enabled", "1") != "0"
+    dock_mono = read_state("dock-mono", "1") != "0"
+    bar_style = read_state("bar-style", "capsules")
+    island_cava = read_state("island-cava", "1") != "0"
+
+    rc_ic, out_ic, _ = run(["omarchy", "icons", "current"])
+    icon_theme = out_ic.strip() if rc_ic == 0 and out_ic.strip() else "Papercraft"
 
     print(json.dumps({
         "volume": vol,
@@ -202,6 +212,10 @@ def probe():
         "gapsOn": gaps_on,
         "gameMode": game_mode,
         "dockEnabled": dock_enabled,
+        "dockMono": dock_mono,
+        "barStyle": bar_style,
+        "islandCava": island_cava,
+        "iconTheme": icon_theme,
         "layout": layout,
         "nightlightOn": nl_on,
         "nightlightTemp": nl_temp,
@@ -389,6 +403,11 @@ def main():
         set_text_preset(args[1])
     elif cmd == "set-layout" and len(args) > 1:
         set_layout(args[1])
+    elif cmd == "set-icons" and len(args) > 1:
+        theme = args[1]
+        rc, _, _ = run(["omarchy", "icons", "set", theme], timeout=10)
+        run(["quickshell", "-p", os.path.join(HOME, ".config/quickshell"), "ipc", "call", "dock", "reloadIcons"])
+        print(f"Icon theme: {theme}" if rc == 0 else "Failed to set icon theme")
     elif cmd == "check-updates":
         rc, out, _ = run(["checkupdates"], timeout=20)
         if rc == 0:

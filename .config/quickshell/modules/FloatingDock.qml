@@ -17,6 +17,7 @@ PanelWindow {
     id: root
     property var colors
     property bool dockEnabled: true
+    property bool monochrome: true
     property bool revealed: false
     property var openApps: []
     property var themedIcons: ({})
@@ -44,6 +45,10 @@ PanelWindow {
         function toggleEnabled(): void { root.setDockEnabled(!root.dockEnabled) }
         function setEnabled(v: bool): void { root.setDockEnabled(v) }
         function isEnabled(): bool { return root.dockEnabled }
+        function toggleMono(): void { root.setMonochrome(!root.monochrome) }
+        function setMono(v: bool): void { root.setMonochrome(v) }
+        function isMono(): bool { return root.monochrome }
+        function reloadIcons(): void { if (!themeIconsProc.running) themeIconsProc.running = true }
         function setRevealed(v: bool): void { if (v) root.showDock(); else { root.ctxApp = null; root.revealed = false } }
     }
 
@@ -51,6 +56,11 @@ PanelWindow {
         root.dockEnabled = v
         if (!v) { root.ctxApp = null; root.revealed = false }
         Quickshell.execDetached(["sh", "-c", "mkdir -p ~/.local/state/khojah && echo " + (v ? "1" : "0") + " > ~/.local/state/khojah/dock-enabled"])
+    }
+
+    function setMonochrome(v) {
+        root.monochrome = !!v
+        Quickshell.execDetached(["sh", "-c", "mkdir -p ~/.local/state/khojah && echo " + (v ? "1" : "0") + " > ~/.local/state/khojah/dock-mono"])
     }
 
     onIsPointerInsideChanged: {
@@ -63,6 +73,7 @@ PanelWindow {
 
     Component.onCompleted: {
         stateLoader.running = true
+        monoLoader.running = true
         themeIconsProc.running = true
     }
 
@@ -75,6 +86,15 @@ PanelWindow {
                 var val = text.trim()
                 root.dockEnabled = (val !== "0")
             }
+        }
+    }
+
+    Process {
+        id: monoLoader
+        command: ["sh", "-c", "cat ~/.local/state/khojah/dock-mono 2>/dev/null || echo 1"]
+        stdout: StdioCollector {
+            waitForEnd: true
+            onStreamFinished: root.monochrome = (text.trim() !== "0")
         }
     }
 
@@ -552,14 +572,15 @@ PanelWindow {
                             asynchronous: true
                         }
 
-                        // Unified monochrome look across all app icons while keeping full logo detail
+                        // Unified monochrome (or full color when toggled in Quick Settings)
                         Desaturate {
                             id: monoImg
                             anchors.fill: appImg
                             source: appImg
                             visible: appImg.source !== "" && appImg.status === Image.Ready
-                            desaturation: 1.0
-                            opacity: slot.isActive || slotMa.containsMouse ? 1.0 : 0.84
+                            desaturation: root.monochrome ? 1.0 : 0.0
+                            Behavior on desaturation { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+                            opacity: slot.isActive || slotMa.containsMouse ? 1.0 : 0.86
                             Behavior on opacity { NumberAnimation { duration: 140 } }
                         }
 

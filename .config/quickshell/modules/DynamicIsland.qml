@@ -81,10 +81,24 @@ PanelWindow {
     }
 
     // ── Real Audio-Reactive 4-Bar Equalizer via Cava (0% CPU when not playing) ──
+    property bool cavaEnabled: true
     property var eqLevels: [0.12, 0.18, 0.15, 0.12]
     Process {
+        id: cavaPrefLoader
+        running: true
+        command: ["sh", "-c", "cat ~/.local/state/khojah/island-cava 2>/dev/null || echo 1"]
+        stdout: StdioCollector {
+            waitForEnd: true
+            onStreamFinished: root.cavaEnabled = (text.trim() !== "0")
+        }
+    }
+    function setCavaPref(v) {
+        root.cavaEnabled = !!v
+        Quickshell.execDetached(["sh", "-c", "mkdir -p ~/.local/state/khojah && echo " + (v ? "1" : "0") + " > ~/.local/state/khojah/island-cava"])
+    }
+    Process {
         id: cavaProc
-        running: root.isPlaying && !root.expanded && !root.voxActive && !root.showingOsd && root.barVisible
+        running: root.cavaEnabled && root.isPlaying && !root.expanded && !root.voxActive && !root.showingOsd && !root.taskActive && root.barVisible
         command: ["cava", "-p", Quickshell.env("HOME") + "/.config/quickshell/scripts/cava-island.conf"]
         stdout: SplitParser {
             onRead: function(line) {
@@ -128,6 +142,13 @@ PanelWindow {
     property bool timerRunning: false
     readonly property bool timerActive: timerRemaining > 0
 
+    // Live CLI Task / Progress Activity (driven by `island run` / `island progress`)
+    property bool taskActive: false
+    property string taskLabel: ""
+    property int taskPct: -1          // -1 = indeterminate spinner + elapsed; 0..100 = progress bar
+    property int taskSeconds: 0
+    readonly property bool showingTask: taskActive && !root.expanded && !root.voxActive && !root.showingOsd
+
     // ── Expanded State & Active Tab ("music" | "timer") ──────────────────────
     property string activeTab: "music"
     property bool expanded: false
@@ -164,14 +185,15 @@ PanelWindow {
         onTriggered: if (!root.isHovered && !root.scrubbing) root.expanded = false
     }
 
-    // 1s tick for screen recording elapsed, focus timer countdown, and voice dictation elapsed
+    // 1s tick for screen recording elapsed, focus timer countdown, voice dictation, and live CLI tasks
     Timer {
         interval: 1000
-        running: root.screenRecording || root.timerRunning || (root.voxState === "recording" || root.voxState === "streaming")
+        running: root.screenRecording || root.timerRunning || root.taskActive || (root.voxState === "recording" || root.voxState === "streaming")
         repeat: true
         onTriggered: {
             if (root.screenRecording) root.recSeconds++
             if (root.voxState === "recording" || root.voxState === "streaming") root.voxSeconds++
+            if (root.taskActive && root.taskPct < 0) root.taskSeconds++
             if (root.timerRunning) {
                 if (root.timerRemaining > 1) {
                     root.timerRemaining--
@@ -381,6 +403,31 @@ PanelWindow {
         function notify(icon: string, text: string): void {
             root.triggerOsd("custom", icon || "󰂚", text, 0, false, 2200)
         }
+        function taskStart(label: string): void {
+            root.taskLabel = label || "Running…"
+            root.taskPct = -1
+            root.taskSeconds = 0
+            root.taskActive = true
+        }
+        function taskProgress(label: string, pct: int): void {
+            root.taskLabel = label || "Working…"
+            root.taskPct = Math.max(0, Math.min(100, pct))
+            root.taskActive = true
+        }
+        function taskDone(label: string, ok: bool): void {
+            root.taskActive = false
+            root.taskPct = -1
+            root.taskSeconds = 0
+            root.triggerOsd("taskDone", ok ? "󰄬" : "󰅙", label || (ok ? "Done" : "Failed"), 0, !ok, 2800)
+        }
+        function taskClear(): void {
+            root.taskActive = false
+            root.taskPct = -1
+            root.taskSeconds = 0
+        }
+        function setCava(v: bool): void { root.setCavaPref(v) }
+        function toggleCava(): void { root.setCavaPref(!root.cavaEnabled) }
+        function isCavaEnabled(): bool { return root.cavaEnabled }
     }
 
     anchors { top: true; left: true; right: true }
@@ -403,7 +450,9 @@ PanelWindow {
             ? Math.max(210, voxRow.implicitWidth + 36)
             : (root.showingOsd
                 ? Math.min(460, Math.max(220, osdRow.implicitWidth + 36))
-                : Math.min(540, Math.max(132, compactRow.implicitWidth + 30))))
+                : (root.showingTask
+                    ? Math.min(480, Math.max(230, taskRow.implicitWidth + 36))
+                    : Math.min(540, Math.max(132, compactRow.implicitWidth + 30)))))
 
     readonly property real targetHeight: root.expanded ? expandedHeight : 34
     readonly property real notchEarSize: 10
@@ -494,7 +543,7 @@ PanelWindow {
                 color: bg.color
             }
 
-            // Subtle lower rim highlight separating the dipping notch cleanly from the 30px strip
+            // Subtle lower rim highlight separating the dipping notch cleanly from the bar
             Rectangle {
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: bg.radius; rightMargin: bg.radius }
                 height: 1
@@ -502,7 +551,9 @@ PanelWindow {
                     ? colors.alpha(root.voxState === "transcribing" ? colors.secondary : colors.error, 0.75)
                     : (root.showingOsd
                         ? colors.alpha(root.osdAlert ? colors.error : colors.primary, 0.60)
-                        : (root.expanded ? colors.alpha(colors.primary, 0.36) : colors.alpha(colors.outline, 0.20)))
+                        : (root.showingTask
+                            ? colors.alpha(colors.primary, 0.65)
+                            : (root.expanded ? colors.alpha(colors.primary, 0.36) : colors.alpha(colors.outline, 0.20))))
                 Behavior on color { ColorAnimation { duration: 180 } }
             }
 
@@ -661,15 +712,80 @@ PanelWindow {
                 }
             }
 
+            // ── PRIORITY 2.5: Live CLI Task / Progress (`island run` / `island progress`) ──
+            RowLayout {
+                id: taskRow
+                anchors.centerIn: parent
+                spacing: 9
+                visible: opacity > 0.01
+                opacity: root.showingTask ? 1 : 0
+                scale: root.showingTask ? 1.0 : 0.92
+                Behavior on opacity { NumberAnimation { duration: root.showingTask ? 170 : 85; easing.type: Easing.OutCubic } }
+                Behavior on scale { NumberAnimation { duration: 190; easing.type: Easing.OutCubic } }
+
+                Text {
+                    text: root.taskPct >= 0 ? "󰦖" : "󰑐"
+                    color: colors.primary
+                    font.family: colors.fontSans
+                    font.pixelSize: 14
+                    RotationAnimation on rotation {
+                        running: root.showingTask && root.taskPct < 0
+                        loops: Animation.Infinite
+                        from: 0; to: 360; duration: 900
+                    }
+                }
+
+                Text {
+                    text: root.taskLabel
+                    color: colors.foreground
+                    font.family: colors.fontSans
+                    font.pixelSize: 12
+                    font.weight: Font.Bold
+                    elide: Text.ElideRight
+                    Layout.maximumWidth: root.taskPct >= 0 ? 190 : 280
+                }
+
+                Rectangle {
+                    visible: root.taskPct >= 0
+                    Layout.preferredWidth: 96
+                    height: 5
+                    radius: 2.5
+                    color: colors.alpha(colors.outline, 0.28)
+                    Rectangle {
+                        anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
+                        width: parent.width * (Math.max(0, root.taskPct) / 100.0)
+                        radius: 2.5
+                        color: colors.primary
+                        Behavior on width { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
+                    }
+                }
+
+                Rectangle {
+                    implicitWidth: taskMetaLbl.implicitWidth + 10
+                    height: 19
+                    radius: 9.5
+                    color: colors.alpha(colors.primary, 0.20)
+                    Text {
+                        id: taskMetaLbl
+                        anchors.centerIn: parent
+                        text: root.taskPct >= 0 ? (root.taskPct + "%") : root.fmtTime(root.taskSeconds)
+                        color: colors.primary
+                        font.family: colors.fontSans
+                        font.pixelSize: 10
+                        font.weight: Font.Bold
+                    }
+                }
+            }
+
             // ── PRIORITY 3: Compact Resting Notch ────────────────────────────
             RowLayout {
                 id: compactRow
                 anchors.centerIn: parent
                 spacing: 9
                 visible: opacity > 0.01
-                opacity: (!root.expanded && !root.showingOsd && !root.voxActive) ? 1 : 0
-                scale: (!root.expanded && !root.showingOsd && !root.voxActive) ? 1.0 : 0.94
-                Behavior on opacity { NumberAnimation { duration: (!root.expanded && !root.showingOsd && !root.voxActive) ? 185 : 80; easing.type: Easing.OutCubic } }
+                opacity: (!root.expanded && !root.showingOsd && !root.voxActive && !root.showingTask) ? 1 : 0
+                scale: (!root.expanded && !root.showingOsd && !root.voxActive && !root.showingTask) ? 1.0 : 0.94
+                Behavior on opacity { NumberAnimation { duration: (!root.expanded && !root.showingOsd && !root.voxActive && !root.showingTask) ? 185 : 80; easing.type: Easing.OutCubic } }
                 Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
 
                 // Clock
@@ -862,8 +978,9 @@ PanelWindow {
                         }
                     }
 
-                    // Real Cava audio-reactive 4-bar equalizer
+                    // Real Cava audio-reactive 4-bar equalizer (toggleable from Quick Settings)
                     Row {
+                        visible: root.cavaEnabled
                         spacing: 2
                         height: 14
                         Layout.alignment: Qt.AlignVCenter

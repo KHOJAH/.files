@@ -26,6 +26,10 @@ PanelWindow {
     property bool gapsOn: true
     property bool gameMode: false
     property bool dockEnabled: true
+    property bool dockMono: true
+    property string barStyle: "capsules"
+    property bool islandCava: true
+    property string iconTheme: "Papercraft"
     property string layoutName: "dwindle"
     property bool nightlightOn: false
     property int nightlightTemp: 6500
@@ -97,6 +101,10 @@ PanelWindow {
                     root.gapsOn = d.gapsOn !== false
                     root.gameMode = !!d.gameMode
                     root.dockEnabled = d.dockEnabled !== false
+                    root.dockMono = d.dockMono !== false
+                    root.barStyle = d.barStyle || "capsules"
+                    root.islandCava = d.islandCava !== false
+                    root.iconTheme = d.iconTheme || "Papercraft"
                     root.layoutName = d.layout || "dwindle"
                     root.nightlightOn = !!d.nightlightOn
                     root.nightlightTemp = d.nightlightTemp || 6500
@@ -676,12 +684,74 @@ PanelWindow {
                         ToggleTile {
                             icon: "󰖲"
                             title: "Top Bar Style"
-                            subtitle: "Switch Island ⇄ Trapezoid"
-                            active: true
+                            subtitle: root.barStyle === "strip" ? "Full macOS Strip (30px)" : "3-Island Capsules (38px)"
+                            active: root.barStyle === "capsules"
                             onClicked: {
-                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "bar", "toggleIsland"])
-                                root.statusMsg = "Switched top bar island style"
+                                root.barStyle = (root.barStyle === "strip") ? "capsules" : "strip"
+                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "bar", "setStyle", root.barStyle])
+                                root.statusMsg = root.barStyle === "strip" ? "Top bar: Full macOS Strip" : "Top bar: 3-Island Capsules"
                                 toastClear.restart()
+                            }
+                        }
+                        ToggleTile {
+                            icon: "󰏘"
+                            title: "Monochrome Dock Icons"
+                            subtitle: root.dockMono ? "Unified monochrome" : "Full app colors"
+                            active: root.dockMono
+                            onClicked: {
+                                root.dockMono = !root.dockMono
+                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "dock", "setMono", root.dockMono ? "true" : "false"])
+                                root.statusMsg = root.dockMono ? "Dock icons: Monochrome" : "Dock icons: Full color"
+                                toastClear.restart()
+                            }
+                        }
+                        ToggleTile {
+                            icon: "󰎈"
+                            title: "Notch Audio Equalizer"
+                            subtitle: root.islandCava ? "Live Cava spectrum ON" : "Minimal (EQ hidden)"
+                            active: root.islandCava
+                            onClicked: {
+                                root.islandCava = !root.islandCava
+                                Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "island", "setCava", root.islandCava ? "true" : "false"])
+                                root.statusMsg = root.islandCava ? "Notch Cava EQ ON" : "Notch Cava EQ OFF"
+                                toastClear.restart()
+                            }
+                        }
+                    }
+
+                    // App Icon Theme Pack Switcher
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 6
+                        Text {
+                            text: "APP ICON THEME"
+                            color: colors.alpha(colors.outline, 0.72)
+                            font.family: colors.fontSans
+                            font.pixelSize: 10
+                            font.weight: Font.Bold
+                            font.letterSpacing: 1.4
+                        }
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 8
+                            Repeater {
+                                model: [
+                                    { name: "Papercraft", sub: "Soft layered SVGs" },
+                                    { name: "Arcade",     sub: "Bold retro style" },
+                                    { name: "Original",   sub: "Classic brand art" }
+                                ]
+                                delegate: ChoiceCard {
+                                    required property var modelData
+                                    Layout.fillWidth: true
+                                    icon: "󰀻"
+                                    title: modelData.name
+                                    sub: modelData.sub
+                                    selected: root.iconTheme.toLowerCase() === modelData.name.toLowerCase()
+                                    onClicked: {
+                                        root.iconTheme = modelData.name
+                                        root.runAction(["set-icons", modelData.name], "Applying " + modelData.name + " icons…")
+                                    }
+                                }
                             }
                         }
                     }

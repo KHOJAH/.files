@@ -14,6 +14,7 @@ Item {
     id: root
 
     property var colors
+    property bool stripMode: false
     readonly property var wsList: Hyprland.workspaces.values
     readonly property var focusedWsId: Hyprland.focusedMonitor
         ? Hyprland.focusedMonitor.activeWorkspace.id : -1
@@ -134,15 +135,15 @@ Item {
         refreshMapTimer.restart()
     }
 
-    implicitWidth: btnRow.implicitWidth + 10
-    implicitHeight: 28
+    implicitWidth: btnRow.implicitWidth + (root.stripMode ? 4 : 10)
+    implicitHeight: root.stripMode ? 24 : 28
 
     // Frosted hover tooltip directly below the hovered occupied workspace tab
     PanelWindow {
         id: wsTipWin
         visible: root.showTooltip
         anchors { top: true; left: true }
-        margins { top: 40; left: Math.max(10, Math.round(root.hoveredCenterX - tipCard.implicitWidth / 2 + 10)) }
+        margins { top: root.stripMode ? 34 : 40; left: Math.max(10, Math.round(root.hoveredCenterX - tipCard.implicitWidth / 2 + (root.stripMode ? 12 : 10))) }
         exclusionMode: ExclusionMode.Ignore
         color: "transparent"
         WlrLayershell.namespace: "qs-nowplaying"
@@ -190,15 +191,17 @@ Item {
         }
     }
 
-    // Unified dark-glass capsule matching Right System capsule & Center Mac Notch
+    // Unified dark-glass capsule (or flat borderless in stripMode)
     Rectangle {
         id: container
         anchors.centerIn: parent
-        width: btnRow.implicitWidth + 10
-        height: 28
-        radius: 14
-        color: colors.alpha(colors.background, 0.88)
-        border.width: 1
+        width: btnRow.implicitWidth + (root.stripMode ? 4 : 10)
+        height: root.stripMode ? 24 : 28
+        radius: root.stripMode ? 8 : 14
+        color: root.stripMode
+            ? (root.isDragging ? colors.alpha(colors.surfaceVariant, 0.32) : "transparent")
+            : colors.alpha(colors.background, 0.88)
+        border.width: root.stripMode ? (root.isDragging ? 1 : 0) : 1
         border.color: root.isDragging ? colors.alpha(colors.primary, 0.55) : colors.alpha(colors.outline, 0.20)
         Behavior on border.color { ColorAnimation { duration: 150 } }
 

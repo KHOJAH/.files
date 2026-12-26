@@ -134,15 +134,15 @@ Item {
         refreshMapTimer.restart()
     }
 
-    implicitWidth: btnRow.implicitWidth + 4
-    implicitHeight: 24
+    implicitWidth: btnRow.implicitWidth + 10
+    implicitHeight: 28
 
     // Frosted hover tooltip directly below the hovered occupied workspace tab
     PanelWindow {
         id: wsTipWin
         visible: root.showTooltip
         anchors { top: true; left: true }
-        margins { top: 34; left: Math.max(8, Math.round(root.hoveredCenterX - tipCard.implicitWidth / 2 + 12)) }
+        margins { top: 40; left: Math.max(10, Math.round(root.hoveredCenterX - tipCard.implicitWidth / 2 + 10)) }
         exclusionMode: ExclusionMode.Ignore
         color: "transparent"
         WlrLayershell.namespace: "qs-nowplaying"
@@ -190,17 +190,16 @@ Item {
         }
     }
 
-    // Flat borderless strip sitting cleanly inside the 30px menu bar
+    // Unified dark-glass capsule matching Right System capsule & Center Mac Notch
     Rectangle {
         id: container
         anchors.centerIn: parent
-        width: btnRow.implicitWidth + 4
-        height: 24
-        radius: 8
-        color: root.isDragging ? colors.alpha(colors.surfaceVariant, 0.32) : "transparent"
-        border.width: root.isDragging ? 1 : 0
-        border.color: root.isDragging ? colors.alpha(colors.primary, 0.45) : "transparent"
-        Behavior on color { ColorAnimation { duration: 150 } }
+        width: btnRow.implicitWidth + 10
+        height: 28
+        radius: 14
+        color: colors.alpha(colors.background, 0.88)
+        border.width: 1
+        border.color: root.isDragging ? colors.alpha(colors.primary, 0.55) : colors.alpha(colors.outline, 0.20)
         Behavior on border.color { ColorAnimation { duration: 150 } }
 
         Row {
@@ -227,7 +226,7 @@ Item {
 
                     width: Math.max(20, label.implicitWidth + 12)
                     height: 20
-                    radius: 7
+                    radius: 10
                     opacity: isDragSource ? 0.42 : 1.0
                     scale: isDragTarget ? 1.14 : (isDragSource ? 0.88 : 1.0)
                     color: isDragTarget
@@ -247,7 +246,7 @@ Item {
                     Rectangle {
                         visible: btn.isActive && !btn.isDragTarget
                         anchors.fill: parent
-                        radius: 7
+                        radius: 10
                         y: 1
                         color: colors.alpha(colors.primary, 0.30)
                     }
@@ -256,7 +255,7 @@ Item {
                     Rectangle {
                         visible: btn.isActive && !btn.isDragTarget
                         anchors.fill: parent
-                        radius: 7
+                        radius: 10
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
                             GradientStop { position: 0; color: colors.primary }

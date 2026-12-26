@@ -99,7 +99,7 @@ Item {
     PanelWindow {
         id: toastWindow
         anchors { top: true; right: true }
-        margins { top: 38; right: 8 }
+        margins { top: 44; right: 10 }
         exclusionMode: ExclusionMode.Ignore
         color: "transparent"
         implicitWidth: 380

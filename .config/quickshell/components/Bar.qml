@@ -6,19 +6,20 @@ import QtQuick.Layouts
 import QtQuick.Shapes
 import "../modules"
 
-// Ultra-slim 30px edge-to-edge macOS Pro frosted glass top bar.
-// Flat borderless controls left & right; darker Mac Notch dips seamlessly from center.
+// Unified 3-piece symmetric top bar (38px):
+// Left Workspaces capsule · Center dipping Mac Notch · Right unified System capsule.
+// Wallpaper breathes cleanly between all three matched dark-glass pieces.
 PanelWindow {
     id: bar
 
     visible: bar.fullBarVisible
     anchors { top: true; left: true; right: true }
     exclusionMode: bar.fullBarVisible ? ExclusionMode.Auto : ExclusionMode.Ignore
-    implicitHeight: bar.fullBarVisible ? 30 : 0
+    implicitHeight: bar.fullBarVisible ? 38 : 0
     color: "transparent"
     WlrLayershell.namespace: "qs-bar"
     WlrLayershell.layer: WlrLayer.Bottom
-    margins { top: 0; left: 0; right: 0 }
+    margins { top: 0; left: 10; right: 10 }
 
     property var sharedColors
     readonly property var colors: sharedColors
@@ -63,22 +64,10 @@ PanelWindow {
         opacity: bar.fullBarVisible ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
 
-        // Continuous translucent frosted dark glass strip across full screen width
-        Rectangle {
-            anchors.fill: parent
-            color: colors.alpha(colors.background, 0.72)
-
-            // Crisp 1px bottom hairline separating bar from desktop
-            Rectangle {
-                anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-                height: 1
-                color: colors.alpha(colors.outline, 0.14)
-            }
-        }
-
+        // Left capsule: 9 Workspaces (height 28, radius 14, y 5..33)
         RowLayout {
             id: leftRow
-            anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: 12 }
+            anchors { left: parent.left; verticalCenter: parent.verticalCenter }
             spacing: 6
             opacity: bar.barsVisible ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
@@ -86,42 +75,54 @@ PanelWindow {
             Workspaces { colors: bar.colors }
         }
 
-        // Center Mac Notch lives in modules/DynamicIsland.qml as an Overlay dipping seamlessly below this 30px strip.
+        // Center Mac Notch lives in modules/DynamicIsland.qml (y 0..34, matching dark-glass material).
 
-        RowLayout {
-            id: rightRow
-            anchors { right: parent.right; verticalCenter: parent.verticalCenter; rightMargin: 12 }
-            spacing: 6
+        // Right unified System capsule (exact mirror of Left capsule: height 28, radius 14, bg@0.88, outline@0.20)
+        Rectangle {
+            id: rightCapsule
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+            width: rightRow.implicitWidth + 14
+            height: 28
+            radius: 14
+            color: colors.alpha(colors.background, 0.88)
+            border.width: 1
+            border.color: colors.alpha(colors.outline, 0.20)
             opacity: bar.barsVisible ? 1 : 0
+            Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
             Behavior on opacity { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
             transform: Translate { x: bar.barsVisible ? 0 : 40; Behavior on x { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } } }
 
-            // Unified transient indicators & tray (hidden when empty)
-            StatusPill {
-                id: statusPill
-                colors: bar.colors
-                dnd: ntfy.dnd
-                onToggleDndRequested: ntfy.toggleDnd()
+            RowLayout {
+                id: rightRow
+                anchors.centerIn: parent
+                spacing: 4
+
+                StatusPill {
+                    id: statusPill
+                    colors: bar.colors
+                    dnd: ntfy.dnd
+                    onToggleDndRequested: ntfy.toggleDnd()
+                }
+                Rectangle {
+                    visible: statusPill.visible
+                    width: 1; height: 12
+                    color: colors.alpha(colors.outline, 0.22)
+                    Layout.alignment: Qt.AlignVCenter
+                }
+                VolumePill { colors: bar.colors }
+                Rectangle {
+                    width: 1; height: 12
+                    color: colors.alpha(colors.outline, 0.22)
+                    Layout.alignment: Qt.AlignVCenter
+                }
+                KeymapPill { colors: bar.colors }
+                Rectangle {
+                    width: 1; height: 12
+                    color: colors.alpha(colors.outline, 0.22)
+                    Layout.alignment: Qt.AlignVCenter
+                }
+                SettingsButton { colors: bar.colors }
             }
-            Rectangle {
-                visible: statusPill.visible
-                width: 1; height: 12
-                color: colors.alpha(colors.outline, 0.22)
-                Layout.alignment: Qt.AlignVCenter
-            }
-            VolumePill { colors: bar.colors }
-            Rectangle {
-                width: 1; height: 12
-                color: colors.alpha(colors.outline, 0.22)
-                Layout.alignment: Qt.AlignVCenter
-            }
-            KeymapPill { colors: bar.colors }
-            Rectangle {
-                width: 1; height: 12
-                color: colors.alpha(colors.outline, 0.22)
-                Layout.alignment: Qt.AlignVCenter
-            }
-            SettingsButton { colors: bar.colors }
         }
     }
 }

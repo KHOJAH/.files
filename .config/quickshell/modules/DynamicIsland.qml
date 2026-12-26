@@ -484,7 +484,7 @@ PanelWindow {
                     epsilon: 0.2
                 }
             }
-            color: colors.alpha(colors.background, root.expanded ? 0.96 : 0.95)
+            color: colors.alpha(colors.background, root.expanded ? 0.94 : 0.88)
             Behavior on color { ColorAnimation { duration: 180 } }
 
             // Flatten top edge so notch fuses seamlessly with top bezel

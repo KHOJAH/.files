@@ -318,7 +318,7 @@ PanelWindow {
         id: cardFocus
         anchors.centerIn: parent
         width: 790
-        height: 560
+        height: 700
         radius: 22
         color: colors.alpha(colors.background, 0.90)
         border.width: 1
@@ -636,7 +636,7 @@ PanelWindow {
                 // TAB 1: LOOK & GAME MODE
                 // ═══════════════════════════════════════════════
                 ColumnLayout {
-                    spacing: 14
+                    spacing: 10
 
                     // Hero Game Mode toggle
                     ToggleTile {
@@ -759,7 +759,7 @@ PanelWindow {
                     // Night Light Warmth Slider
                     Rectangle {
                         Layout.fillWidth: true
-                        implicitHeight: 82
+                        implicitHeight: 68
                         radius: 14
                         color: colors.alpha(colors.surfaceVariant, 0.28)
                         border.width: 1
@@ -767,8 +767,8 @@ PanelWindow {
 
                         ColumnLayout {
                             anchors.fill: parent
-                            anchors.margins: 14
-                            spacing: 6
+                            anchors.margins: 12
+                            spacing: 4
                             RowLayout {
                                 Layout.fillWidth: true
                                 Text {
@@ -799,7 +799,7 @@ PanelWindow {
                     // Terminal Frosted Opacity Slider
                     Rectangle {
                         Layout.fillWidth: true
-                        implicitHeight: 82
+                        implicitHeight: 68
                         radius: 14
                         color: colors.alpha(colors.surfaceVariant, 0.28)
                         border.width: 1
@@ -807,8 +807,8 @@ PanelWindow {
 
                         ColumnLayout {
                             anchors.fill: parent
-                            anchors.margins: 14
-                            spacing: 6
+                            anchors.margins: 12
+                            spacing: 4
                             RowLayout {
                                 Layout.fillWidth: true
                                 Text {

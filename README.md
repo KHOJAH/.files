@@ -4,10 +4,23 @@
 
 A cohesive, zero-bloat, daily-driver Wayland desktop engineered for **144Hz fluidity**, **0% idle daemon CPU**, and **macOS-beating ergonomics** — built natively on Hyprland and Quickshell with 1-click visual customization.
 
-![Desktop Overview](./assets/screenshots/screenshot-1.png)
-![Fastfetch and System Info](./assets/screenshots/screenshot-2.png)
-![btop System Monitor](./assets/screenshots/screenshot-3.png)
-![Activity Dashboard Heatmaps](./assets/screenshots/screenshot-4.png)
+<p align="center">
+  <img src="./assets/screenshots/desktop-showcase.gif" alt="Desktop Showcase — Mac Notch Dynamic Island & Monochrome Dock" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/screenshots/dynamic-island.gif" alt="144Hz Spring-Physics Mac Notch Live Activities" width="85%" />
+</p>
+
+### Visual Gallery
+
+| Desktop Overview (3-Piece Bar + Monochrome Dock) | Expanded Mac Notch (1:1 Album Cover + Scrubber) |
+| :---: | :---: |
+| ![Desktop Overview](./assets/screenshots/overview.png) | ![Expanded Mac Notch](./assets/screenshots/notch-player.png) |
+
+| 3×3 Mission Control (`SUPER + SHIFT + O`) | Quick Settings Visual Studio (`SUPER + S`) |
+| :---: | :---: |
+| ![3x3 Mission Control](./assets/screenshots/mission-control.png) | ![Quick Settings Visual Studio](./assets/screenshots/quick-settings.png) |
 
 ---
 

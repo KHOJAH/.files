@@ -4,9 +4,19 @@ import "components"
 import "modules"
 
 ShellRoot {
-    Bar { id: mainBar; sharedColors: barPalette }
+    Bar {
+        id: mainBar
+        sharedColors: barPalette
+        onToggleIslandRequested: if (dynamicIsland.hasPlayer) dynamicIsland.expanded = !dynamicIsland.expanded
+    }
 
-    NowPlayingCard { colors: barPalette; hovered: mainBar.musicHover }
+    DynamicIsland {
+        id: dynamicIsland
+        colors: barPalette
+        barVisible: mainBar.fullBarVisible
+        ntfy: mainBar.ntfyRef
+        clockWin: mainBar.clockWinRef
+    }
 
     PowerMenu { colors: barPalette }
     AppLauncher { colors: barPalette }

@@ -82,7 +82,8 @@ Item {
 
         onNotification: (notification) => {
             root.addToArchive(notification)
-            if (!root.dnd) root.popToast(notification)
+            // Dynamic Island handles normal notification peeks; keep corner toasts for Critical alerts only
+            if (!root.dnd && notification.urgency === NotificationUrgency.Critical) root.popToast(notification)
         }
     }
 

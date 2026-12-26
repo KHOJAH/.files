@@ -25,8 +25,10 @@ PanelWindow {
     property var sharedColors
     readonly property var colors: sharedColors
     property alias leftItems: leftRow.children
-    property alias centerItems: islandRow.children
     property alias rightItems: rightRow.children
+    readonly property alias ntfyRef: ntfy
+    readonly property alias clockWinRef: clockWin
+    signal toggleIslandRequested()
 
     NotificationCenter { id: ntfy; colors: bar.colors }
 
@@ -43,27 +45,17 @@ PanelWindow {
     KeybindsPanel { id: keybindsPanel; colors: bar.colors }
     DriveHealth { id: driveHealth; colors: bar.colors }
     WatchCatPanel { id: watchCat; colors: bar.colors }
-    MediaOsd { id: mediaOsd; colors: bar.colors }
+    // Volume/mute OSD is now handled exclusively by DynamicIsland.qml (no double pop-ups)
 
     // full bar toggle — hides bar and releases exclusion for full screen
     property bool fullBarVisible: true
     // bar sides toggle — leaves middle island
     property bool barsVisible: true
-    // center style — SUPER ALT SPACE flips Dynamic Island against the trapezoid tab
-    property bool dynamicIsland: true
-    // island hover swells the NowPlaying glass card; the linger timer keeps it from
-    // flickering when the cursor cuts the corner between island and card
-    property bool musicHover: false
-    Timer {
-        id: musicLinger
-        interval: 250
-        onTriggered: bar.musicHover = false
-    }
     IpcHandler {
         target: "bar"
         function toggle(): void { bar.fullBarVisible = !bar.fullBarVisible }
         function toggleSides(): void { bar.barsVisible = !bar.barsVisible }
-        function toggleIsland(): void { bar.dynamicIsland = !bar.dynamicIsland }
+        function toggleIsland(): void { bar.toggleIslandRequested() }
     }
 
     Item {
@@ -80,118 +72,11 @@ PanelWindow {
             opacity: bar.barsVisible ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
             transform: Translate { x: bar.barsVisible ? 0 : -40; Behavior on x { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } } }
-            ArchLogo { colors: bar.colors }
+            ArchLogo { visible: false; colors: bar.colors }
             Workspaces { colors: bar.colors }
         }
 
-        Item {
-            id: island
-            anchors { top: parent.top; horizontalCenter: parent.horizontalCenter }
-            anchors.topMargin: bar.dynamicIsland ? 5 : 0
-            width: islandRow.implicitWidth + (bar.dynamicIsland ? 24 : 34)
-            height: bar.dynamicIsland ? 34 : 46
-            Behavior on anchors.topMargin { NumberAnimation { duration: 320; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
-            Behavior on height { NumberAnimation { duration: 320; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
-            // trapezoid geometry shared by fill + border — fixed rounding
-            readonly property real inset: 14         // horizontal inset of bottom edge
-            readonly property real cr: 10            // corner radius — reverted from 16, 16 was too bulbous with inset 20
-            Behavior on width { NumberAnimation { duration: 380; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
-
-            // Dynamic-Island capsule: refined frosted glass with subtle hairline border
-            Rectangle {
-                opacity: bar.dynamicIsland ? 1 : 0
-                Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
-                anchors.fill: parent
-                radius: height / 2
-                color: colors.alpha(colors.background, 0.78)
-                border.width: 1
-                border.color: bar.musicHover ? colors.alpha(colors.primary, 0.42) : colors.alpha(colors.outline, 0.22)
-                Behavior on border.color { ColorAnimation { duration: 180 } }
-            }
-
-            // trapezoid tab (\_____/) for the classic look
-            Shape {
-                opacity: bar.dynamicIsland ? 0 : 1
-                Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
-                anchors.fill: parent
-                antialiasing: true
-                ShapePath {
-                    fillColor: colors.alpha(colors.surface, 0.60)
-                    strokeColor: "transparent"
-                    strokeWidth: 0
-                    startX: 0; startY: 0
-                    PathLine { x: island.width; y: 0 }
-                    PathLine { x: island.width - island.inset; y: island.height - island.cr }
-                    PathQuad { controlX: island.width - island.inset; controlY: island.height; x: island.width - island.inset - island.cr; y: island.height }
-                    PathLine { x: island.inset + island.cr; y: island.height }
-                    PathQuad { controlX: island.inset; controlY: island.height; x: island.inset; y: island.height - island.cr }
-                }
-                // hairline border — three visible edges only, never across the screen top;
-                // protruding bottom angles get the same rounded corners as the fill
-                ShapePath {
-                    fillColor: "transparent"
-                    strokeColor: colors.alpha(colors.primary, 0.28)
-                    strokeWidth: 1
-                    startX: 0.5; startY: 0
-                    PathLine { x: island.inset; y: island.height - island.cr }
-                    PathQuad { controlX: island.inset; controlY: island.height - 0.5; x: island.inset + island.cr; y: island.height - 0.5 }
-                    PathLine { x: island.width - island.inset - island.cr; y: island.height - 0.5 }
-                    PathQuad { controlX: island.width - island.inset; controlY: island.height - 0.5; x: island.width - island.inset; y: island.height - island.cr }
-                    PathLine { x: island.width - 0.5; y: 0 }
-                }
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.RightButton
-                onClicked: (mouse) => {
-                    if (mouse.button === Qt.RightButton) bar.dynamicIsland = !bar.dynamicIsland
-                }
-            }
-
-            RowLayout {
-                id: islandRow
-                anchors.centerIn: parent
-                anchors.verticalCenterOffset: bar.dynamicIsland ? 0 : -1
-                Behavior on anchors.verticalCenterOffset { NumberAnimation { duration: 220; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
-                spacing: 10
-                // clock left
-                Clock {
-                    id: clockItem
-                    colors: bar.colors
-                    onPinRequested: clockWin.open = !clockWin.open
-                }
-                Rectangle {
-                    width: 1; height: 14
-                    color: colors.alpha(colors.outline, 0.24)
-                    Layout.alignment: Qt.AlignVCenter
-                }
-                // Adaptive NowPlaying — collapses cleanly when nothing is playing
-                NowPlaying {
-                    id: nowPlaying
-                    colors: bar.colors
-                    visible: hasPlayer
-                    Layout.alignment: Qt.AlignVCenter
-                    onHoverChanged: function(h) {
-                        if (h) { musicLinger.stop(); bar.musicHover = true }
-                        else musicLinger.restart()
-                    }
-                }
-                Rectangle {
-                    visible: nowPlaying.hasPlayer
-                    width: 1; height: 14
-                    color: colors.alpha(colors.outline, 0.24)
-                    Layout.alignment: Qt.AlignVCenter
-                }
-                // bell right
-                BellButton {
-                    colors: bar.colors
-                    historyCount: ntfy.historyCount
-                    panelOpen: ntfy.panelOpen
-                    onToggleRequested: ntfy.togglePanel()
-                }
-            }
-        }
+        // Center Dynamic Island now lives in modules/DynamicIsland.qml as a single morphing Overlay surface.
 
         RowLayout {
             id: rightRow

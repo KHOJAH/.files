@@ -70,7 +70,7 @@ Toggle every flagship visual option in 1 click with live persistence — no conf
 - **Top Bar Style:** `3-Island Capsules` ⇄ `Full macOS Strip`
 - **Dock Icons:** `Monochrome` ⇄ `Full Color` + **App Icon Theme** (`Papercraft` / `Arcade` / `Original`)
 - **Notch Audio Equalizer:** `Cava Live EQ` ON ⇄ OFF
-- **Game Mode (Max 144Hz FPS)**, **Frosted Blur**, **Window Gaps**, **Night Light Warmth**, **Ghostty Glass Opacity**, **Power Profile**, and **1-Click GitHub Dotfiles Sync**.
+- **Power Profiles (`Performance` default / `Balanced` / `Power Saver`)**, **Frosted Blur**, **Window Gaps**, **Night Light Warmth**, **Ghostty Glass Opacity**, and **1-Click GitHub Dotfiles Sync**.
 
 ---
 

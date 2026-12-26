@@ -80,10 +80,9 @@ PanelWindow {
 
     readonly property var systemActions: [
         { name: "App Volume Mixer",        sub: "Per-app & per-tab volume sliders",      icon: "󰺢", kw: "volume mixer audio app tab sound mute",       cmd: ["quickshell", "-p", qsPath, "ipc", "call", "mixer", "toggle"] },
-        { name: "Quick Settings",          sub: "Audio, power, Game Mode, sizing & sync",  icon: "󰒓", kw: "settings audio volume power dock blur gaps",  cmd: ["quickshell", "-p", qsPath, "ipc", "call", "settings", "toggle"] },
+        { name: "Quick Settings",          sub: "Audio, power profiles, appearance & sync", icon: "󰒓", kw: "settings audio volume power dock blur gaps",  cmd: ["quickshell", "-p", qsPath, "ipc", "call", "settings", "toggle"] },
         { name: "Control Center",          sub: "Music, weather, toggles & visualizer",    icon: "󰕮", kw: "control center wifi bluetooth dock",          cmd: ["quickshell", "-p", qsPath, "ipc", "call", "controlcenter", "toggle"] },
         { name: "Capture Bar",             sub: "Screenshot, OCR text, color picker, rec", icon: "󰩭", kw: "screenshot capture ocr record color picker",  cmd: ["quickshell", "-p", qsPath, "ipc", "call", "capture", "toggle"] },
-        { name: "Toggle Game Mode",        sub: "Max 144Hz FPS — pause/restore glass",     icon: "󰊗", kw: "game mode fps performance blur animations",   cmd: ["python3", qsScript, "toggle-gamemode"] },
         { name: "Toggle Floating Dock",    sub: "Enable or disable bottom auto-hide dock", icon: "󰘔", kw: "dock bar bottom panel hide show",             cmd: ["quickshell", "-p", qsPath, "ipc", "call", "dock", "toggleEnabled"] },
         { name: "Toggle Top Bar",          sub: "Hide or show top status bar",             icon: "󰖲", kw: "top bar hide show fullscreen focus",          cmd: ["quickshell", "-p", qsPath, "ipc", "call", "bar", "toggle"] },
         { name: "Toggle Island Style",     sub: "Switch Dynamic Island ⇄ Trapezoid",       icon: "󰔎", kw: "island trapezoid bar style",                  cmd: ["quickshell", "-p", qsPath, "ipc", "call", "bar", "toggleIsland"] },

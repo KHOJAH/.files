@@ -1,55 +1,26 @@
 import Quickshell
-import Quickshell.Io
 import QtQuick
 
-// SettingsButton — Top-bar Quick Settings & live Game Mode indicator pill.
-// Left-click: open Quick Settings (Super+S). Right-click: toggle Game Mode.
+// SettingsButton — Clean top-bar Quick Settings trigger (SUPER + S).
 Item {
     id: root
     property var colors
-    property bool gameMode: false
 
-    implicitWidth: root.gameMode ? (gmLabel.implicitWidth + 14) : 24
+    implicitWidth: 24
     implicitHeight: 22
-
-    Process {
-        id: gmCheck
-        command: ["sh", "-c", "[ -f /tmp/qs-gamemode ] && echo 1 || echo 0"]
-        stdout: StdioCollector {
-            waitForEnd: true
-            onStreamFinished: root.gameMode = (text.trim() === "1")
-        }
-    }
-
-    Timer {
-        interval: 5000
-        running: true
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: if (!gmCheck.running) gmCheck.running = true
-    }
-
-    Timer {
-        id: refreshSoon
-        interval: 250
-        onTriggered: if (!gmCheck.running) gmCheck.running = true
-    }
 
     Rectangle {
         anchors.fill: parent
         radius: 7
-        color: root.gameMode
-            ? colors.alpha(colors.error, ma.containsMouse ? 0.30 : 0.20)
-            : (ma.containsMouse ? colors.alpha(colors.foreground, 0.12) : "transparent")
+        color: ma.containsMouse ? colors.alpha(colors.foreground, 0.12) : "transparent"
         Behavior on color { ColorAnimation { duration: 140 } }
 
         Text {
-            id: gmLabel
             anchors.centerIn: parent
-            text: root.gameMode ? "󰊗 GAME" : "󰒓"
-            color: root.gameMode ? colors.error : (ma.containsMouse ? colors.primary : colors.foreground)
+            text: "󰒓"
+            color: ma.containsMouse ? colors.primary : colors.foreground
             font.family: colors.fontSans
-            font.pixelSize: root.gameMode ? 10 : 13
+            font.pixelSize: 13
             font.weight: Font.Bold
         }
 
@@ -57,16 +28,8 @@ Item {
             id: ma
             anchors.fill: parent
             hoverEnabled: true
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
             cursorShape: Qt.PointingHandCursor
-            onClicked: function(mouse) {
-                if (mouse.button === Qt.RightButton) {
-                    Quickshell.execDetached(["python3", Quickshell.env("HOME") + "/.config/quickshell/scripts/quick-settings.py", "toggle-gamemode"])
-                    refreshSoon.restart()
-                } else {
-                    Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "settings", "toggle"])
-                }
-            }
+            onClicked: Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "settings", "toggle"])
         }
     }
 }

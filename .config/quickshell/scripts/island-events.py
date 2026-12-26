@@ -10,7 +10,8 @@ Events emitted:
   {"type":"keymap","lang":"EN"|"AR"}
   {"type":"bt","connected":bool,"name":str,"battery":int,"icon":str,"init":bool}
   {"type":"recording","active":bool}
-  {"type":"toggle","kind":"gamemode"|"nightlight"|"awake","active":bool,"init":bool}
+  {"type":"toggle","kind":"nightlight"|"awake","active":bool,"init":bool}
+  {"type":"power","profile":"performance"|"balanced"|"power-saver","init":bool}
 """
 
 import ctypes
@@ -300,7 +301,7 @@ def watch_bluetooth():
         time.sleep(2)
 
 
-# ── 5. Lightweight state watcher (screen recording, Game Mode, Night Light, Stay Awake) ──
+# ── 5. Lightweight state watcher (screen recording, Power Profile, Night Light, Stay Awake) ──
 def is_proc_running(names) -> bool:
     for n in names:
         rc, _ = run_cmd(["pgrep", "-x", n], timeout=1)
@@ -324,14 +325,19 @@ def get_awake_on() -> bool:
     return os.path.exists(os.path.expanduser("~/.local/state/omarchy/indicators/stay-awake"))
 
 
+def get_power_profile() -> str:
+    rc, out = run_cmd(["powerprofilesctl", "get"], timeout=2)
+    return out.strip() if rc == 0 and out.strip() else "performance"
+
+
 def watch_system_flags():
     last_rec = is_proc_running(["gpu-screen-recorder", "wf-recorder"])
-    last_gm = os.path.exists("/tmp/qs-gamemode")
+    last_pp = get_power_profile()
     last_nl = get_nightlight_on()
     last_awake = get_awake_on()
 
     emit({"type": "recording", "active": last_rec})
-    emit({"type": "toggle", "kind": "gamemode", "active": last_gm, "init": True})
+    emit({"type": "power", "profile": last_pp, "init": True})
     emit({"type": "toggle", "kind": "nightlight", "active": last_nl, "init": True})
     emit({"type": "toggle", "kind": "awake", "active": last_awake, "init": True})
 
@@ -344,10 +350,10 @@ def watch_system_flags():
             last_rec = rec
             emit({"type": "recording", "active": rec})
 
-        gm = os.path.exists("/tmp/qs-gamemode")
-        if gm != last_gm:
-            last_gm = gm
-            emit({"type": "toggle", "kind": "gamemode", "active": gm, "init": False})
+        pp = get_power_profile()
+        if pp != last_pp:
+            last_pp = pp
+            emit({"type": "power", "profile": pp, "init": False})
 
         nl = get_nightlight_on()
         if nl != last_nl:

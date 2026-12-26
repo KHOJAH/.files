@@ -389,7 +389,7 @@ echo -e "${GREEN}${BOLD}  Your Flagship Arch + Hyprland Desktop Environment is r
 echo ""
 echo -e "  Quick tips:"
 echo -e "    ${CYAN}• Dynamic Island CLI:${RESET}   island run cargo build  |  island progress \"Sync\" 75  |  island timer 25"
-echo -e "    ${CYAN}• Quick Settings:${RESET}       SUPER + S  (1-click bar style, monochrome dock, icon pack, Cava EQ, Game Mode)"
+echo -e "    ${CYAN}• Quick Settings:${RESET}       SUPER + S  (1-click bar style, monochrome dock, icon pack, Cava EQ, power profiles)"
 echo -e "    ${CYAN}• Mission Control:${RESET}      SUPER + SHIFT + O  (3×3 workspace overview with type-to-filter & drag-swap)"
 echo -e "    ${CYAN}• App Launcher:${RESET}         ALT + SPACE  |  Theme & Wallpaper: SUPER + T  |  Wallshelf: SUPER + SHIFT + W"
 echo -e "    ${CYAN}• Change Wallpaper:${RESET}     set-wallpaper <image>  (144Hz awww radial crossfade + live Matugen palette)"

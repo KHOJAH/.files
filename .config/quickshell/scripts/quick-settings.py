@@ -10,7 +10,6 @@ import sys
 HOME = os.path.expanduser("~")
 GHOSTTY_CONF = os.path.join(HOME, ".config/ghostty/config")
 NIGHTLIGHT_FILE = "/tmp/hyprsunset-temp"
-GAMEMODE_FLAG = "/tmp/qs-gamemode"
 
 
 def run(cmd, timeout=5):
@@ -138,7 +137,7 @@ def get_nightlight():
 def probe():
     vol, muted, sinks = get_audio()
     rc_pp, pp, _ = run(["powerprofilesctl", "get"])
-    power_profile = pp if rc_pp == 0 and pp else "balanced"
+    power_profile = pp if rc_pp == 0 and pp else "performance"
 
     stay_awake = False
     rc_id, out_id, _ = run(["omarchy", "toggle", "idle", "status"])
@@ -154,7 +153,6 @@ def probe():
     gaps_on = str(gaps_raw).strip() not in ("0", "0 0 0 0")
     rc_lay, out_lay, _ = run(["omarchy", "hyprland", "workspace", "layout", "default"])
     layout = out_lay.strip() if rc_lay == 0 and out_lay.strip() in ("dwindle", "scrolling", "floating") else str(get_hypr_opt("general:layout", "str", "dwindle") or "dwindle")
-    game_mode = os.path.exists(GAMEMODE_FLAG) or (not blur and not anims)
 
     nl_on, nl_temp = get_nightlight()
     opacity, font_size = get_ghostty()
@@ -210,7 +208,6 @@ def probe():
         "blur": blur,
         "animations": anims,
         "gapsOn": gaps_on,
-        "gameMode": game_mode,
         "dockEnabled": dock_enabled,
         "dockMono": dock_mono,
         "barStyle": bar_style,
@@ -263,28 +260,6 @@ def set_nightlight(temp):
         start_new_session=True,
     )
     print(f"Night Light {temp}K")
-
-
-def toggle_gamemode():
-    if os.path.exists(GAMEMODE_FLAG):
-        try:
-            os.remove(GAMEMODE_FLAG)
-        except FileNotFoundError:
-            pass
-        run(["hyprctl", "reload"])
-        print("Game Mode OFF — Glass & 144Hz animations restored")
-    else:
-        with open(GAMEMODE_FLAG, "w", encoding="utf-8") as f:
-            f.write("1")
-        lua = (
-            "hl.config({"
-            " animations = { enabled = false },"
-            " decoration = { blur = { enabled = false }, shadow = { enabled = false }, dim_inactive = false, rounding = 0 },"
-            " general = { gaps_in = 0, gaps_out = 0 }"
-            " })"
-        )
-        run(["hyprctl", "eval", lua])
-        print("Game Mode ON — Max FPS (effects disabled)")
 
 
 def toggle_blur():
@@ -379,16 +354,16 @@ def main():
         run(["wpctl", "set-default", str(int(args[1]))])
         print("Switched audio output")
     elif cmd == "set-power" and len(args) > 1:
-        run(["powerprofilesctl", "set", args[1]])
-        print(f"Power: {args[1]}")
+        prof = args[1]
+        run(["powerprofilesctl", "set", prof])
+        run(["omarchy", "powerprofiles", "set", "ac", prof])
+        print(f"Power profile: {prof}")
     elif cmd == "toggle-awake":
         run(["omarchy", "toggle", "idle", "toggle"])
         print("Toggled Stay Awake")
     elif cmd == "switch-keymap":
         run(["hyprctl", "switchxkblayout", "all", "next"])
         print(f"Keyboard: {get_keymap()}")
-    elif cmd == "toggle-gamemode":
-        toggle_gamemode()
     elif cmd == "toggle-blur":
         toggle_blur()
     elif cmd == "toggle-gaps":

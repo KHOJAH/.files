@@ -20,7 +20,7 @@ import Qt5Compat.GraphicalEffects
 //   - Volume / Mute (live animated fill bar) · Mic Mute / Unmute
 //   - Keyboard layout (EN <-> AR) · Bluetooth Connect / Disconnect + live battery badge
 //   - Wi-Fi Connected / Disconnected · Incoming Notifications (click -> Notification Center)
-//   - System toggles (DND, Game Mode, Stay Awake, Night Light) · Focus Timer completion alert
+//   - System toggles (Power Profile, DND, Stay Awake, Night Light) · Focus Timer completion alert
 //
 // Expanded Notch (hover anytime — Media & Focus Timer):
 //   - Media: 1:1 square album cover (128x128), multi-player ‹ › switcher, full title/artist,
@@ -290,10 +290,15 @@ PanelWindow {
                     } else if (ev.type === "recording") {
                         root.screenRecording = !!ev.active
                         if (ev.active) root.recSeconds = 0
+                    } else if (ev.type === "power") {
+                        if (!ev.init) {
+                            var p = ev.profile || "performance"
+                            var pIcon = p === "performance" ? "󰓅" : (p === "power-saver" ? "󰌪" : "󰾅")
+                            var pLabel = p === "performance" ? "Performance Mode" : (p === "power-saver" ? "Power Saver" : "Balanced Mode")
+                            root.triggerOsd("power", pIcon, pLabel, 0, false, 1700)
+                        }
                     } else if (ev.type === "toggle") {
-                        if (ev.kind === "gamemode") {
-                            if (!ev.init) root.triggerOsd("toggle", "󰊗", ev.active ? "Game Mode ON" : "Game Mode OFF", 0, ev.active, 1700)
-                        } else if (ev.kind === "nightlight") {
+                        if (ev.kind === "nightlight") {
                             if (!ev.init) root.triggerOsd("toggle", "󰖔", ev.active ? "Night Light ON" : "Night Light OFF", 0, false, 1600)
                         } else if (ev.kind === "awake") {
                             if (!ev.init) root.triggerOsd("toggle", "󰅶", ev.active ? "Stay Awake ON" : "Stay Awake OFF", 0, false, 1600)

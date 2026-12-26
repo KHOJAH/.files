@@ -5,8 +5,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 
-// QuickSettings — Sleek frosted-glass hub for everyday audio, power, look,
-// game mode, sizing, layout, and dotfiles maintenance. Trigger: SUPER + S.
+// QuickSettings — Sleek frosted-glass hub for everyday audio, power profiles,
+// appearance, sizing, layout, and dotfiles maintenance. Trigger: SUPER + S.
 PanelWindow {
     id: root
     property var colors
@@ -19,12 +19,11 @@ PanelWindow {
     property int volume: 50
     property bool muted: false
     property var sinks: []
-    property string powerProfile: "balanced"
+    property string powerProfile: "performance"
     property bool stayAwake: false
     property string keymap: "EN"
     property bool blurOn: true
     property bool gapsOn: true
-    property bool gameMode: false
     property bool dockEnabled: true
     property bool dockMono: true
     property string barStyle: "capsules"
@@ -94,12 +93,11 @@ PanelWindow {
                     root.volume = d.volume !== undefined ? d.volume : 50
                     root.muted = !!d.muted
                     root.sinks = d.sinks || []
-                    root.powerProfile = d.powerProfile || "balanced"
+                    root.powerProfile = d.powerProfile || "performance"
                     root.stayAwake = !!d.stayAwake
                     root.keymap = d.keymap || "EN"
                     root.blurOn = d.blur !== false
                     root.gapsOn = d.gapsOn !== false
-                    root.gameMode = !!d.gameMode
                     root.dockEnabled = d.dockEnabled !== false
                     root.dockMono = d.dockMono !== false
                     root.barStyle = d.barStyle || "capsules"
@@ -318,7 +316,7 @@ PanelWindow {
         id: cardFocus
         anchors.centerIn: parent
         width: 790
-        height: 700
+        height: 640
         radius: 22
         color: colors.alpha(colors.background, 0.90)
         border.width: 1
@@ -414,7 +412,7 @@ PanelWindow {
                     Repeater {
                         model: [
                             { icon: "󰕾", label: "System & Audio" },
-                            { icon: "󰔎", label: "Look & Game" },
+                            { icon: "󰔎", label: "Appearance" },
                             { icon: "󰛖", label: "Sizing & Layout" },
                             { icon: "󰑐", label: "Care & Sync" }
                         ]
@@ -633,20 +631,10 @@ PanelWindow {
                 }
 
                 // ═══════════════════════════════════════════════
-                // TAB 1: LOOK & GAME MODE
+                // TAB 1: APPEARANCE & STUDIO
                 // ═══════════════════════════════════════════════
                 ColumnLayout {
-                    spacing: 10
-
-                    // Hero Game Mode toggle
-                    ToggleTile {
-                        icon: "󰊗"
-                        title: "Game Mode (Max 144Hz FPS)"
-                        subtitle: root.gameMode ? "Active — blur, shadows, gaps & animations paused" : "Off — full frosted glass & silky 144Hz animations"
-                        active: root.gameMode
-                        accentDanger: true
-                        onClicked: root.runAction(["toggle-gamemode"])
-                    }
+                    spacing: 12
 
                     // Visual switches row
                     GridLayout {

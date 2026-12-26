@@ -72,7 +72,6 @@ PanelWindow {
             opacity: bar.barsVisible ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
             transform: Translate { x: bar.barsVisible ? 0 : -40; Behavior on x { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } } }
-            ArchLogo { visible: false; colors: bar.colors }
             Workspaces { colors: bar.colors }
         }
 

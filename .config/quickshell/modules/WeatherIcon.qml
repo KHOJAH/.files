@@ -1,64 +1,52 @@
 import Quickshell
 import QtQuick
-import QtQuick.Effects
 
-// WeatherIcon — basmilius/meteocons artwork (static SVG) + QML "life" motion.
-// Meteocons' own animations are SMIL, which Qt's SVG renderer ignores, so we
-// play the static art and add movement in QML: drift, bob, pulse, rain jitter,
-// storm flicker.
+// WeatherIcon — Crisp vector Nerd Font weather artwork + smooth QML "life" motion
+// (drift, bob, pulse, snow flakes, rain jitter, storm flicker) with zero external SVG deps.
 // kind: "clear" | "partly" | "cloud" | "rain" | "snow" | "storm" | "fog"
 Item {
     id: root
 
     property string kind: "cloud"
     property bool animate: true
-    property color tint: "#9cc8ff"       // blend meticons artwork toward theme
-    property real tintStrength: 0.0       // 0 = original meticons colors; 0.25 ≈ subtle
+    property color tint: "#9cc8ff"
+    property real tintStrength: 0.0
 
-    readonly property string baseDir: Quickshell.env("HOME") + "/.config/quickshell/assets/meteocons/fill/"
-    property string iconSource: {
+    readonly property string glyph: {
         switch (kind) {
-        case "clear":  return baseDir + "clear-day.svg"
-        case "partly": return baseDir + "partly-cloudy-day.svg"
-        case "rain":   return baseDir + "overcast.svg"
-        case "snow":   return baseDir + "overcast.svg"
-        case "storm":  return baseDir + "thunderstorms.svg"
-        case "fog":    return baseDir + "fog.svg"
-        default:       return baseDir + "overcast.svg"
+        case "clear":  return "󰖙"
+        case "partly": return "󰖕"
+        case "rain":   return "󰖗"
+        case "snow":   return "󰖘"
+        case "storm":  return "󰖓"
+        case "fog":    return "󰖑"
+        default:       return "󰖐"
         }
     }
 
-    // everything that moves is nested so per-kind motion can't collide
-    // with the shared float (one animation per property target)
+    readonly property color glyphColor: {
+        if (root.tintStrength > 0.3) return root.tint
+        switch (kind) {
+        case "clear":  return "#ffd166"
+        case "partly": return "#ffe08a"
+        case "rain":   return "#7cc6fe"
+        case "snow":   return "#d8f0ff"
+        case "storm":  return "#c3a6ff"
+        case "fog":    return "#b8c7d9"
+        default:       return root.tint
+        }
+    }
+
     Item {
         id: mover
         anchors.fill: parent
 
-        Image {
-            id: art
+        Text {
             anchors.centerIn: parent
-            width: parent.width
-            height: parent.height
-            source: root.iconSource
-            fillMode: Image.PreserveAspectFit
-            asynchronous: true
-            mipmap: true
-            smooth: true
-            sourceSize: Qt.size(512, 512)
-            visible: status === Image.Ready
-            layer.enabled: root.tintStrength > 0
-            layer.effect: MultiEffect {
-                saturation: 0.55
-                colorization: root.tintStrength
-                colorizationColor: root.tint
-            }
-        }
-        // loading placeholder so the tile never flashes empty
-        Rectangle {
-            anchors.centerIn: parent
-            width: parent.width * 0.5; height: parent.width * 0.5; radius: width / 2
-            color: Qt.rgba(0.55, 0.8, 1, 0.3)
-            opacity: art.status === Image.Ready ? 0 : 1
+            text: root.glyph
+            color: root.glyphColor
+            font.pixelSize: Math.max(16, Math.round(Math.min(parent.width, parent.height) * 0.78))
+            renderType: Text.NativeRendering
         }
 
         // ── snow — slow flake overlay on top of the cloud art ──

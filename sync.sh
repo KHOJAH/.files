@@ -73,6 +73,13 @@ if [ -f "$CONFIG_SRC/omarchy/hooks/post-update.d/keep-custom-shell.sh" ]; then
           "$REPO_DIR/.config/omarchy/hooks/post-update.d/keep-custom-shell.sh"
 fi
 
+# 2c. Sync Voxtype config (keeps standalone OSD disabled so Mac Notch owns dictation UI)
+if [ -f "$CONFIG_SRC/voxtype/config.toml" ]; then
+    info "Syncing Voxtype config..."
+    mkdir -p "$REPO_DIR/.config/voxtype"
+    cp -f "$CONFIG_SRC/voxtype/config.toml" "$REPO_DIR/.config/voxtype/config.toml"
+fi
+
 # 3. Ensure wallpapers are real files (dereference any symlinks)
 if [ -d "$REPO_DIR/wallpapers" ]; then
     for f in "$REPO_DIR/wallpapers/"*; do

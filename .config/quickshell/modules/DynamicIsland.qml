@@ -111,6 +111,7 @@ PanelWindow {
     // ── Live Activity States (from island-events.py) ─────────────────────────
     property string voxState: "idle"
     readonly property bool voxActive: voxState === "recording" || voxState === "streaming" || voxState === "transcribing"
+    property int voxSeconds: 0
 
     property bool screenRecording: false
     property int recSeconds: 0
@@ -163,13 +164,14 @@ PanelWindow {
         onTriggered: if (!root.isHovered && !root.scrubbing) root.expanded = false
     }
 
-    // 1s tick for screen recording elapsed + focus timer countdown
+    // 1s tick for screen recording elapsed, focus timer countdown, and voice dictation elapsed
     Timer {
         interval: 1000
-        running: root.screenRecording || root.timerRunning
+        running: root.screenRecording || root.timerRunning || (root.voxState === "recording" || root.voxState === "streaming")
         repeat: true
         onTriggered: {
             if (root.screenRecording) root.recSeconds++
+            if (root.voxState === "recording" || root.voxState === "streaming") root.voxSeconds++
             if (root.timerRunning) {
                 if (root.timerRemaining > 1) {
                     root.timerRemaining--
@@ -183,6 +185,7 @@ PanelWindow {
         }
     }
     onScreenRecordingChanged: if (!screenRecording) recSeconds = 0
+    onVoxStateChanged: if (voxState === "idle") voxSeconds = 0
 
     // Media progress ticker (only while Music tab is expanded)
     Timer {
@@ -560,7 +563,9 @@ PanelWindow {
                 }
 
                 Text {
-                    text: root.voxState === "transcribing" ? "Transcribing…" : "Listening…"
+                    text: root.voxState === "transcribing"
+                        ? "Transcribing…"
+                        : ("Listening · " + root.fmtTime(root.voxSeconds))
                     color: colors.foreground
                     font.family: colors.fontSans
                     font.pixelSize: 12

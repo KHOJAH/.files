@@ -64,7 +64,7 @@ FloatingWindow {
     }
     function libSave(){
         if(!libReady) return
-        saveProc.command = ["sh","-c","mkdir -p '"+Quickshell.env("HOME")+"/.local/state/quickshell' && echo '"+Qt.btoa(JSON.stringify({files: root.library}))+"' | base64 -d > '"+root.libPath+"'"]
+        saveProc.command = ["python3", "-c", "import os,sys; os.makedirs(os.path.dirname(sys.argv[1]), exist_ok=True); open(sys.argv[1],'w',encoding='utf-8').write(sys.argv[2])", root.libPath, JSON.stringify({files: root.library})]
         saveProc.running = true
     }
     function libEntry(path){

@@ -102,7 +102,7 @@ FloatingWindow {
         }
     }
     function cfgSave(){
-        saveProc.command = ["sh","-c","mkdir -p '"+Quickshell.env("HOME")+"/.config/quickshell' '"+root.cacheDir+"' && echo '"+Qt.btoa(JSON.stringify({cacheDir: root.cacheDir, linkDir: root.linkDir, resOverride: root.resOverride, fallbackMin: root.fallbackMin, resolution: root.resolution}))+"' | base64 -d > '"+root.cfgPath+"'"]
+        saveProc.command = ["python3", "-c", "import os,sys; os.makedirs(os.path.dirname(sys.argv[1]), exist_ok=True); os.makedirs(sys.argv[2], exist_ok=True); open(sys.argv[1],'w',encoding='utf-8').write(sys.argv[3])", root.cfgPath, root.cacheDir, JSON.stringify({cacheDir: root.cacheDir, linkDir: root.linkDir, resOverride: root.resOverride, fallbackMin: root.fallbackMin, resolution: root.resolution})]
         saveProc.running = true
     }
     Process { id: saveProc }

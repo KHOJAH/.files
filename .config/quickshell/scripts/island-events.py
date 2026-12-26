@@ -53,6 +53,13 @@ def run_cmd(cmd, timeout=3):
         return 1, ""
 
 
+def _die_with_parent():
+    try:
+        ctypes.CDLL("libc.so.6").prctl(1, signal.SIGTERM)
+    except Exception:
+        pass
+
+
 def spawn_reader(cmd):
     try:
         p = subprocess.Popen(
@@ -61,6 +68,7 @@ def spawn_reader(cmd):
             stderr=subprocess.DEVNULL,
             text=True,
             bufsize=1,
+            preexec_fn=_die_with_parent,
         )
         _children.append(p)
         return p
@@ -379,12 +387,9 @@ def enforce_singleton():
 
 
 def main():
+    init_ppid = os.getppid()
     enforce_singleton()
-    # Ask the Linux kernel to send SIGTERM the instant parent quickshell exits (zero orphans ever)
-    try:
-        ctypes.CDLL("libc.so.6").prctl(1, signal.SIGTERM)
-    except Exception:
-        pass
+    _die_with_parent()
     signal.signal(signal.SIGTERM, cleanup)
     signal.signal(signal.SIGINT, cleanup)
 
@@ -400,6 +405,8 @@ def main():
 
     try:
         while not _stop.is_set():
+            if os.getppid() != init_ppid:
+                break
             time.sleep(1)
     except KeyboardInterrupt:
         pass

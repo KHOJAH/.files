@@ -186,11 +186,12 @@ FloatingWindow {
 
     Process {
         id: listProc
-        command: [root.daemon, "devices"]
+        command: ["sh", "-c", "[ -x \"$1\" ] && exec \"$1\" devices || printf '__NO_DAEMON__'", "--", root.daemon]
         stdout: StdioCollector {
             waitForEnd: true
             onStreamFinished: {
                 root.busy = false
+                if (text.trim() === "__NO_DAEMON__") return
                 var found = []
                 try { found = JSON.parse(text) } catch (e) {}
                 if (found.length > 0) {

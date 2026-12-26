@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Per-app PipeWire/PulseAudio volume mixer + persistent preset enforcer for VolumeMixer.qml."""
+import ctypes
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 
@@ -240,12 +242,42 @@ def apply_preset_to_streams(key, vol=None, muted=None):
 
 def watch_daemon():
     """Event-driven daemon: applies saved app-volumes.json whenever a new audio stream spawns."""
+    runtime_dir = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    pid_file = os.path.join(runtime_dir, "qs-volume-mixer.pid")
+    try:
+        if os.path.exists(pid_file):
+            old_pid = int(open(pid_file, "r").read().strip())
+            if old_pid > 1 and old_pid != os.getpid():
+                os.kill(old_pid, signal.SIGTERM)
+    except Exception:
+        pass
+    try:
+        with open(pid_file, "w") as f:
+            f.write(str(os.getpid()))
+    except Exception:
+        pass
+
+    try:
+        ctypes.CDLL("libc.so.6").prctl(1, signal.SIGTERM)
+    except Exception:
+        pass
+
     proc = subprocess.Popen(
         ["pactl", "subscribe"],
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
         text=True,
     )
+
+    def _cleanup(*_):
+        try:
+            proc.terminate()
+        except Exception:
+            pass
+        os._exit(0)
+
+    signal.signal(signal.SIGTERM, _cleanup)
+    signal.signal(signal.SIGINT, _cleanup)
     if not proc.stdout:
         return
     for line in proc.stdout:

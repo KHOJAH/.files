@@ -3,23 +3,27 @@ import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
+import Qt5Compat.GraphicalEffects
 
-// FloatingDock — Auto-hide Matugen frosted-glass dock along the bottom edge.
-// Uses HoverHandler so moving across icons and gaps NEVER triggers premature hide.
-// Toggleable ON/OFF from Control Center (Super+C) or Quick Settings (Super+S).
+// FloatingDock — Auto-hide Matugen frosted-glass dock for currently open apps only.
+// Starts completely empty (no pinned apps, no OS buttons).
+// Resolves icons from Omarchy's active icon theme (~/.local/state/omarchy/current/icons/)
+// first for a unified look across all apps, falling back to system icons.
 PanelWindow {
     id: root
     property var colors
     property bool dockEnabled: true
     property bool revealed: false
-    property var runningClasses: ({})
+    property var openApps: []
+    property var themedIcons: ({})
 
     readonly property bool isPointerInside: hoverZoneHandler.hovered || dockPillHandler.hovered
+    readonly property bool hasApps: root.openApps.length > 0
 
     anchors { bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
-    visible: root.dockEnabled
+    visible: root.dockEnabled && root.hasApps
     implicitHeight: root.revealed ? 124 : 12
     WlrLayershell.namespace: "qs-dock"
     WlrLayershell.layer: WlrLayer.Overlay
@@ -47,7 +51,10 @@ PanelWindow {
         }
     }
 
-    Component.onCompleted: stateLoader.running = true
+    Component.onCompleted: {
+        stateLoader.running = true
+        themeIconsProc.running = true
+    }
 
     Process {
         id: stateLoader
@@ -61,6 +68,131 @@ PanelWindow {
         }
     }
 
+    // Index Omarchy's active icon theme (~/.local/state/omarchy/current/icons/)
+    // so every app uses the unified icon theme (Papercraft / Arcade / Original / custom).
+    Process {
+        id: themeIconsProc
+        command: ["sh", "-c", "ls -1 ~/.local/state/omarchy/current/icons 2>/dev/null"]
+        stdout: StdioCollector {
+            waitForEnd: true
+            onStreamFinished: {
+                var dir = Quickshell.env("HOME") + "/.local/state/omarchy/current/icons/"
+                var map = {}
+                var lines = text.split("\n")
+                for (var i = 0; i < lines.length; i++) {
+                    var fname = lines[i].trim()
+                    if (!fname) continue
+                    var dot = fname.lastIndexOf(".")
+                    if (dot <= 0) continue
+                    var base = fname.slice(0, dot).toLowerCase()
+                    var full = "file://" + dir + fname
+                    // Prefer .svg over raster if both exist
+                    if (!map[base] || fname.toLowerCase().endsWith(".svg")) {
+                        map[base] = full
+                    }
+                }
+                root.themedIcons = map
+                if (!clientsProc.running) clientsProc.running = true
+            }
+        }
+    }
+
+    // Event-driven window open/close watcher via Hyprland socket2 (0% idle CPU)
+    Process {
+        id: windowEventProc
+        running: true
+        command: ["socat", "-U", "-", "UNIX-CONNECT:" + Quickshell.env("XDG_RUNTIME_DIR") + "/hypr/" + Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") + "/.socket2.sock"]
+        stdout: SplitParser {
+            onRead: function(line) {
+                if (line.indexOf("openwindow>>") === 0 || line.indexOf("closewindow>>") === 0 || line.indexOf("activewindow>>") === 0) {
+                    refreshClientsTimer.restart()
+                }
+            }
+        }
+    }
+
+    Timer {
+        id: refreshClientsTimer
+        interval: 120
+        onTriggered: if (!clientsProc.running) clientsProc.running = true
+    }
+
+    function findThemedIcon(candidates) {
+        var map = root.themedIcons
+        for (var i = 0; i < candidates.length; i++) {
+            var c = (candidates[i] || "").toLowerCase().trim()
+            if (!c) continue
+            // Strip path & extension if candidate is a file path
+            var slash = c.lastIndexOf("/")
+            if (slash !== -1) c = c.slice(slash + 1)
+            c = c.replace(/\.(svg|png|webp|jpg|ico)$/i, "")
+            if (map[c]) return map[c]
+            if (map["omarchy-" + c]) return map["omarchy-" + c]
+            // Try last segment of reverse-DNS id (e.g. com.mitchellh.ghostty -> ghostty)
+            var parts = c.split(".")
+            if (parts.length > 1) {
+                var tail = parts[parts.length - 1]
+                if (map[tail]) return map[tail]
+                if (map["omarchy-" + tail]) return map["omarchy-" + tail]
+            }
+        }
+        return ""
+    }
+
+    function resolveIcon(ic, candidates) {
+        // 1. Unified Omarchy icon theme first
+        var themed = findThemedIcon(candidates)
+        if (themed) return themed
+        // 2. Direct file path or system icon theme fallback
+        if (!ic) return ""
+        if (ic.startsWith("file://")) return ic
+        if (ic.startsWith("/")) return "file://" + ic
+        return Quickshell.iconPath(ic, true) || Quickshell.iconPath(ic) || ""
+    }
+
+    function findDesktopEntry(cls, initialCls) {
+        var entries = DesktopEntries.applications.values
+        var needles = []
+        if (cls) needles.push(cls.toLowerCase())
+        if (initialCls && initialCls.toLowerCase() !== (cls || "").toLowerCase())
+            needles.push(initialCls.toLowerCase())
+
+        // 1. Exact match on startupClass or desktop id
+        for (var n = 0; n < needles.length; n++) {
+            var needle = needles[n]
+            for (var i = 0; i < entries.length; i++) {
+                var e = entries[i]
+                var sc = (e.startupClass || "").toLowerCase()
+                var eid = (e.id || "").toLowerCase()
+                if ((sc && sc === needle) || (eid && eid === needle)) return e
+            }
+        }
+
+        // 2. Partial match on id, startupClass, or name
+        for (var n2 = 0; n2 < needles.length; n2++) {
+            var needle2 = needles[n2]
+            var shortName = needle2.split(".").pop()
+            for (var j = 0; j < entries.length; j++) {
+                var e2 = entries[j]
+                if (!e2.icon) continue
+                var sc2 = (e2.startupClass || "").toLowerCase()
+                var eid2 = (e2.id || "").toLowerCase()
+                var nm2 = (e2.name || "").toLowerCase()
+                if (eid2.indexOf(needle2) !== -1 || sc2.indexOf(needle2) !== -1 ||
+                    nm2 === needle2 || (shortName.length >= 3 && (eid2 === shortName || nm2 === shortName))) {
+                    return e2
+                }
+            }
+        }
+
+        // 3. Quickshell's built-in heuristic lookup fallback
+        if (DesktopEntries.heuristicLookup) {
+            var h = DesktopEntries.heuristicLookup(cls) || (initialCls ? DesktopEntries.heuristicLookup(initialCls) : null)
+            if (h) return h
+        }
+        return null
+    }
+
     Process {
         id: clientsProc
         command: ["hyprctl", "clients", "-j"]
@@ -69,12 +201,33 @@ PanelWindow {
             onStreamFinished: {
                 try {
                     var list = JSON.parse(text)
-                    var map = {}
+                    var seen = {}
+                    var apps = []
                     for (var i = 0; i < list.length; i++) {
-                        var cls = (list[i].class || "").toLowerCase()
-                        if (cls) map[cls] = list[i].address
+                        var w = list[i]
+                        if (!w.mapped) continue
+                        var cls = w.class || w.initialClass || ""
+                        if (!cls) continue
+                        var low = cls.toLowerCase()
+                        if (seen[low]) continue
+                        seen[low] = true
+
+                        var entry = root.findDesktopEntry(cls, w.initialClass || "")
+                        var displayName = (entry && entry.name) ? entry.name : (cls.split(".").pop() || w.title || cls)
+                        var iconName = (entry && entry.icon) ? entry.icon : low
+                        var candidates = [iconName, cls, w.initialClass || "", entry ? entry.id : "", displayName]
+                        var iconSource = root.resolveIcon(iconName, candidates)
+
+                        apps.push({
+                            name: displayName,
+                            iconSource: iconSource,
+                            address: w.address,
+                            wsId: (w.workspace && w.workspace.id) ? w.workspace.id : 0
+                        })
                     }
-                    root.runningClasses = map
+                    // Sort by workspace id so dock order mirrors the top bar
+                    apps.sort(function(a, b) { return a.wsId - b.wsId })
+                    root.openApps = apps
                 } catch (e) {}
             }
         }
@@ -92,56 +245,17 @@ PanelWindow {
         hideTimer.stop()
         if (!root.revealed) {
             root.revealed = true
-            if (!clientsProc.running) clientsProc.running = true
+            if (!themeIconsProc.running) themeIconsProc.running = true
         }
     }
 
-    function isAppRunning(matchKey) {
-        if (!matchKey) return false
-        var k = matchKey.toLowerCase()
-        for (var cls in root.runningClasses) {
-            if (cls.includes(k)) return true
-        }
-        return false
-    }
-
-    function launchOrFocus(item) {
+    function focusApp(item) {
         hideTimer.stop()
         root.revealed = false
-        if (item.ipc) {
-            Quickshell.execDetached(["quickshell", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call"].concat(item.ipc))
-            return
+        if (item.address && /^0x[0-9a-fA-F]+$/.test(item.address)) {
+            Quickshell.execDetached(["hyprctl", "eval", 'hl.dispatch(hl.dsp.focus({ window = "address:' + item.address + '" }))'])
         }
-        if (item.match) {
-            var k = item.match.toLowerCase()
-            for (var cls in root.runningClasses) {
-                if (cls.includes(k)) {
-                    var addr = String(root.runningClasses[cls] || "")
-                    if (/^0x[0-9a-fA-F]+$/.test(addr)) {
-                        Quickshell.execDetached(["hyprctl", "eval", 'hl.dispatch(hl.dsp.focus({ window = "address:' + addr + '" }))'])
-                        return
-                    }
-                }
-            }
-        }
-        Quickshell.execDetached(item.cmd)
     }
-
-    readonly property var pinnedApps: [
-        { name: "Browser",     icon: "󰖟", match: "brave",       cmd: ["omarchy-launch-browser"] },
-        { name: "Files",       icon: "󰉋", match: "folio",       cmd: ["uwsm-app", "--", "folio"] },
-        { name: "Terminal",    icon: "󰆍", match: "ghostty",     cmd: ["uwsm-app", "--", "ghostty"] },
-        { name: "Zed Editor",  icon: "󰨞", match: "zed",         cmd: ["uwsm-app", "--", "zed"] },
-        { name: "Spotify",     icon: "󰓇", match: "spotify",     cmd: ["uwsm-app", "--", "spotify"] },
-        { name: "Antigravity", icon: "󰚩", match: "antigravity", cmd: ["uwsm-app", "--", "antigravity"] }
-    ]
-
-    readonly property var osActions: [
-        { name: "Launcher",       icon: "󰀻", ipc: ["launcher", "toggle"] },
-        { name: "Capture Bar",    icon: "󰩭", ipc: ["capture", "toggle"] },
-        { name: "Control Center", icon: "󰕮", ipc: ["controlcenter", "toggle"] },
-        { name: "Quick Settings", icon: "󰒓", ipc: ["settings", "toggle"] }
-    ]
 
     // Masked hover zone: thin bottom-center sensor when hidden; generous area around dock when revealed
     Item {
@@ -170,6 +284,7 @@ PanelWindow {
         border.color: colors.alpha(colors.primary, 0.32)
         opacity: root.revealed ? 1.0 : 0.0
 
+        Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
         Behavior on anchors.bottomMargin { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
         Behavior on opacity { NumberAnimation { duration: 180 } }
 
@@ -182,18 +297,16 @@ PanelWindow {
             anchors.centerIn: parent
             spacing: 8
 
-            // Pinned apps
             Repeater {
-                model: root.pinnedApps
+                model: root.openApps
                 delegate: Item {
-                    id: appSlot
+                    id: slot
                     required property var modelData
-                    readonly property bool isRunning: root.isAppRunning(modelData.match)
                     implicitWidth: 50
                     implicitHeight: 54
 
                     Rectangle {
-                        visible: appMa.containsMouse
+                        visible: slotMa.containsMouse
                         anchors.bottom: iconBox.top
                         anchors.bottomMargin: 10
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -218,114 +331,71 @@ PanelWindow {
                         id: iconBox
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.top: parent.top
-                        anchors.topMargin: 2
+                        anchors.topMargin: slotMa.containsMouse ? -1 : 2
                         width: 44; height: 44; radius: 14
-                        scale: appMa.containsMouse ? 1.15 : 1.0
-                        color: appMa.containsMouse
+                        scale: slotMa.containsMouse ? 1.15 : 1.0
+                        color: slotMa.containsMouse
                             ? colors.alpha(colors.primary, 0.25)
-                            : colors.alpha(colors.surfaceVariant, isRunning ? 0.42 : 0.24)
+                            : colors.alpha(colors.surfaceVariant, 0.38)
                         border.width: 1
-                        border.color: appMa.containsMouse
+                        border.color: slotMa.containsMouse
                             ? colors.primary
-                            : colors.alpha(isRunning ? colors.primary : colors.outline, isRunning ? 0.45 : 0.18)
+                            : colors.alpha(colors.primary, 0.38)
                         Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                        Behavior on anchors.topMargin { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
                         Behavior on color { ColorAnimation { duration: 140 } }
+
+                        Image {
+                            id: appImg
+                            anchors.fill: parent
+                            anchors.margins: 6
+                            visible: false
+                            source: modelData.iconSource || ""
+                            sourceSize.width: 64
+                            sourceSize.height: 64
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            mipmap: true
+                            asynchronous: true
+                        }
+
+                        // Unified monochrome look across all app icons while keeping full logo detail
+                        Desaturate {
+                            id: monoImg
+                            anchors.fill: appImg
+                            source: appImg
+                            visible: appImg.source !== "" && appImg.status === Image.Ready
+                            desaturation: 1.0
+                            opacity: slotMa.containsMouse ? 1.0 : 0.86
+                            Behavior on opacity { NumberAnimation { duration: 140 } }
+                        }
 
                         Text {
                             anchors.centerIn: parent
-                            text: modelData.icon
-                            color: appMa.containsMouse || isRunning ? colors.primary : colors.foreground
+                            visible: !monoImg.visible
+                            text: modelData.name ? modelData.name.charAt(0).toUpperCase() : "?"
+                            color: slotMa.containsMouse ? colors.primary : colors.foreground
                             font.family: colors.fontSans
-                            font.pixelSize: 22
+                            font.pixelSize: 17
+                            font.weight: Font.Bold
                         }
                     }
 
                     Rectangle {
-                        visible: isRunning
                         anchors.bottom: parent.bottom
                         anchors.horizontalCenter: parent.horizontalCenter
-                        width: appMa.containsMouse ? 14 : 6
+                        width: slotMa.containsMouse ? 14 : 6
                         height: 4; radius: 2
                         color: colors.primary
                         Behavior on width { NumberAnimation { duration: 140 } }
                     }
 
                     MouseArea {
-                        id: appMa
+                        id: slotMa
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: root.launchOrFocus(modelData)
-                    }
-                }
-            }
-
-            // Glass divider
-            Rectangle {
-                width: 1; height: 34; radius: 1
-                color: colors.alpha(colors.outline, 0.28)
-                Layout.leftMargin: 4
-                Layout.rightMargin: 4
-            }
-
-            // OS Quick Actions
-            Repeater {
-                model: root.osActions
-                delegate: Item {
-                    required property var modelData
-                    implicitWidth: 46
-                    implicitHeight: 54
-
-                    Rectangle {
-                        visible: actMa.containsMouse
-                        anchors.bottom: actBox.top
-                        anchors.bottomMargin: 10
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        implicitWidth: actTip.implicitWidth + 16
-                        implicitHeight: 26
-                        radius: 9
-                        color: colors.alpha(colors.background, 0.94)
-                        border.width: 1
-                        border.color: colors.alpha(colors.secondary, 0.45)
-                        Text {
-                            id: actTip
-                            anchors.centerIn: parent
-                            text: modelData.name
-                            color: colors.foreground
-                            font.family: colors.fontSans
-                            font.pixelSize: 12
-                            font.weight: Font.DemiBold
-                        }
-                    }
-
-                    Rectangle {
-                        id: actBox
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        anchors.top: parent.top
-                        anchors.topMargin: 4
-                        width: 40; height: 40; radius: 13
-                        scale: actMa.containsMouse ? 1.14 : 1.0
-                        color: actMa.containsMouse ? colors.alpha(colors.secondary, 0.25) : colors.alpha(colors.surfaceVariant, 0.22)
-                        border.width: 1
-                        border.color: actMa.containsMouse ? colors.secondary : colors.alpha(colors.outline, 0.16)
-                        Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
-                        Behavior on color { ColorAnimation { duration: 140 } }
-
-                        Text {
-                            anchors.centerIn: parent
-                            text: modelData.icon
-                            color: actMa.containsMouse ? colors.secondary : colors.alpha(colors.foreground, 0.85)
-                            font.family: colors.fontSans
-                            font.pixelSize: 19
-                        }
-                    }
-
-                    MouseArea {
-                        id: actMa
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.launchOrFocus(modelData)
+                        onClicked: root.focusApp(modelData)
                     }
                 }
             }

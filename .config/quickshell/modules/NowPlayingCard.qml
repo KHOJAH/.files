@@ -5,9 +5,8 @@ import QtQuick
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 
-// NowPlaying hover card — the island expanded: track art as the background under
-// dark glass, title/artist/progress floating over it, DI-style rounded corners.
-// Display-only: it opens on island hover and leaves on unhover, nothing to click.
+// NowPlaying hover card — shows the full 1:1 square album cover on hover
+// right beneath the Dynamic Island, with title, artist, and progress below it.
 PanelWindow {
     id: root
 
@@ -16,25 +15,20 @@ PanelWindow {
 
     property var player: Mpris.players.values.find(function(p){ return p.isPlaying }) || Mpris.players.values[0] || null
     readonly property bool hasPlayer: player !== null
-    readonly property bool open: root.hovered && root.hasPlayer
+    readonly property bool isPlaying: root.hasPlayer && player.playbackState === MprisPlaybackState.Playing
+    readonly property bool open: (root.hovered || cardHover.hovered) && root.hasPlayer
     readonly property string artUrl: root.hasPlayer ? root.hiResArt(root.player.trackArtUrl) : ""
 
-    // MPRIS hands us the URL the PARENT handed IT — and limusic (YoutubeMusic)
-    // hands over a **w120-h120** / w84-h84 thumbnail, which is exactly why the
-    // art looks soft the moment we fill a 300px card with it. Google's CDN
-    // (yt3.googleusercontent.com / lh3.googleusercontent.com) accepts a larger
-    // hint: rewrite =wHHH-hWWW(-...) to =w640-h640 and the same bytes come
-    // back cachable at real resolution. Non-youtube URLs pass through untouched.
     function hiResArt(u) {
         var s = String(u || "")
         if (s.indexOf("googleusercontent.com") === -1) return s
         return s.replace(/([=&])w\d+-h\d+([-_a-z0-9]*)/gi, "$1w640-h640")
     }
+
     readonly property real position: root.hasPlayer ? (player.position || 0) : 0
     readonly property real length: root.hasPlayer ? (player.length || 0) : 0
     readonly property real progress: root.length > 0 ? Math.min(1, root.position / root.length) : 0
 
-    // position only moves while open; the island already owns the always-on state
     Timer {
         interval: 500
         running: root.open
@@ -44,9 +38,9 @@ PanelWindow {
     }
 
     anchors { top: true }
-    margins { top: 88 }
-    implicitWidth: 340
-    implicitHeight: 128
+    margins { top: 52 }
+    implicitWidth: 244
+    implicitHeight: cardCol.implicitHeight + 24
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     visible: root.open
@@ -55,104 +49,107 @@ PanelWindow {
     Rectangle {
         id: card
         anchors.fill: parent
-        radius: 20
-        // glass base the blur bites on; the art floats over it, dimmed into the frost
-        color: colors.alpha(colors.background, 0.45)
-        layer.enabled: true
-        layer.effect: OpacityMask {
-            maskSource: Rectangle { width: card.width; height: card.height; radius: 20 }
-        }
+        radius: 18
+        color: colors.alpha(colors.background, 0.84)
+        border.width: 1
+        border.color: colors.alpha(colors.outline, 0.24)
 
         opacity: root.open ? 1 : 0
         scale: root.open ? 1 : 0.94
-        Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
-        Behavior on scale { NumberAnimation { duration: 240; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
+        Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
+        Behavior on scale { NumberAnimation { duration: 220; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
 
-        // track art fills the card, sunk into the glass so the frost owns it
-        Image {
-            visible: root.artUrl !== ""
-            anchors.fill: parent
-            source: root.artUrl
-            sourceSize: Qt.size(640, 640)
-            fillMode: Image.PreserveAspectCrop
-            asynchronous: true
-            cache: true
-            mipmap: true
-            smooth: true
-            opacity: 0.75
-        }
-
-        // overlay: top sheen for the glass read, then the scrim the text sits on
-        Rectangle {
-            anchors.fill: parent
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0; color: Qt.rgba(1, 1, 1, 0.10) }
-                GradientStop { position: 0.35; color: "transparent" }
-                GradientStop { position: 1; color: Qt.rgba(0, 0, 0, 0.78) }
-            }
-        }
-
-        // hairline glass edge + inner top highlight catching the light
-        Rectangle {
-            anchors.fill: parent
-            radius: 20
-            color: "transparent"
-            border.width: 1
-            border.color: Qt.rgba(1, 1, 1, 0.18)
-        }
-        Rectangle {
-            anchors { left: parent.left; right: parent.right; top: parent.top }
-            anchors { leftMargin: 14; rightMargin: 14; topMargin: 1 }
-            height: 1
-            color: Qt.rgba(1, 1, 1, 0.12)
+        HoverHandler {
+            id: cardHover
         }
 
         ColumnLayout {
-            anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-            anchors { leftMargin: 16; rightMargin: 16; bottomMargin: 13 }
-            spacing: 3
+            id: cardCol
+            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+            spacing: 10
 
-            Text {
-                Layout.fillWidth: true
-                text: root.hasPlayer ? (player.trackTitle || "Unknown") : ""
-                color: "white"
-                font.family: colors.fontSans
-                font.pixelSize: 14
-                font.weight: Font.Bold
-                elide: Text.ElideRight
-            }
-            Text {
-                Layout.fillWidth: true
-                visible: text !== ""
-                text: {
-                    if (!root.hasPlayer) return ""
-                    var a = player.trackArtist
-                    return (a && a.length > 0 ? a : "Unknown artist") + "  ·  " + (root.isPlaying ? "Playing" : "Paused")
-                }
-                color: Qt.rgba(1, 1, 1, 0.65)
-                font.family: colors.fontSans
-                font.pixelSize: 12
-                elide: Text.ElideRight
-            }
+            // Full 1:1 square album cover (220x220)
             Rectangle {
-                visible: root.length > 0
+                id: coverBox
                 Layout.fillWidth: true
-                Layout.topMargin: 5
-                height: 3
-                radius: 1.5
-                color: Qt.rgba(1, 1, 1, 0.22)
+                Layout.preferredWidth: 220
+                Layout.preferredHeight: 220
+                radius: 13
+                color: colors.alpha(colors.surface, 0.55)
+                border.width: 1
+                border.color: colors.alpha(colors.outline, 0.18)
+
+                layer.enabled: true
+                layer.effect: OpacityMask {
+                    maskSource: Rectangle { width: coverBox.width; height: coverBox.height; radius: 13 }
+                }
+
+                Image {
+                    id: coverImg
+                    visible: root.artUrl !== ""
+                    anchors.fill: parent
+                    source: root.artUrl
+                    sourceSize: Qt.size(640, 640)
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                    cache: true
+                    mipmap: true
+                    smooth: true
+                }
+
+                Text {
+                    visible: root.artUrl === "" || coverImg.status !== Image.Ready
+                    anchors.centerIn: parent
+                    text: ""
+                    color: colors.primary
+                    font.family: colors.fontSans
+                    font.pixelSize: 44
+                }
+            }
+
+            // Track info + progress cleanly below the 1:1 cover
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 3
+
+                Text {
+                    Layout.fillWidth: true
+                    text: root.hasPlayer ? (player.trackTitle || "Unknown") : ""
+                    color: colors.foreground
+                    font.family: colors.fontSans
+                    font.pixelSize: 13
+                    font.weight: Font.Bold
+                    wrapMode: Text.Wrap
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: {
+                        if (!root.hasPlayer) return ""
+                        var a = player.trackArtist
+                        return (a && a.length > 0 ? a : "Unknown artist") + "  ·  " + (root.isPlaying ? "Playing" : "Paused")
+                    }
+                    color: colors.alpha(colors.foreground, 0.62)
+                    font.family: colors.fontSans
+                    font.pixelSize: 11
+                    elide: Text.ElideRight
+                }
                 Rectangle {
-                    anchors.left: parent.left
-                    anchors.top: parent.top
-                    anchors.bottom: parent.bottom
-                    width: parent.width * root.progress
+                    visible: root.length > 0
+                    Layout.fillWidth: true
+                    Layout.topMargin: 4
+                    height: 3
                     radius: 1.5
-                    color: "white"
+                    color: colors.alpha(colors.outline, 0.28)
+                    Rectangle {
+                        anchors.left: parent.left
+                        anchors.top: parent.top
+                        anchors.bottom: parent.bottom
+                        width: parent.width * root.progress
+                        radius: 1.5
+                        color: colors.primary
+                    }
                 }
             }
         }
     }
-
-    readonly property bool isPlaying: root.hasPlayer && player.playbackState === MprisPlaybackState.Playing
 }

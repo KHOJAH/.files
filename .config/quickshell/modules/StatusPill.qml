@@ -42,7 +42,7 @@ Item {
     readonly property int dividerCount: (idleActive ? 1 : 0) + (dnd ? 1 : 0) + (recActive ? 1 : 0) + (trayItems.length > 0 ? 1 : 0) - (hasContent ? 1 : 0)
 
     implicitWidth: hasContent ? pill.implicitWidth : 0
-    implicitHeight: 34
+    implicitHeight: 28
     visible: hasContent
     clip: false
 
@@ -94,11 +94,11 @@ Item {
     Rectangle {
         id: pill
         anchors.centerIn: parent
-        implicitWidth: row.implicitWidth + 22
-        implicitHeight: 34
+        implicitWidth: row.implicitWidth + 18
+        implicitHeight: 28
         width: implicitWidth
-        height: 34
-        radius: 14
+        height: 28
+        radius: 12
         color: colors.alpha(colors.surface, 0.55)
         border.width: 1
         border.color: colors.alpha(colors.outline, 0.15)

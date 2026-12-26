@@ -11,8 +11,8 @@ Item {
     property int volume: 40
     property bool muted: false
 
-    implicitWidth: row.implicitWidth + 24
-    implicitHeight: 34
+    implicitWidth: row.implicitWidth + 20
+    implicitHeight: 28
 
     Process {
         id: volProc
@@ -43,7 +43,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: 17
+        radius: 14
         color: colors.alpha(colors.surface, ma.containsMouse ? colors.pillBgHover : colors.pillBg)
         border.width: 1
         border.color: root.muted
@@ -60,13 +60,13 @@ Item {
                 text: root.muted ? "󰝟" : (root.volume >= 60 ? "󰕾" : (root.volume > 0 ? "󰖀" : "󰕿"))
                 color: root.muted ? colors.error : colors.primary
                 font.family: colors.fontSans
-                font.pixelSize: 15
+                font.pixelSize: 14
             }
             Text {
                 text: root.muted ? "Mute" : (root.volume + "%")
                 color: root.muted ? colors.error : colors.foreground
                 font.family: colors.fontSans
-                font.pixelSize: 13
+                font.pixelSize: 12
                 font.weight: Font.DemiBold
             }
         }

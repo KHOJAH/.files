@@ -4,7 +4,6 @@
 local qs = "quickshell -p ~/.config/quickshell ipc call "
 
 -- ── Everyday Core Apps & Language ───────────────────────────
--- ALT + SPACE replaces default Toggle dictation (dictation stays on SUPER+CTRL+X, F9, Right Alt).
 o.rebind("ALT + SPACE",    "App launcher (Search)",              qs .. "launcher toggle")
 o.rebind("SUPER + SPACE",  "Switch keyboard language (EN / AR)", "hyprctl switchxkblayout all next")
 o.rebind("SUPER + RETURN", "Terminal",                           "uwsm-app -- ghostty")
@@ -52,8 +51,5 @@ hl.unbind("SUPER + SHIFT + COMMA")
 hl.unbind("SUPER + ALT + COMMA")
 hl.unbind("SUPER + SHIFT + SPACE")
 
--- Dictation keys (preserved if dictation is installed)
-if o.dictation_installed and o.dictation_installed() then
-  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
-  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
-end
+-- Unbind Omarchy default dictation push-to-talk (Right Alt)
+hl.unbind("ALT + Alt_R")

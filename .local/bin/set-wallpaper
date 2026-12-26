@@ -16,9 +16,16 @@ if [[ ! -f "$IMAGE" ]]; then
 fi
 
 IMAGE="$(realpath "$IMAGE")"
-mkdir -p ~/.config/theme/current ~/.config/omarchy/current
+mkdir -p ~/.config/theme/current ~/.config/omarchy/current ~/.local/state/omarchy/current
 ln -sfn "$IMAGE" ~/.config/theme/current/background
-ln -sfn "$IMAGE" ~/.config/omarchy/current/background  # legacy compat
+ln -sfn "$IMAGE" ~/.config/omarchy/current/background       # legacy compat
+ln -sfn "$IMAGE" ~/.local/state/omarchy/current/background  # keep owed/Omarchy in sync across reboots
+
+# Refresh owed wallpaper daemon if running so it matches immediately
+OWE_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/owe/owed.sock"
+if [[ -S "$OWE_SOCK" ]] && command -v socat >/dev/null 2>&1; then
+    printf '{"cmd":"refresh"}\n' | socat - "UNIX-CONNECT:$OWE_SOCK" >/dev/null 2>&1 || true
+fi
 
 if command -v awww >/dev/null 2>&1; then
     WALL="awww"

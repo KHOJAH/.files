@@ -8,12 +8,12 @@ Item {
     property var colors
     property bool hovered: logoMouse.containsMouse
 
-    implicitWidth: label.implicitWidth + 26
-    implicitHeight: 34
+    implicitWidth: label.implicitWidth + 20
+    implicitHeight: 28
 
     Rectangle {
         anchors.fill: parent
-        radius: 14
+        radius: 12
         color: root.hovered ? colors.alpha(colors.surface, 0.75) : colors.alpha(colors.surface, 0.55)
         border.width: 1
         border.color: root.hovered ? colors.alpha(colors.primary, 0.45) : colors.alpha(colors.outline, 0.15)
@@ -27,7 +27,7 @@ Item {
             text: ""
             color: colors.primary
             font.family: colors.fontSans
-            font.pixelSize: 16
+            font.pixelSize: 14
         }
 
         MouseArea {

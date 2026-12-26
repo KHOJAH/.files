@@ -16,7 +16,7 @@ PanelWindow {
     visible: bar.fullBarVisible
     anchors { top: true; left: true; right: true }
     exclusionMode: bar.fullBarVisible ? ExclusionMode.Auto : ExclusionMode.Ignore
-    implicitHeight: bar.fullBarVisible ? 58 : 0
+    implicitHeight: bar.fullBarVisible ? 46 : 0
     color: "transparent"
     WlrLayershell.namespace: "qs-bar"
     WlrLayershell.layer: WlrLayer.Bottom
@@ -75,7 +75,7 @@ PanelWindow {
 
         RowLayout {
             id: leftRow
-            anchors { left: parent.left; top: parent.top; bottom: parent.bottom; topMargin: 6; bottomMargin: 8 }
+            anchors { left: parent.left; top: parent.top; bottom: parent.bottom; topMargin: 5; bottomMargin: 5 }
             spacing: 6
             opacity: bar.barsVisible ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
@@ -87,23 +87,26 @@ PanelWindow {
         Item {
             id: island
             anchors { top: parent.top; horizontalCenter: parent.horizontalCenter }
-            anchors.topMargin: bar.dynamicIsland ? 7 : 0
-            width: islandRow.implicitWidth + (bar.dynamicIsland ? 36 : 40)
-            height: bar.dynamicIsland ? 44 : 58
+            anchors.topMargin: bar.dynamicIsland ? 5 : 0
+            width: islandRow.implicitWidth + (bar.dynamicIsland ? 24 : 34)
+            height: bar.dynamicIsland ? 34 : 46
             Behavior on anchors.topMargin { NumberAnimation { duration: 320; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
             Behavior on height { NumberAnimation { duration: 320; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
             // trapezoid geometry shared by fill + border — fixed rounding
-            readonly property real inset: 18         // horizontal inset of bottom edge
-            readonly property real cr: 12            // corner radius — reverted from 16, 16 was too bulbous with inset 20
+            readonly property real inset: 14         // horizontal inset of bottom edge
+            readonly property real cr: 10            // corner radius — reverted from 16, 16 was too bulbous with inset 20
             Behavior on width { NumberAnimation { duration: 380; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
 
-            // Dynamic-Island capsule: floating black glass, no border
+            // Dynamic-Island capsule: refined frosted glass with subtle hairline border
             Rectangle {
                 opacity: bar.dynamicIsland ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
                 anchors.fill: parent
                 radius: height / 2
-                color: colors.alpha(colors.background, 0.82)
+                color: colors.alpha(colors.background, 0.78)
+                border.width: 1
+                border.color: bar.musicHover ? colors.alpha(colors.primary, 0.42) : colors.alpha(colors.outline, 0.22)
+                Behavior on border.color { ColorAnimation { duration: 180 } }
             }
 
             // trapezoid tab (\_____/) for the classic look
@@ -151,27 +154,36 @@ PanelWindow {
                 anchors.centerIn: parent
                 anchors.verticalCenterOffset: bar.dynamicIsland ? 0 : -1
                 Behavior on anchors.verticalCenterOffset { NumberAnimation { duration: 220; easing.type: Easing.Bezier; easing.bezierCurve: [0.32, 0.72, 0, 1] } }
-                spacing: 12
-                // clock small left
+                spacing: 10
+                // clock left
                 Clock {
                     id: clockItem
                     colors: bar.colors
-                    // smaller clock when NowPlaying is focus — keep time but de-emphasized
                     onPinRequested: clockWin.open = !clockWin.open
                 }
-                // NowPlaying focus — big centered, fills available width
+                Rectangle {
+                    width: 1; height: 14
+                    color: colors.alpha(colors.outline, 0.24)
+                    Layout.alignment: Qt.AlignVCenter
+                }
+                // Adaptive NowPlaying — collapses cleanly when nothing is playing
                 NowPlaying {
                     id: nowPlaying
                     colors: bar.colors
-                    Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.maximumWidth: 340
+                    visible: hasPlayer
+                    Layout.alignment: Qt.AlignVCenter
                     onHoverChanged: function(h) {
                         if (h) { musicLinger.stop(); bar.musicHover = true }
                         else musicLinger.restart()
                     }
                 }
-                // bell small right
+                Rectangle {
+                    visible: nowPlaying.hasPlayer
+                    width: 1; height: 14
+                    color: colors.alpha(colors.outline, 0.24)
+                    Layout.alignment: Qt.AlignVCenter
+                }
+                // bell right
                 BellButton {
                     colors: bar.colors
                     historyCount: ntfy.historyCount
@@ -183,7 +195,7 @@ PanelWindow {
 
         RowLayout {
             id: rightRow
-            anchors { right: parent.right; top: parent.top; bottom: parent.bottom; topMargin: 6; bottomMargin: 8; rightMargin: 6 }
+            anchors { right: parent.right; top: parent.top; bottom: parent.bottom; topMargin: 5; bottomMargin: 5; rightMargin: 6 }
             spacing: 6
             opacity: bar.barsVisible ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }

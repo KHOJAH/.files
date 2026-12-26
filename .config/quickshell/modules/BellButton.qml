@@ -15,8 +15,8 @@ Item {
     scale: hovered ? 1.12 : 1
     Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
-    implicitWidth: label.implicitWidth + (historyCount > 0 ? 26 : 24)
-    implicitHeight: 34
+    implicitWidth: label.implicitWidth + (historyCount > 0 ? 18 : 10)
+    implicitHeight: 26
 
     // flat inside the trapezium — state lives in icon color only
     Rectangle {
@@ -31,7 +31,7 @@ Item {
                  : root.historyCount > 0 ? colors.foreground
                  : colors.alpha(colors.outline, 0.9)
             font.family: colors.fontSans
-            font.pixelSize: 14
+            font.pixelSize: 13
         }
 
         // count badge

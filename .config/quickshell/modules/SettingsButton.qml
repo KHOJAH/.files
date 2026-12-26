@@ -9,8 +9,8 @@ Item {
     property var colors
     property bool gameMode: false
 
-    implicitWidth: root.gameMode ? (gmLabel.implicitWidth + 20) : 30
-    implicitHeight: 28
+    implicitWidth: root.gameMode ? (gmLabel.implicitWidth + 14) : 24
+    implicitHeight: 22
 
     Process {
         id: gmCheck
@@ -37,15 +37,11 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: 14
+        radius: 7
         color: root.gameMode
-            ? colors.alpha(colors.error, ma.containsMouse ? 0.35 : 0.24)
-            : colors.alpha(colors.surface, ma.containsMouse ? colors.pillBgHover : colors.pillBg)
-        border.width: 1
-        border.color: root.gameMode
-            ? colors.error
-            : colors.alpha(ma.containsMouse ? colors.primary : colors.outline, ma.containsMouse ? colors.pillBorderHover : colors.pillBorder)
-        Behavior on color { ColorAnimation { duration: 150 } }
+            ? colors.alpha(colors.error, ma.containsMouse ? 0.30 : 0.20)
+            : (ma.containsMouse ? colors.alpha(colors.foreground, 0.12) : "transparent")
+        Behavior on color { ColorAnimation { duration: 140 } }
 
         Text {
             id: gmLabel
@@ -53,7 +49,7 @@ Item {
             text: root.gameMode ? "󰊗 GAME" : "󰒓"
             color: root.gameMode ? colors.error : (ma.containsMouse ? colors.primary : colors.foreground)
             font.family: colors.fontSans
-            font.pixelSize: root.gameMode ? 11 : 14
+            font.pixelSize: root.gameMode ? 10 : 13
             font.weight: Font.Bold
         }
 

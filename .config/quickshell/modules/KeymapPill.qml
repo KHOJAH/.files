@@ -9,8 +9,8 @@ Item {
     property var colors
     property string lang: "EN"
 
-    implicitWidth: label.implicitWidth + 20
-    implicitHeight: 28
+    implicitWidth: label.implicitWidth + 12
+    implicitHeight: 22
 
     // One-shot initial layout read on startup
     Process {
@@ -44,14 +44,10 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: 14
+        radius: 7
         color: root.lang === "AR"
-            ? colors.alpha(colors.primary, ma.containsMouse ? 0.30 : 0.20)
-            : colors.alpha(colors.surface, ma.containsMouse ? colors.pillBgHover : colors.pillBg)
-        border.width: 1
-        border.color: root.lang === "AR"
-            ? colors.alpha(colors.primary, 0.55)
-            : colors.alpha(ma.containsMouse ? colors.primary : colors.outline, ma.containsMouse ? colors.pillBorderHover : colors.pillBorder)
+            ? colors.alpha(colors.primary, ma.containsMouse ? 0.28 : 0.18)
+            : (ma.containsMouse ? colors.alpha(colors.foreground, 0.12) : "transparent")
         Behavior on color { ColorAnimation { duration: 140 } }
 
         Text {
@@ -60,7 +56,7 @@ Item {
             text: "󰌌 " + root.lang
             color: root.lang === "AR" ? colors.primary : colors.foreground
             font.family: colors.fontSans
-            font.pixelSize: 12
+            font.pixelSize: 11
             font.weight: Font.Bold
         }
 

@@ -6,21 +6,19 @@ import QtQuick.Layouts
 import QtQuick.Shapes
 import "../modules"
 
-// Glassmorphic floating island bar — mirrors waybar style.css:
-// transparent canvas, side margins 8, individual glass pills.
-// Window starts at y=0 and is 54 tall so the center island tab can hang
-// flush from the physical screen top; the pill line itself sits at y 6..46.
+// Ultra-slim 30px edge-to-edge macOS Pro frosted glass top bar.
+// Flat borderless controls left & right; darker Mac Notch dips seamlessly from center.
 PanelWindow {
     id: bar
 
     visible: bar.fullBarVisible
     anchors { top: true; left: true; right: true }
     exclusionMode: bar.fullBarVisible ? ExclusionMode.Auto : ExclusionMode.Ignore
-    implicitHeight: bar.fullBarVisible ? 46 : 0
+    implicitHeight: bar.fullBarVisible ? 30 : 0
     color: "transparent"
     WlrLayershell.namespace: "qs-bar"
     WlrLayershell.layer: WlrLayer.Bottom
-    margins { top: 0; left: 8; right: 8 }
+    margins { top: 0; left: 0; right: 0 }
 
     property var sharedColors
     readonly property var colors: sharedColors
@@ -63,36 +61,66 @@ PanelWindow {
         anchors.fill: parent
         visible: bar.fullBarVisible
         opacity: bar.fullBarVisible ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+
+        // Continuous translucent frosted dark glass strip across full screen width
+        Rectangle {
+            anchors.fill: parent
+            color: colors.alpha(colors.background, 0.72)
+
+            // Crisp 1px bottom hairline separating bar from desktop
+            Rectangle {
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                height: 1
+                color: colors.alpha(colors.outline, 0.14)
+            }
+        }
 
         RowLayout {
             id: leftRow
-            anchors { left: parent.left; top: parent.top; bottom: parent.bottom; topMargin: 5; bottomMargin: 5 }
+            anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: 12 }
             spacing: 6
             opacity: bar.barsVisible ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
-            transform: Translate { x: bar.barsVisible ? 0 : -40; Behavior on x { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } } }
+            Behavior on opacity { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
+            transform: Translate { x: bar.barsVisible ? 0 : -40; Behavior on x { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } } }
             Workspaces { colors: bar.colors }
         }
 
-        // Center Dynamic Island now lives in modules/DynamicIsland.qml as a single morphing Overlay surface.
+        // Center Mac Notch lives in modules/DynamicIsland.qml as an Overlay dipping seamlessly below this 30px strip.
 
         RowLayout {
             id: rightRow
-            anchors { right: parent.right; top: parent.top; bottom: parent.bottom; topMargin: 5; bottomMargin: 5; rightMargin: 6 }
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter; rightMargin: 12 }
             spacing: 6
             opacity: bar.barsVisible ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
-            transform: Translate { x: bar.barsVisible ? 0 : 40; Behavior on x { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } } }
+            Behavior on opacity { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
+            transform: Translate { x: bar.barsVisible ? 0 : 40; Behavior on x { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } } }
 
-            // Unified transient pill: idle · DND · recording · tray (hidden when empty)
+            // Unified transient indicators & tray (hidden when empty)
             StatusPill {
+                id: statusPill
                 colors: bar.colors
                 dnd: ntfy.dnd
                 onToggleDndRequested: ntfy.toggleDnd()
             }
+            Rectangle {
+                visible: statusPill.visible
+                width: 1; height: 12
+                color: colors.alpha(colors.outline, 0.22)
+                Layout.alignment: Qt.AlignVCenter
+            }
             VolumePill { colors: bar.colors }
+            Rectangle {
+                width: 1; height: 12
+                color: colors.alpha(colors.outline, 0.22)
+                Layout.alignment: Qt.AlignVCenter
+            }
             KeymapPill { colors: bar.colors }
+            Rectangle {
+                width: 1; height: 12
+                color: colors.alpha(colors.outline, 0.22)
+                Layout.alignment: Qt.AlignVCenter
+            }
             SettingsButton { colors: bar.colors }
         }
     }

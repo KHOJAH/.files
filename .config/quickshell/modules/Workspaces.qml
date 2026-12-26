@@ -134,15 +134,15 @@ Item {
         refreshMapTimer.restart()
     }
 
-    implicitWidth: btnRow.implicitWidth + 8
-    implicitHeight: 28
+    implicitWidth: btnRow.implicitWidth + 4
+    implicitHeight: 24
 
-    // Frosted hover tooltip directly below the hovered occupied workspace pill
+    // Frosted hover tooltip directly below the hovered occupied workspace tab
     PanelWindow {
         id: wsTipWin
         visible: root.showTooltip
         anchors { top: true; left: true }
-        margins { top: 46; left: Math.max(8, Math.round(root.hoveredCenterX - tipCard.implicitWidth / 2 + 8)) }
+        margins { top: 34; left: Math.max(8, Math.round(root.hoveredCenterX - tipCard.implicitWidth / 2 + 12)) }
         exclusionMode: ExclusionMode.Ignore
         color: "transparent"
         WlrLayershell.namespace: "qs-nowplaying"
@@ -190,16 +190,17 @@ Item {
         }
     }
 
-    // segmented-control container (width driven by the Row's implicit size)
+    // Flat borderless strip sitting cleanly inside the 30px menu bar
     Rectangle {
         id: container
         anchors.centerIn: parent
-        width: btnRow.implicitWidth + 8
-        height: 28
-        radius: 12
-        color: colors.alpha(colors.surface, 0.55)
-        border.width: 1
-        border.color: root.isDragging ? colors.alpha(colors.primary, 0.55) : colors.alpha(colors.outline, 0.15)
+        width: btnRow.implicitWidth + 4
+        height: 24
+        radius: 8
+        color: root.isDragging ? colors.alpha(colors.surfaceVariant, 0.32) : "transparent"
+        border.width: root.isDragging ? 1 : 0
+        border.color: root.isDragging ? colors.alpha(colors.primary, 0.45) : "transparent"
+        Behavior on color { ColorAnimation { duration: 150 } }
         Behavior on border.color { ColorAnimation { duration: 150 } }
 
         Row {
@@ -224,9 +225,9 @@ Item {
                     readonly property bool isDragTarget: root.isDragging && root.dragTargetWs === wsId && root.dragSourceWs !== wsId
                     readonly property bool willSwap: isDragTarget && !isEmpty
 
-                    width: Math.max(20, label.implicitWidth + 14)
-                    height: 22
-                    radius: 9
+                    width: Math.max(20, label.implicitWidth + 12)
+                    height: 20
+                    radius: 7
                     opacity: isDragSource ? 0.42 : 1.0
                     scale: isDragTarget ? 1.14 : (isDragSource ? 0.88 : 1.0)
                     color: isDragTarget
@@ -246,16 +247,16 @@ Item {
                     Rectangle {
                         visible: btn.isActive && !btn.isDragTarget
                         anchors.fill: parent
-                        radius: 9
+                        radius: 7
                         y: 1
-                        color: colors.alpha(colors.primary, 0.35)
+                        color: colors.alpha(colors.primary, 0.30)
                     }
 
                     // active gradient fill
                     Rectangle {
                         visible: btn.isActive && !btn.isDragTarget
                         anchors.fill: parent
-                        radius: 9
+                        radius: 7
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
                             GradientStop { position: 0; color: colors.primary }

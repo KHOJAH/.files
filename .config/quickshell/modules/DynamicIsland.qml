@@ -405,7 +405,7 @@ PanelWindow {
                 ? Math.min(460, Math.max(220, osdRow.implicitWidth + 36))
                 : Math.min(540, Math.max(132, compactRow.implicitWidth + 30))))
 
-    readonly property real targetHeight: root.expanded ? expandedHeight : 36
+    readonly property real targetHeight: root.expanded ? expandedHeight : 34
     readonly property real notchEarSize: 10
 
     // Concave Mac-notch outer ears fusing the island flush to y=0
@@ -471,11 +471,11 @@ PanelWindow {
             id: shellHover
         }
 
-        // Background surface (locked to dark frosted theme — never changes per song)
+        // Background surface (deep obsidian glass dipping smoothly past the 30px menu strip)
         Rectangle {
             id: bg
             anchors.fill: parent
-            radius: root.expanded ? 24 : 16
+            radius: root.expanded ? 22 : 14
             Behavior on radius {
                 SpringAnimation {
                     spring: 4.8
@@ -484,25 +484,25 @@ PanelWindow {
                     epsilon: 0.2
                 }
             }
-            color: colors.alpha(colors.background, root.expanded ? 0.94 : 0.92)
+            color: colors.alpha(colors.background, root.expanded ? 0.96 : 0.95)
             Behavior on color { ColorAnimation { duration: 180 } }
 
             // Flatten top edge so notch fuses seamlessly with top bezel
             Rectangle {
                 anchors { top: parent.top; left: parent.left; right: parent.right }
-                height: 18
+                height: 16
                 color: bg.color
             }
 
-            // Subtle bottom edge rim glow when expanded or during Live Activity
+            // Subtle lower rim highlight separating the dipping notch cleanly from the 30px strip
             Rectangle {
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: bg.radius; rightMargin: bg.radius }
                 height: 1
                 color: root.voxActive
-                    ? colors.alpha(root.voxState === "transcribing" ? colors.secondary : colors.error, 0.7)
+                    ? colors.alpha(root.voxState === "transcribing" ? colors.secondary : colors.error, 0.75)
                     : (root.showingOsd
-                        ? colors.alpha(root.osdAlert ? colors.error : colors.primary, 0.55)
-                        : (root.expanded ? colors.alpha(colors.primary, 0.32) : colors.alpha(colors.outline, 0.14)))
+                        ? colors.alpha(root.osdAlert ? colors.error : colors.primary, 0.60)
+                        : (root.expanded ? colors.alpha(colors.primary, 0.36) : colors.alpha(colors.outline, 0.20)))
                 Behavior on color { ColorAnimation { duration: 180 } }
             }
 
